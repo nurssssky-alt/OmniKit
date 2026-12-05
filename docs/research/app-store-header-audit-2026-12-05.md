@@ -18,7 +18,7 @@ The previous Gemini observation is a different stage: the product card said `Ope
 
 ## What the current source can change
 
-`AppStoreUnlock/Tweak.xm` is injected into `appstored`, `AppStore`, and `ProductPageExtension`. If the shared Store state is enabled, it mutates `NSMutableURLRequest` objects only when the URL is HTTPS and its host is `apple.com` or a subdomain. It has no endpoint allowlist, so the change applies to every matching Apple request built through those hooked methods, including unrelated Apple requests from those processes.
+`Tweaks/InstallFixes/AppStore/StoreVersion.xm` is injected into `appstored`, `AppStore`, and `ProductPageExtension`. If the shared Store state is enabled, it mutates `NSMutableURLRequest` objects only when the URL is HTTPS and its host is `apple.com` or a subdomain. It has no endpoint allowlist, so the change applies to every matching Apple request built through those hooked methods, including unrelated Apple requests from those processes.
 
 The value currently compiled into the source is `18.3.0`. The hooks can change:
 
@@ -34,7 +34,7 @@ The filter omits other possible Store-related processes, including `itunesstored
 
 ## Why the existing observer cannot answer “all headers”
 
-`research/app-store-observation/observe_store_os_metadata.py` records only host/path, `osVersion`/`mtOsVersion` query/header values, and the iOS version extracted from User-Agent. It deliberately omits every other header value and request body. Its `NSMutableURLRequest.setValue:` observer now obtains the URL from the request object instead of using a shared last-request variable; the change has not yet been verified on device. The later `NSURLSession` task hooks bind their selected fields to a request object, but still do not record the complete header set.
+`tools/research/app-store-observation/observe_store_os_metadata.py` records only host/path, `osVersion`/`mtOsVersion` query/header values, and the iOS version extracted from User-Agent. It deliberately omits every other header value and request body. Its `NSMutableURLRequest.setValue:` observer now obtains the URL from the request object instead of using a shared last-request variable; the change has not yet been verified on device. The later `NSURLSession` task hooks bind their selected fields to a request object, but still do not record the complete header set.
 
 The tweak's own `os_log` messages only say that some OS-version header/query/body field changed. They omit the field name, old/new value, request host/path, process role, and transaction identity. The messages therefore cannot correlate a rewrite to search, update-feed, purchase, or asset traffic.
 

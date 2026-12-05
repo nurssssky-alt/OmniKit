@@ -9,11 +9,11 @@ include $(THEOS)/makefiles/common.mk
 
 TWEAK_NAME = OmniKit
 
-OmniKit_FILES = $(shell find Sources/OmniKit -name '*.swift') $(shell find Sources/OmniKitC -name '*.m' -o -name '*.c' -o -name '*.mm' -o -name '*.cpp')
-OmniKit_SWIFTFLAGS = -ISources/OmniKitC/include
-OmniKit_CFLAGS = -fobjc-arc -ISources/OmniKitC/include
+OmniKit_FILES = $(shell find Tweaks/Compatibility/OmniKit -name '*.swift') $(shell find Tweaks/Compatibility/OmniKitC -name '*.m' -o -name '*.c' -o -name '*.mm' -o -name '*.cpp')
+OmniKit_SWIFTFLAGS = -ITweaks/Compatibility/OmniKitC/include
+OmniKit_CFLAGS = -fobjc-arc -ITweaks/Compatibility/OmniKitC/include
 
 include $(THEOS_MAKE_PATH)/tweak.mk
 
-SUBPROJECTS += OmniKitPrefs AppStoreUnlock InstallerUnlock
+SUBPROJECTS += Tweaks/Settings Tweaks/InstallFixes/AppStore Tweaks/InstallFixes/Installer
 include $(THEOS_MAKE_PATH)/aggregate.mk

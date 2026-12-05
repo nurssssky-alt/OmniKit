@@ -76,12 +76,14 @@ let package = Package(
     targets: [
         .target(
             name: "OmniKitC",
+            path: "Tweaks/Compatibility/OmniKitC",
             cSettings: [.unsafeFlags(cFlags)],
             cxxSettings: [.unsafeFlags(cxxFlags)]
         ),
         .target(
             name: "OmniKit",
             dependencies: ["OmniKitC"],
+            path: "Tweaks/Compatibility/OmniKit",
             swiftSettings: [.unsafeFlags(swiftFlags)]
         ),
     ]

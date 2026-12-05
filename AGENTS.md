@@ -1,0 +1,39 @@
+# Repository Guidelines
+
+## Project Structure & Module Organization
+
+- `Tweaks/Compatibility/` holds the Swift/Orion entry point and Objective-C bridge. Put each production compatibility fix in a separately named file in this area.
+- `Tweaks/InstallFixes/AppStore/` contains the App Store request hook; `Tweaks/InstallFixes/Installer/` contains the minimum-OS installation hook.
+- `Tweaks/Settings/` contains the Preferences bundle and localized resources. `layout/`, `control`, `OmniKit.plist`, `Package.swift`, and the root `Makefile` configure the package.
+- `tools/research/` contains experiments, diagnostics, and their tests. `docs/research/` records evidence; experimental probes are not production compatibility fixes.
+
+## Build, Test, and Development Commands
+
+Install Theos, the configured iOS SDK, and Orion before building. Run commands from the repository root:
+
+```sh
+THEOS=/path/to/theos make package  # Build a rootless package in packages/
+THEOS=/path/to/theos make clean    # Remove Theos build output
+THEOS=/path/to/theos make spm      # Generate the SwiftPM configuration
+```
+
+For Python tests, use an environment with the research tools' dependencies, including Frida:
+
+```sh
+python -m unittest discover -s tools/research/compatibility-inventory -p 'test_*.py'
+python -m unittest discover -s tools/research/observation-probe -p 'test_*.py'
+```
+
+Building does not install or launch the package. Device scripts named `test-*-device.sh` require an appropriately configured device; inspect them before running them.
+
+## Coding Style & Naming Conventions
+
+Follow the surrounding Swift, Objective-C, Logos, and Python style: four-space indentation and descriptive names. Name production fix files for their specific behavior, such as `StoreVersion.xm` or `MinimumOS.xm`. Keep hooks scoped to the intended processes and conditions. No repository-wide formatter or linter is configured.
+
+## Testing Guidelines
+
+Python tests use `unittest` and the `test_*.py` naming pattern. Add focused regression coverage for behavior changes and run the relevant tests plus a package build. For device changes, record the package version, test scenario, and observed result; distinguish installation from successful app launch. No coverage threshold is configured.
+
+## Commit & Pull Request Guidelines
+
+The existing history uses a concise, imperative commit subject, for example `Initial OmniKit compatibility and App Store fixes`. Describe the problem, implementation, and validation in pull requests; link relevant issues and include screenshots for visible Settings changes. Do not commit generated packages, local Vesper state, credentials, or device logs containing account data.

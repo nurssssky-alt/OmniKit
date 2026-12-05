@@ -24,9 +24,9 @@
       "normal_app_launch_verified": false,
       "included_in_omnikit_deb": false,
       "evidence": [
-        "research/swift-darwin-reexports/test-device.sh",
-        "research/swift-darwin-reexports/test-client-device.sh",
-        "research/swift-darwin-reexports/test-reexport-insert-device.sh"
+        "tools/research/swift-darwin-reexports/test-device.sh",
+        "tools/research/swift-darwin-reexports/test-client-device.sh",
+        "tools/research/swift-darwin-reexports/test-reexport-insert-device.sh"
       ]
     },
     {
@@ -45,8 +45,8 @@
       "normal_app_launch_verified": false,
       "included_in_omnikit_deb": false,
       "evidence": [
-        "research/swift-darwin-reexports/test-device.sh",
-        "research/swift-darwin-reexports/test-client-device.sh"
+        "tools/research/swift-darwin-reexports/test-device.sh",
+        "tools/research/swift-darwin-reexports/test-client-device.sh"
       ]
     },
     {
@@ -65,8 +65,8 @@
       "normal_app_launch_verified": false,
       "included_in_omnikit_deb": false,
       "evidence": [
-        "research/swift-darwin-reexports/test-device.sh",
-        "research/swift-darwin-reexports/test-client-device.sh"
+        "tools/research/swift-darwin-reexports/test-device.sh",
+        "tools/research/swift-darwin-reexports/test-client-device.sh"
       ]
     },
     {
@@ -83,7 +83,7 @@
       "normal_app_launch_verified": false,
       "included_in_omnikit_deb": false,
       "evidence": [
-        "research/observation-probe"
+        "tools/research/observation-probe"
       ],
       "public_corpus_absolute_dependency": {
         "builds_checked": 7,
@@ -100,7 +100,7 @@
         "positive": "tracking and mutation passed with experimental dylib via DYLD_LIBRARY_PATH",
         "negative": "dyld reported missing libswiftObservation without library path",
         "scope": "one independently built client; not complete ABI or SwiftUI integration",
-        "evidence": "research/observation-probe/test-sdk-client-device.sh"
+        "evidence": "tools/research/observation-probe/test-sdk-client-device.sh"
       }
     },
     {
@@ -117,8 +117,8 @@
       "normal_app_launch_verified": false,
       "included_in_omnikit_deb": false,
       "evidence": [
-        "research/symbols-abi-probe",
-        "research/early-dyld-probe/symbol/test-insert-image-device.sh"
+        "tools/research/symbols-abi-probe",
+        "tools/research/early-dyld-probe/symbol/test-insert-image-device.sh"
       ],
       "public_corpus_absolute_dependency": {
         "builds_checked": 7,
@@ -144,7 +144,7 @@
       "normal_app_launch_verified": false,
       "evidence": [
         "docs/research/sora-runtime-compatibility.md",
-        "research/foundation-url-probe"
+        "tools/research/foundation-url-probe"
       ]
     }
   ],
