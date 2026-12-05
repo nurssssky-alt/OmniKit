@@ -10,8 +10,11 @@ ssh "$host" "mkdir -p $remote"
 scp -O "$out/client-system" "$out/libOmniKitMetadataProbe.dylib" "$host:$remote/"
 ssh "$host" "PROBE_DIR=$remote /var/jb/bin/sh -s" <<'REMOTE'
 set -u
-for mode in baseline inserted; do
-    if [ "$mode" = inserted ]; then
+for mode in baseline inserted flat; do
+    if [ "$mode" = flat ]; then
+        output=$(DYLD_FORCE_FLAT_NAMESPACE=1 DYLD_INSERT_LIBRARIES="$PROBE_DIR/libOmniKitMetadataProbe.dylib" "$PROBE_DIR/client-system" 2>&1)
+        status=$?
+    elif [ "$mode" = inserted ]; then
         output=$(DYLD_INSERT_LIBRARIES="$PROBE_DIR/libOmniKitMetadataProbe.dylib" "$PROBE_DIR/client-system" 2>&1)
         status=$?
     else
