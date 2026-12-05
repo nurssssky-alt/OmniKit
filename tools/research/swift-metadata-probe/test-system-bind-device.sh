@@ -12,19 +12,19 @@ ssh "$host" "PROBE_DIR=$remote /var/jb/bin/sh -s" <<'REMOTE'
 set -u
 for mode in baseline inserted flat; do
     if [ "$mode" = flat ]; then
-        output=$(DYLD_FORCE_FLAT_NAMESPACE=1 DYLD_INSERT_LIBRARIES="$PROBE_DIR/libOmniKitMetadataProbe.dylib" "$PROBE_DIR/client-system" 2>&1)
+        output=$(/var/jb/usr/bin/su mobile -c "DYLD_FORCE_FLAT_NAMESPACE=1 DYLD_INSERT_LIBRARIES=$PROBE_DIR/libOmniKitMetadataProbe.dylib $PROBE_DIR/client-system" 2>&1)
         status=$?
     elif [ "$mode" = inserted ]; then
-        output=$(DYLD_INSERT_LIBRARIES="$PROBE_DIR/libOmniKitMetadataProbe.dylib" "$PROBE_DIR/client-system" 2>&1)
+        output=$(/var/jb/usr/bin/su mobile -c "DYLD_INSERT_LIBRARIES=$PROBE_DIR/libOmniKitMetadataProbe.dylib $PROBE_DIR/client-system" 2>&1)
         status=$?
     else
-        output=$("$PROBE_DIR/client-system" 2>&1)
+        output=$(/var/jb/usr/bin/su mobile -c "$PROBE_DIR/client-system" 2>&1)
         status=$?
     fi
-    if [ "$status" -eq 0 ]; then
-        echo "$mode: client launched"
-    elif printf '%s' "$output" | grep -q 'Symbol not found: _swift_getTypeByMangledNameInContext2'; then
+    if printf '%s' "$output" | grep -q 'Symbol not found: _swift_getTypeByMangledNameInContext2'; then
         echo "$mode: required libswiftCore symbol unresolved"
+    elif [ "$status" -eq 0 ] && [ "$output" = 'PASS: primitive, concrete generic, optional and invalid metadata lookups match' ]; then
+        echo "$mode: client assertions passed"
     else
         echo "$mode: unexpected result" >&2
         exit 1
