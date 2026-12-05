@@ -3,6 +3,7 @@ OUT ?= /tmp/omnikit-swift-metadata-probe
 CC := xcrun clang
 FLAGS := -target arm64-apple-ios15.0 -isysroot $(SDK)
 SWIFT := $(SDK)/usr/lib/swift
+CURRENT_SDK ?= $(shell xcrun --sdk iphoneos --show-sdk-path)
 
 all:
 	mkdir -p $(OUT)
@@ -12,3 +13,8 @@ all:
 	ldid -S $(OUT)/libOmniKitMetadataProbe.dylib
 	ldid -S $(OUT)/client
 	ldid -S $(OUT)/context
+
+system-client:
+	mkdir -p $(OUT)
+	$(CC) -target arm64-apple-ios16.0 -isysroot $(CURRENT_SDK) client.c -L$(CURRENT_SDK)/usr/lib/swift -lswiftCore -o $(OUT)/client-system
+	ldid -S $(OUT)/client-system
