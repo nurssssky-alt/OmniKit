@@ -5,3 +5,9 @@ On iPadOS 16.7.16, Claude `1.261204.19` (build `47469503860`) had previously ins
 A separate Frida spawn returned PID 17361, but attaching before resume failed with `NotSupportedError`, reporting a crash in dyld during suspended-process initialization with codes `0x6000000, 0x0`. This is evidence about that Frida launch route, not a crash report for the normal launch or identification of its missing dependency.
 
 Static inventory identifies multiple missing strong dependencies for this build, including Symbols, Observation and Synchronization. Their order and individual responsibility for the normal launch failure remain unverified. No app data or signed app files were changed.
+
+## Frida launch with temporary test libraries
+
+Frida 17.24.3 spawned the installed build with its standard-error stream captured. Without overrides, dyld reported that `/System/Library/Frameworks/Symbols.framework/Symbols` could not be loaded. A second spawn supplied a temporary research-only Symbols framework via `DYLD_FRAMEWORK_PATH`; dyld then reported missing `/usr/lib/swift/libswiftObservation.dylib`. A third spawn also supplied the existing experimental Observation library via `DYLD_LIBRARY_PATH`; dyld next reported missing `/usr/lib/swift/libswiftSynchronization.dylib`.
+
+The Symbols fixture only reproduces some exported names and does not implement Symbols behavior. Observation is an experimental build with limited tests. These observations establish the ordered library lookup failures for these Frida launch attempts, not successful symbol binding, app initialization, or behavior. The normal home-screen route remains unverified. The static Synchronization inventory lists eight strong imports in the main executable, including generic metadata and protocol requirements; an empty stub would not implement their ABI.
