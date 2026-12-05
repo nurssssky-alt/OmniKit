@@ -1,0 +1,47 @@
+{
+  "input_sha256": "17fcc4730877e19e8ffb6c6ae2d04077668af26c0e8a128105887ba70621924e",
+  "pid": 15531,
+  "overlays_loaded": {
+    "SwiftUI": true,
+    "libswiftFoundation": true,
+    "libswiftUIKit": true
+  },
+  "libraries": {
+    "Foundation": {
+      "total": 148,
+      "unresolved_strong": [],
+      "unresolved_weak_only": [],
+      "found_globally": []
+    },
+    "UIKit": {
+      "total": 4,
+      "unresolved_strong": [],
+      "unresolved_weak_only": [],
+      "found_globally": []
+    },
+    "SwiftUI": {
+      "total": 92,
+      "unresolved_strong": [
+        "$s7SwiftUI4TextV15foregroundStyleyACxAA05ShapeE0RzlF"
+      ],
+      "unresolved_weak_only": [],
+      "found_globally": []
+    },
+    "libswiftCore": {
+      "total": 224,
+      "unresolved_strong": [
+        "$ss12_ArrayBufferV19_getElementSlowPathyyXlSiFyXl_Ts5",
+        "$ss15ContiguousArrayV034_makeUniqueAndReserveCapacityIfNotD0yyFyXl_Ts5",
+        "$ss15ContiguousArrayV12_endMutationyyFyXl_Ts5",
+        "$ss15ContiguousArrayV15reserveCapacityyySiFyXl_Ts5",
+        "$ss15ContiguousArrayV36_reserveCapacityAssumingUniqueBuffer8oldCountySi_tFyXl_Ts5",
+        "$ss15ContiguousArrayV37_appendElementAssumeUniqueAndCapacity_03newD0ySi_xntFyXl_Ts5",
+        "swift_getOpaqueTypeConformance2",
+        "swift_getTypeByMangledNameInContext2",
+        "swift_getTypeByMangledNameInContextInMetadataState2"
+      ],
+      "unresolved_weak_only": [],
+      "found_globally": []
+    }
+  }
+}

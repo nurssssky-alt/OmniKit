@@ -1,0 +1,91 @@
+{
+  "input_sha256": "9bac081db721e3a0ad57d2544bcfe43759f96f847be3c2dbf4ba268fd90b3af4",
+  "pid": 15531,
+  "overlays_loaded": {
+    "SwiftUI": true,
+    "libswiftFoundation": true,
+    "libswiftUIKit": true
+  },
+  "libraries": {
+    "Foundation": {
+      "total": 121,
+      "unresolved_strong": [],
+      "unresolved_weak_only": [],
+      "found_globally": []
+    },
+    "UIKit": {
+      "total": 13,
+      "unresolved_strong": [],
+      "unresolved_weak_only": [],
+      "found_globally": []
+    },
+    "SwiftUI": {
+      "total": 566,
+      "unresolved_strong": [
+        "$s7SwiftUI10TransitionPAAE8combined4withQrqd___tAaBRd__lF",
+        "$s7SwiftUI10TransitionPAAE8combined4withQrqd___tAaBRd__lFQOMQ",
+        "$s7SwiftUI11DragGestureV15minimumDistance15coordinateSpaceAC12CoreGraphics7CGFloatV_xtcAA010CoordinateH8ProtocolRzlufC",
+        "$s7SwiftUI13AnyTransitionVyACxcAA0D0RzlufC",
+        "$s7SwiftUI14MoveTransitionV4edgeAcA4EdgeO_tcfC",
+        "$s7SwiftUI14MoveTransitionVAA0D0AAMc",
+        "$s7SwiftUI14MoveTransitionVMa",
+        "$s7SwiftUI14MoveTransitionVMn",
+        "$s7SwiftUI15ScaleTransitionVAA0D0AAMc",
+        "$s7SwiftUI15ScaleTransitionVMa",
+        "$s7SwiftUI15ScaleTransitionVMn",
+        "$s7SwiftUI15ScaleTransitionV_6anchorACSd_AA9UnitPointVtcfC",
+        "$s7SwiftUI15SensoryFeedbackV6WeightV5lightAEvgZ",
+        "$s7SwiftUI15SensoryFeedbackV6WeightVMa",
+        "$s7SwiftUI15SensoryFeedbackV6impact6weight9intensityA2C6WeightV_SdtFZ",
+        "$s7SwiftUI15SensoryFeedbackVMa",
+        "$s7SwiftUI15StrokeShapeViewVMn",
+        "$s7SwiftUI15StrokeShapeViewVyxq_q0_GAA0E0AAMc",
+        "$s7SwiftUI17ContentTransitionV11numericText5valueACSd_tFZ",
+        "$s7SwiftUI17ContentTransitionV12symbolEffect_7optionsACx_7Symbols06SymbolF7OptionsVtAF0cdiF0RzAF0iF0RzlFZ",
+        "$s7SwiftUI17OpacityTransitionVAA0D0AAMc",
+        "$s7SwiftUI17OpacityTransitionVACycfC",
+        "$s7SwiftUI17OpacityTransitionVMa",
+        "$s7SwiftUI17OpacityTransitionVMn",
+        "$s7SwiftUI20LocalCoordinateSpaceVAA0dE8ProtocolAAWP",
+        "$s7SwiftUI20LocalCoordinateSpaceVMa",
+        "$s7SwiftUI20ToolbarItemPlacementV13topBarLeadingACvgZ",
+        "$s7SwiftUI20ToolbarItemPlacementV14topBarTrailingACvgZ",
+        "$s7SwiftUI23CoordinateSpaceProtocolPA2A05LocalcD0VRszrlE5localAEvgZ",
+        "$s7SwiftUI29_DiscreteSymbolEffectModifierVMn",
+        "$s7SwiftUI4TextV15foregroundStyleyACxAA05ShapeE0RzlF",
+        "$s7SwiftUI4ViewPAAE15sensoryFeedback_7trigger9conditionQrAA07SensoryE0V_qd__Sbqd___qd__tctSQRd__lF",
+        "$s7SwiftUI4ViewPAAE15sensoryFeedback_7trigger9conditionQrAA07SensoryE0V_qd__Sbqd___qd__tctSQRd__lFQOMQ",
+        "$s7SwiftUI4ViewPAAE8onChange2of7initial_Qrqd___Sbyqd___qd__tctSQRd__lF",
+        "$s7SwiftUI4ViewPAAE8onChange2of7initial_Qrqd___Sbyqd___qd__tctSQRd__lFQOMQ"
+      ],
+      "unresolved_weak_only": [
+        "$s7SwiftUI11WindowGroupV2id5title11lazyContentACyxGSSSg_AA4TextVSgxyctcfC",
+        "$s7SwiftUI4ViewPAAE11glassEffect_2inQrAA5GlassV_qd__tAA5ShapeRd__lF",
+        "$s7SwiftUI4ViewPAAE11glassEffect_2inQrAA5GlassV_qd__tAA5ShapeRd__lFQOMQ",
+        "$s7SwiftUI5GlassV11interactiveyACSbF",
+        "$s7SwiftUI5GlassV4tintyAcA5ColorVSgF",
+        "$s7SwiftUI5GlassV7regularACvgZ",
+        "$s7SwiftUI5GlassVMa"
+      ],
+      "found_globally": []
+    },
+    "libswiftCore": {
+      "total": 265,
+      "unresolved_strong": [
+        "$sSa034_makeUniqueAndReserveCapacityIfNotB0yyFyXl_Ts5",
+        "$sSa16_createNewBuffer14bufferIsUnique15minimumCapacity13growForAppendySb_SiSbtFyXl_Ts5",
+        "$sSa37_appendElementAssumeUniqueAndCapacity_03newB0ySi_xntFyXl_Ts5",
+        "$ss12_ArrayBufferV19_getElementSlowPathyyXlSiFyXl_Ts5",
+        "$ss15ContiguousArrayV034_makeUniqueAndReserveCapacityIfNotD0yyFyXl_Ts5",
+        "$ss15ContiguousArrayV12_endMutationyyFyXl_Ts5",
+        "$ss15ContiguousArrayV36_reserveCapacityAssumingUniqueBuffer8oldCountySi_tFyXl_Ts5",
+        "$ss15ContiguousArrayV37_appendElementAssumeUniqueAndCapacity_03newD0ySi_xntFyXl_Ts5",
+        "swift_getOpaqueTypeConformance2",
+        "swift_getTypeByMangledNameInContext2",
+        "swift_getTypeByMangledNameInContextInMetadataState2"
+      ],
+      "unresolved_weak_only": [],
+      "found_globally": []
+    }
+  }
+}

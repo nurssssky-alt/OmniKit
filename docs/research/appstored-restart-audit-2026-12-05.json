@@ -1,0 +1,97 @@
+{
+  "observed_at": "2026-12-05",
+  "device": {
+    "model": "iPad6,4",
+    "os": "iPadOS 16.7.16"
+  },
+  "installed_omnikit_package": {
+    "version": "0.0.1-13+debug",
+    "source": "dpkg install output on iPad"
+  },
+  "appstored": {
+    "pid": 13474,
+    "process_start_local": "restarted by 0.0.1-13 postinst during this session",
+    "loaded_module": "OmniKitStore.dylib",
+    "module_file_timestamp_local": "not used as restart evidence",
+    "module_loaded_verified_by_frida": true
+  },
+  "package_restart_behavior": {
+    "previous_deb_control_archive_files": [
+      "control"
+    ],
+    "previous_deb_postinst_present": false,
+    "installed_deb_postinst_present": true,
+    "installed_deb_postinst_action": "launchctl kickstart -k user/501/com.apple.appstored",
+    "settings_toggle_restart": "OmniKitPrefs invokes launchctl kickstart -k user/foreground/com.apple.appstored when App Store Unlock is enabled"
+  },
+  "manual_restart_verification_this_session": {
+    "command": "launchctl kickstart -k user/501/com.apple.appstored",
+    "previous_pid": 11268,
+    "new_pid": 13379,
+    "service_state": "running",
+    "loaded_module_verified_by_frida": "OmniKitStore.dylib"
+  },
+  "source_fix": {
+    "postinst_path": "layout/DEBIAN/postinst",
+    "action": "kickstart appstored after DEB install/upgrade",
+    "package_containing_fix_is_installed": true,
+    "package_version": "0.0.1-13+debug",
+    "postinst_confirmed_in_deb": true
+  },
+  "automatic_postinst_verification_this_session": {
+    "previous_pid": 13379,
+    "new_pid": 13474,
+    "service_state": "running",
+    "loaded_module_verified_by_vesper_frida": "OmniKitStore.dylib"
+  },
+  "conclusion": "Package 0.0.1-12 did not restart appstored. Package 0.0.1-13 now does; installation changed the appstored PID from 13379 to 13474, and Vesper Frida verified OmniKitStore.dylib in the replacement process.",
+  "live_process_recheck": {
+    "observed_at": "2026-12-05",
+    "source": "read-only SSH process listing after the Vesper App Store attempt",
+    "appstored_pid": 13474,
+    "installed_package_version": "0.0.1-13+debug",
+    "prior_postinst_restart_pid": 13379,
+    "replacement_process_still_running": true,
+    "loaded_module_verification": "Vesper Frida confirmed OmniKitStore.dylib in PID 13474 after installation"
+  },
+  "latest_deployment": {
+    "package_version": "0.0.1-17+debug",
+    "package_sha256": "7af04a422bf11b7d19d30d2045ba1148cbd966ff5c69726562f939c150d5fd7b",
+    "installed_on_device": true,
+    "appstored": {
+      "previous_pid": 13474,
+      "current_pid": 14778,
+      "postinst_restart_observed": true,
+      "new_module_load_verified": false
+    },
+    "installd": {
+      "previous_pid": 11270,
+      "current_pid": 14824,
+      "restart_command": "launchctl kickstart -k user/501/com.apple.mobile.installd",
+      "service_state": "running",
+      "new_module_load_verified": false
+    },
+    "app_store_processes": {
+      "AppStore_pid": 13782,
+      "ProductPageExtension_pid": 14620,
+      "new_module_load_verified": false,
+      "restart_approval_id": "approval_530b3165c88949fcbb0c2241b4abfcba",
+      "restart_status": "waiting for local operator approval"
+    }
+  },
+  "connection_error_recovery": {
+    "observed_appstore_pid": 14879,
+    "reported_error": "App Store connection error",
+    "device_log": "TCP/TLS connected, HTTP 304, then JetEngine MissingEncryptionKey identifier=3 and error page",
+    "store_preference": false,
+    "installer_minimum_os_preference": true,
+    "appstored_pid_after_preference_change": 14926,
+    "vesper_ui_capture": "NOT_FOUND: App Store not running; visible recovery not confirmed",
+    "appstore_restart_approval_id": "approval_d782da3efdbe4bc09c752798708ef039",
+    "appstore_restart_approval_status": "approved locally",
+    "appstore_pid_after_restart": 15154,
+    "appstore_launch": "observed in fresh read-only process snapshot",
+    "vesper_frida_result": "TransportError: connection closed during script_create",
+    "latest_purchase_result": "Claude purchase cancelled by Apple with AMSErrorDomain code 305; message requires iOS 18.0 or later; no asset or installer activity in captured interval"
+  }
+}

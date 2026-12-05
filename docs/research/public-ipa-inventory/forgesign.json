@@ -1,0 +1,358 @@
+{
+  "bundle_identifier": "com.forgesign.mobile",
+  "version": "2.8.9",
+  "build": "40",
+  "minimum_os_plist": "16.0",
+  "main_executable": "ForgeSign",
+  "images": [
+    {
+      "path": "ForgeSign",
+      "role": "main",
+      "sha256": "3afe6b2206ef759851bfa5fb01058432ba271f6beb4cf9834ed3f96986afba0f",
+      "slices": [
+        {
+          "architecture": "arm64",
+          "platforms": [
+            {
+              "platform": "iOS",
+              "minimum_os": "16.0",
+              "sdk": "26.5"
+            }
+          ],
+          "dependencies": [
+            {
+              "path": "/usr/lib/libc++.1.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/Security.framework/Security",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/UIKit.framework/UIKit",
+              "attributes": []
+            },
+            {
+              "path": "@rpath/AltSign-Dynamic.framework/AltSign-Dynamic",
+              "attributes": []
+            },
+            {
+              "path": "@rpath/OpenSSL.framework/OpenSSL",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/Foundation.framework/Foundation",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/libobjc.A.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/libSystem.B.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/AVFAudio.framework/AVFAudio",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/Combine.framework/Combine",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/CryptoKit.framework/CryptoKit",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/ImageIO.framework/ImageIO",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftAVFoundation.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftCore.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftCoreAudio.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftCoreFoundation.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftCoreImage.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftCoreMIDI.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftCoreMedia.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftDarwin.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftDispatch.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftMetal.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftOSLog.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftObjectiveC.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftQuartzCore.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftSpatial.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftXPC.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswift_Concurrency.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftos.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftsimd.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftUIKit.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftNetwork.dylib",
+              "attributes": []
+            }
+          ]
+        }
+      ],
+      "metadata_tool": "dyld_info"
+    },
+    {
+      "path": "Frameworks/AltSign-Dynamic.framework/AltSign-Dynamic",
+      "role": "framework",
+      "sha256": "bb9281bd0724fa0364dddebbc6340eedfcdc8847290bf15b40cc9fb08632e70d",
+      "slices": [
+        {
+          "architecture": "arm64",
+          "platforms": [
+            {
+              "platform": "iOS",
+              "minimum_os": "16.0",
+              "sdk": "26.5"
+            }
+          ],
+          "dependencies": [
+            {
+              "path": "/usr/lib/libc++.1.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/Security.framework/Security",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/UIKit.framework/UIKit",
+              "attributes": []
+            },
+            {
+              "path": "@rpath/OpenSSL.framework/OpenSSL",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/Foundation.framework/Foundation",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/libobjc.A.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/libSystem.B.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/libz.1.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftCore.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftCoreFoundation.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftCoreImage.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftDarwin.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftDispatch.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftMetal.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftOSLog.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftObjectiveC.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftQuartzCore.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftSpatial.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftXPC.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftos.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftsimd.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftUIKit.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            }
+          ]
+        }
+      ],
+      "metadata_tool": "dyld_info"
+    },
+    {
+      "path": "Frameworks/OpenSSL.framework/OpenSSL",
+      "role": "framework",
+      "sha256": "07f03d0376d87f502c721b64603ad1fdb3a2c12388c4ac8058231ccfc2186eb5",
+      "slices": [
+        {
+          "architecture": "arm64",
+          "platforms": [
+            {
+              "platform": "iOS",
+              "minimum_os": "16.0",
+              "sdk": "26.5"
+            }
+          ],
+          "dependencies": [
+            {
+              "path": "/usr/lib/libSystem.B.dylib",
+              "attributes": []
+            }
+          ]
+        }
+      ],
+      "metadata_tool": "dyld_info"
+    }
+  ],
+  "errors": []
+}

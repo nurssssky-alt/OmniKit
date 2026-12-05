@@ -1,0 +1,1002 @@
+{
+  "bundle_identifier": "com.metrolist.MetrolistApp",
+  "process": "AppStore",
+  "pid": 15531,
+  "method": "access(F_OK) and _dyld_shared_cache_contains_path in attached process; no dlopen",
+  "capabilities": {
+    "shared_cache_api": true,
+    "access_api": true
+  },
+  "absolute_dependency_count": 61,
+  "dependencies": [
+    {
+      "path": "/System/Library/Frameworks/AVFAudio.framework/AVFAudio",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/AVFoundation.framework/AVFoundation",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/AppIntents.framework/AppIntents",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/AudioToolbox.framework/AudioToolbox",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/BackgroundTasks.framework/BackgroundTasks",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Combine.framework/Combine",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CoreData.framework/CoreData",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CoreMedia.framework/CoreMedia",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CoreTelephony.framework/CoreTelephony",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CoreText.framework/CoreText",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CoreVideo.framework/CoreVideo",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Foundation.framework/Foundation",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/IOSurface.framework/IOSurface",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/MediaPlayer.framework/MediaPlayer",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/MediaToolbox.framework/MediaToolbox",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Metal.framework/Metal",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/MetricKit.framework/MetricKit",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Network.framework/Network",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/PDFKit.framework/PDFKit",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/PhotosUI.framework/PhotosUI",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/QuartzCore.framework/QuartzCore",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Security.framework/Security",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/UIKit.framework/UIKit",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/UniformTypeIdentifiers.framework/UniformTypeIdentifiers",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/WebKit.framework/WebKit",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/WidgetKit.framework/WidgetKit",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/_AppIntents_SwiftUI.framework/_AppIntents_SwiftUI",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/libSystem.B.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Sentry.framework/Sentry",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/libc++.1.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/libobjc.A.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/libz.1.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftAVFoundation.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCore.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreAudio.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreFoundation.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreGraphics.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreImage.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreLocation.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreMIDI.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreMedia.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftDarwin.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftDataDetection.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftDispatch.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftFoundation.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftIntents.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftMetal.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftNetwork.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftOSLog.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftObjectiveC.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftPhotosUI.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftQuartzCore.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftSpatial.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftUIKit.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftXPC.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswift_Concurrency.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftos.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftsimd.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Metrolist",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    }
+  ]
+}

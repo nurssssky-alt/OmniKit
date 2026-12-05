@@ -1,0 +1,484 @@
+{
+  "bundle_identifier": "com.metrolist.MetrolistApp",
+  "version": "14.1.0",
+  "build": "14.1.0",
+  "minimum_os_plist": "15.0",
+  "main_executable": "Metrolist",
+  "images": [
+    {
+      "path": "Frameworks/Sentry.framework/Sentry",
+      "role": "framework",
+      "sha256": "e4e174991f68e25940c8068da016a5c12540633c34f38f1bce8a35fd88d2a232",
+      "slices": [
+        {
+          "architecture": "arm64",
+          "platforms": [
+            {
+              "platform": "iOS",
+              "minimum_os": "100.0",
+              "sdk": "26.5"
+            }
+          ],
+          "dependencies": [
+            {
+              "path": "/usr/lib/libSystem.B.dylib",
+              "attributes": []
+            }
+          ]
+        }
+      ],
+      "metadata_tool": "dyld_info"
+    },
+    {
+      "path": "Metrolist",
+      "role": "main",
+      "sha256": "a0b8981470bf634d34efc042bf1214d28085d18c895a25a6ab1947bd0c6112e7",
+      "slices": [
+        {
+          "architecture": "arm64",
+          "platforms": [
+            {
+              "platform": "iOS",
+              "minimum_os": "15.0",
+              "sdk": "26.5"
+            }
+          ],
+          "dependencies": [
+            {
+              "path": "/usr/lib/libc++.1.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/Foundation.framework/Foundation",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/libobjc.A.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/libSystem.B.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/AVFAudio.framework/AVFAudio",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/AVFoundation.framework/AVFoundation",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/AppIntents.framework/AppIntents",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/System/Library/Frameworks/AudioToolbox.framework/AudioToolbox",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/BackgroundTasks.framework/BackgroundTasks",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/Combine.framework/Combine",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/CoreData.framework/CoreData",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/CoreMedia.framework/CoreMedia",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/CoreTelephony.framework/CoreTelephony",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/CoreText.framework/CoreText",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/CoreVideo.framework/CoreVideo",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/IOSurface.framework/IOSurface",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/MediaPlayer.framework/MediaPlayer",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/MediaToolbox.framework/MediaToolbox",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/Metal.framework/Metal",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/MetricKit.framework/MetricKit",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/Network.framework/Network",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/PDFKit.framework/PDFKit",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/PhotosUI.framework/PhotosUI",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/QuartzCore.framework/QuartzCore",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/Security.framework/Security",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/UIKit.framework/UIKit",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/UniformTypeIdentifiers.framework/UniformTypeIdentifiers",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/WebKit.framework/WebKit",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/WidgetKit.framework/WidgetKit",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/libz.1.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftAVFoundation.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftCore.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftCoreAudio.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftCoreFoundation.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftCoreImage.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftCoreLocation.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftCoreMIDI.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftCoreMedia.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftDarwin.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftDataDetection.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftDispatch.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftIntents.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftMetal.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftOSLog.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftObjectiveC.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftQuartzCore.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftSpatial.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftXPC.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswift_Concurrency.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftos.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftsimd.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftFoundation.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftCoreGraphics.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftNetwork.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftUIKit.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftPhotosUI.dylib",
+              "attributes": []
+            }
+          ]
+        }
+      ],
+      "metadata_tool": "dyld_info"
+    },
+    {
+      "path": "PlugIns/MetrolistWidget.appex/MetrolistWidget",
+      "role": "extension",
+      "sha256": "768c4fe9de665bcda73d6ccdd434353c54af2a235baa9e916832103b639d1228",
+      "slices": [
+        {
+          "architecture": "arm64",
+          "platforms": [
+            {
+              "platform": "iOS",
+              "minimum_os": "17.0",
+              "sdk": "26.5"
+            }
+          ],
+          "dependencies": [
+            {
+              "path": "/System/Library/Frameworks/Foundation.framework/Foundation",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/libobjc.A.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/libSystem.B.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/AppIntents.framework/AppIntents",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/UIKit.framework/UIKit",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/System/Library/Frameworks/WidgetKit.framework/WidgetKit",
+              "attributes": []
+            },
+            {
+              "path": "/System/Library/Frameworks/_AppIntents_SwiftUI.framework/_AppIntents_SwiftUI",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftCore.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftCoreFoundation.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftCoreImage.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftCoreLocation.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftDarwin.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftDispatch.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftIntents.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftMetal.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftOSLog.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftObjectiveC.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftQuartzCore.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftSpatial.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftXPC.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswift_Concurrency.dylib",
+              "attributes": []
+            },
+            {
+              "path": "/usr/lib/swift/libswiftos.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            },
+            {
+              "path": "/usr/lib/swift/libswiftsimd.dylib",
+              "attributes": [
+                "weak-link"
+              ]
+            }
+          ]
+        }
+      ],
+      "metadata_tool": "dyld_info"
+    }
+  ],
+  "errors": []
+}

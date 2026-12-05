@@ -1,0 +1,106 @@
+{
+  "bundle": "com.anthropic.claude",
+  "version": "1.261204.19",
+  "build": "47469503860",
+  "method": "llvm-objdump bind/lazy-bind/weak-bind; protected installed image; static only",
+  "images": [
+    {
+      "image": "Claude",
+      "sha256": "9841c7a44af90a3c7d3f988300e977915edc3600eff80b07167cb2d38246a2e0",
+      "imports": [
+        {
+          "name": "_$s15Synchronization19AtomicRepresentableP06decodeB14Representationyx0bE0QznFZTj",
+          "weak_only": false
+        },
+        {
+          "name": "_$s15Synchronization19AtomicRepresentableTL",
+          "weak_only": false
+        },
+        {
+          "name": "_$s15Synchronization5MutexVMa",
+          "weak_only": false
+        },
+        {
+          "name": "_$s15Synchronization5MutexVMn",
+          "weak_only": false
+        },
+        {
+          "name": "_$s15Synchronization5_CellVMa",
+          "weak_only": false
+        },
+        {
+          "name": "_$s15Synchronization5_CellVMn",
+          "weak_only": false
+        },
+        {
+          "name": "_$s15Synchronization6AtomicVMn",
+          "weak_only": false
+        },
+        {
+          "name": "_$s20AtomicRepresentation15Synchronization0A13RepresentablePTl",
+          "weak_only": false
+        }
+      ]
+    },
+    {
+      "image": "PlugIns/WidgetExtension.appex/WidgetExtension",
+      "sha256": "5328e82f084488516c6e54ab19f9683297bc73b953799bc12eef93e15a4f2bf6",
+      "imports": [
+        {
+          "name": "_$s15Synchronization5MutexVMa",
+          "weak_only": false
+        },
+        {
+          "name": "_$s15Synchronization5MutexVMn",
+          "weak_only": false
+        },
+        {
+          "name": "_$s15Synchronization5_CellVMa",
+          "weak_only": false
+        }
+      ]
+    },
+    {
+      "image": "PlugIns/CCRNotificationContent.appex/CCRNotificationContent",
+      "sha256": "e42ae9e286a7a0407d3e4c16793aeb14c4526860b14670e78109089e32c31c35",
+      "imports": [
+        {
+          "name": "_$s15Synchronization5MutexVMn",
+          "weak_only": false
+        }
+      ]
+    },
+    {
+      "image": "PlugIns/ClaudeNotificationService.appex/ClaudeNotificationService",
+      "sha256": "206e567fc71bf5235c946e0f84b684e3d78356ee3a53eca339f134f1108b2cba",
+      "imports": [
+        {
+          "name": "_$s15Synchronization5MutexVMa",
+          "weak_only": false
+        },
+        {
+          "name": "_$s15Synchronization5MutexVMn",
+          "weak_only": false
+        },
+        {
+          "name": "_$s15Synchronization5_CellVMa",
+          "weak_only": false
+        }
+      ]
+    },
+    {
+      "image": "PlugIns/ShareExtension.appex/ShareExtension",
+      "sha256": "2c3f9620f63eda9138df5ff41046824a898e61c27d736f806b0d841124a52040",
+      "imports": [
+        {
+          "name": "_$s15Synchronization5MutexVMa",
+          "weak_only": false
+        },
+        {
+          "name": "_$s15Synchronization5MutexVMn",
+          "weak_only": false
+        }
+      ]
+    }
+  ]
+}

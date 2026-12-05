@@ -1,0 +1,483 @@
+{
+  "bundle_identifier": "dev.modernamusement.sift",
+  "process": "AppStore",
+  "pid": 15531,
+  "method": "access(F_OK) and _dyld_shared_cache_contains_path in attached process; no dlopen",
+  "capabilities": {
+    "shared_cache_api": true,
+    "access_api": true
+  },
+  "absolute_dependency_count": 34,
+  "dependencies": [
+    {
+      "path": "/System/Library/Frameworks/Combine.framework/Combine",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Contacts.framework/Contacts",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Foundation.framework/Foundation",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Photos.framework/Photos",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Symbols.framework/Symbols",
+      "shared_cache": false,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/UIKit.framework/UIKit",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Vision.framework/Vision",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/libSystem.B.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/libobjc.A.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftAVFoundation.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftAccelerate.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCore.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreAudio.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreFoundation.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreGraphics.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreImage.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreLocation.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreMIDI.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreMedia.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftDarwin.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftDispatch.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftMetal.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftOSLog.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftObjectiveC.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftQuartzCore.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftSpatial.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftXPC.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswift_Concurrency.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftos.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftsimd.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Sift",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    }
+  ]
+}

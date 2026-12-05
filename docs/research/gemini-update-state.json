@@ -1,0 +1,139 @@
+{
+  "observed_at": "2026-12-05",
+  "bundle_identifier": "com.google.gemini",
+  "installed": {
+    "version": "1.2026.1870010",
+    "build": "1.2026.1870010.0",
+    "minimum_os": "16.0",
+    "sdk": "iphoneos26.2",
+    "source": "Installed Gemini.app Info.plist read from iPad"
+  },
+  "new_public_catalog_build": {
+    "version": "1.2026.4770304",
+    "minimum_os": "18.2",
+    "source": "Apple lookup API, country us and gm; Apple App Store gm page",
+    "binary_acquired": false
+  },
+  "update_stages": {
+    "product_page": {
+      "status": "observed",
+      "result": "Open",
+      "source": "User observation on 2026-12-05"
+    },
+    "account_app_updates_feed": {
+      "status": "observed",
+      "result": "The App Updates list is empty; Gemini is absent",
+      "source": "User correction on 2026-12-05"
+    },
+    "specific_update_version_offered": {
+      "status": "not_offered_in_feed",
+      "version": null
+    },
+    "download_request": {
+      "status": "not_initiated",
+      "notes": "The passive appstored trace saw an Apple asset request that the user identified as a Claude IPA, not Gemini. The user did not tap Update."
+    },
+    "package_received": {
+      "status": "not_observed"
+    },
+    "installation": {
+      "status": "not_attempted"
+    },
+    "launch_and_data_integrity": {
+      "status": "not_attempted",
+      "installed_copy_preserved": true
+    }
+  },
+  "device_reported_os_version": {
+    "current_device": "16.7.16",
+    "current_hook_value": "18.3.0 (package 0.0.1-17+debug installed)",
+    "hook_scope": "Apple HTTPS requests from appstored, AppStore, and ProductPageExtension; request construction rewrites User-Agent/client-info version tokens and explicit osVersion/mtOsVersion header, query, form, or JSON fields",
+    "catalog_query_value_observed": false,
+    "buy_product_user_agent_observed": "18.0.0 in the historical pre-0.0.1-17 trace; 18.3.0 not yet observed on the wire",
+    "buy_product_os_version_query_or_header_observed": false,
+    "asset_request_attribution": "Claude IPA per user; historical User-Agent iOS/16.7.16"
+  },
+  "latest_implementation": {
+    "package_version": "0.0.1-17+debug",
+    "package_sha256": "7af04a422bf11b7d19d30d2045ba1148cbd966ff5c69726562f939c150d5fd7b",
+    "store_reporting_version": "18.3.0",
+    "installer_minimum_os_bypass": "all bundle identifiers; only MIInstallerErrorDomain code 9 is suppressed",
+    "appstored_pid_after_postinst": 14778,
+    "installd_pid_after_restart": 14824,
+    "AppStore_pid_at_initial_postdeploy_check": 13782,
+    "ProductPageExtension_pid_at_initial_postdeploy_check": 14620,
+    "AppStore_restart_approval_id": "approval_d782da3efdbe4bc09c752798708ef039",
+    "AppStore_restart_approval_status": "approved locally; Vesper launched AppStore PID 15154, but Frida script creation failed",
+    "store_spoof_temporarily_disabled": true,
+    "minimum_os_install_bypass_enabled": true,
+    "update_button_retested": false,
+    "gemini_binary_acquired": false,
+    "existing_gemini_data_preserved": true,
+    "AppStore_pid_after_restart": 15154
+  },
+  "app_store_connection_error": {
+    "reported_by_user": true,
+    "device_log": {
+      "appstore_transport": "TCP and TLS connected successfully",
+      "http_response_status": 304,
+      "client_decode_error": "JetEngine.AsyncObjectGraphError: MissingEncryptionKey identifier=3",
+      "error_page_shown": true
+    },
+    "likely_cause": "The iOS 18.3 response metadata may select an encrypted response that the iOS 16 App Store client cannot decode; causality is not confirmed.",
+    "recovery_state": {
+      "appStoreUnlockEnabled": false,
+      "minimumOSInstallBypassEnabled": true,
+      "appstored_pid": 14926,
+      "AppStore_running_at_latest_Vesper_capture": false,
+      "ProductPageExtension_pid": 14620,
+      "visible_recovery_confirmed": false
+    }
+  },
+  "latest_follow_up": {
+    "date": "2026-12-05",
+    "user_report": "App Store still reports failure; user says Apple is not providing the IPA",
+    "device_process_snapshot": {
+      "AppStore_pid": 15154,
+      "appstored_pid": 14926,
+      "ProductPageExtension_pid": 14620,
+      "installd_pid": 14824
+    },
+    "restart_request": {
+      "action": "app_restart",
+      "bundle_identifier": "com.apple.AppStore",
+      "approval_id": "approval_d782da3efdbe4bc09c752798708ef039",
+      "approval_status": "approved_locally",
+      "result": "AppStore process launched; Vesper Frida script_create returned TransportError"
+    },
+    "current_purchase_attempt": {
+      "observed_offer_action": "App Store offer-button event for Claude (actor not established)",
+      "appstored_purchase_error_domain": "AMSErrorDomain",
+      "appstored_purchase_error_code": 305,
+      "server_status": 200,
+      "server_message": "requires iOS 18.0 or later",
+      "ipa_asset_request_observed": false,
+      "installer_activity_observed": false
+    },
+    "hook_rewrite_log_events_in_recent_archive": {
+      "appstored": 0,
+      "AppStore": 0,
+      "ProductPageExtension": 0
+    },
+    "recent_archive_missing_encryption_key_event_observed": false,
+    "store_rewrite_enabled": false,
+    "installer_minimum_os_bypass_enabled": true,
+    "ui_screenshot_obtained": false,
+    "ui_screenshot_reason": "screenshotr service unavailable without mounted Developer disk image",
+    "live_header_capture_obtained": false,
+    "gemini_binary_acquired": false,
+    "existing_gemini_data_preserved": true,
+    "separate_appstore_network_task": {
+      "observed_at": "20:33:18",
+      "tls": "connected",
+      "http_status": 200,
+      "request_bytes": 5693,
+      "response_bytes": 527,
+      "relationship_to_purchase_transaction": "not established"
+    }
+  }
+}

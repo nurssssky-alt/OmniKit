@@ -1,0 +1,78 @@
+{
+  "observed_at": "2026-12-05",
+  "collection": {
+    "method": "Device log archive via idevicesyslog; locally filtered for appstored, installd, and installcoordinationd",
+    "requested_age_seconds": 7200,
+    "collection_end_approximate_local": "2026-12-05 17:22",
+    "raw_archive_retained": false
+  },
+  "device": {
+    "model": "iPad6,4",
+    "os": "iPadOS 16.7.16",
+    "build": "20H392"
+  },
+  "app": {
+    "bundle_identifier": "com.anthropic.claude",
+    "app_store_item_id": "6473753684",
+    "minimum_os_from_installer_log": "18.0"
+  },
+  "attempts": [
+    {
+      "start": "2026-12-05 17:08:16",
+      "purchase_task": "completed",
+      "placeholder_install": "succeeded; placeholder only",
+      "ipa_transfer": {
+        "completed": true,
+        "bytes": 170399744,
+        "time": "2026-12-05 17:08:51"
+      },
+      "install_new_started": "2026-12-05 17:09:01",
+      "installer_result": {
+        "domain": "MIInstallerErrorDomain",
+        "code": 9,
+        "legacy_error": "DeviceOSVersionTooLow",
+        "observed_os": "16.7.16",
+        "required_os": "18.0"
+      },
+      "user_presentable_error": {
+        "domain": "IXUserPresentableErrorDomain",
+        "code": 16
+      }
+    },
+    {
+      "start": "2026-12-05 17:16:09",
+      "purchase_task": "completed",
+      "placeholder_install": "succeeded; placeholder only",
+      "ipa_transfer": {
+        "completed": true,
+        "bytes": 170399744,
+        "time": "2026-12-05 17:17:17"
+      },
+      "install_new_started": "2026-12-05 17:17:18",
+      "installer_result": {
+        "domain": "MIInstallerErrorDomain",
+        "code": 9,
+        "legacy_error": "DeviceOSVersionTooLow",
+        "observed_os": "16.7.16",
+        "required_os": "18.0"
+      },
+      "user_presentable_error": {
+        "domain": "IXUserPresentableErrorDomain",
+        "code": 16
+      }
+    }
+  ],
+  "omnikit_installer_hook": {
+    "target_process": "installd",
+    "allowed_bundle_identifier": "com.openai.noface",
+    "allowed_error_domain": "MIInstallerErrorDomain",
+    "allowed_error_code": 9,
+    "claude_is_allowlisted": false
+  },
+  "post_state": {
+    "claude_in_user_app_inventory": false,
+    "existing_app_data_modified": false
+  },
+  "interpretation": "The IPA transfer completed; the install failed at the local MinimumOS check. The evidence does not indicate a broken download hook or a signature/FairPlay failure.",
+  "privacy": "No Apple account identifiers, request IDs, full URLs, signed asset paths, or hardware identifiers retained."
+}

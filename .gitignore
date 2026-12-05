@@ -1,0 +1,15 @@
+.DS_Store
+/.build
+/Packages
+/*.xcodeproj
+xcuserdata/
+
+.theos
+/packages
+.theos/
+packages/
+.DS_Store
+
+/tools/vesper/
+__pycache__/
+*.py[cod]

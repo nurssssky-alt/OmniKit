@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "generated": "2026-12-05",
+  "target_device": {
+    "model": "iPad6,4",
+    "os": "iPadOS 16.7.16",
+    "architecture": "arm64"
+  },
+  "scope": "Research evidence and release gates; not a runtime activation manifest.",
+  "adapters": [
+    {
+      "id": "swift-darwin-errno",
+      "source_install_name": "/usr/lib/swift/libswift_errno.dylib",
+      "replacement_kind": "re-export of the original libswiftDarwin",
+      "target_os_profile": "iPadOS 16.7.16",
+      "architecture": "arm64",
+      "exports_observed_in_sora": 4,
+      "dlsym_addresses_match": true,
+      "independent_client_calls": [
+        "errno getter/setter",
+        "POSIXErrorCode initializer/rawValue"
+      ],
+      "direct_missing_install_name_preload": true,
+      "normal_app_launch_verified": false,
+      "included_in_omnikit_deb": false,
+      "evidence": [
+        "research/swift-darwin-reexports/test-device.sh",
+        "research/swift-darwin-reexports/test-client-device.sh",
+        "research/swift-darwin-reexports/test-reexport-insert-device.sh"
+      ]
+    },
+    {
+      "id": "swift-darwin-signal",
+      "source_install_name": "/usr/lib/swift/libswift_signal.dylib",
+      "replacement_kind": "re-export of the original libswiftDarwin",
+      "target_os_profile": "iPadOS 16.7.16",
+      "architecture": "arm64",
+      "exports_observed_in_sora": 1,
+      "dlsym_addresses_match": true,
+      "independent_client_calls": [
+        "SIG_IGN getter",
+        "signal registration and restoration"
+      ],
+      "direct_missing_install_name_preload": false,
+      "normal_app_launch_verified": false,
+      "included_in_omnikit_deb": false,
+      "evidence": [
+        "research/swift-darwin-reexports/test-device.sh",
+        "research/swift-darwin-reexports/test-client-device.sh"
+      ]
+    },
+    {
+      "id": "swift-darwin-stdio",
+      "source_install_name": "/usr/lib/swift/libswift_stdio.dylib",
+      "replacement_kind": "re-export of the original libswiftDarwin",
+      "target_os_profile": "iPadOS 16.7.16",
+      "architecture": "arm64",
+      "exports_observed_in_sora": 1,
+      "dlsym_addresses_match": true,
+      "independent_client_calls": [
+        "stderr getter",
+        "fileno"
+      ],
+      "direct_missing_install_name_preload": false,
+      "normal_app_launch_verified": false,
+      "included_in_omnikit_deb": false,
+      "evidence": [
+        "research/swift-darwin-reexports/test-device.sh",
+        "research/swift-darwin-reexports/test-client-device.sh"
+      ]
+    },
+    {
+      "id": "observation-swift-5-9-probe",
+      "source_install_name": "/usr/lib/swift/libswiftObservation.dylib",
+      "replacement_kind": "experimental source backport with pthread bridge",
+      "target_os_profile": "iPadOS 16.7.16",
+      "architecture": "arm64",
+      "exports_observed_in_sora": 9,
+      "behavioral_probe_passed": true,
+      "swift_abi_equivalence_verified": false,
+      "swiftui_integration_verified": false,
+      "direct_missing_install_name_preload": false,
+      "normal_app_launch_verified": false,
+      "included_in_omnikit_deb": false,
+      "evidence": [
+        "research/observation-probe"
+      ],
+      "public_corpus_absolute_dependency": {
+        "builds_checked": 7,
+        "required_by": [
+          "com.liuliuya.PiliNative"
+        ],
+        "evidence": "docs/research/public-ios16-paths/lilite.json",
+        "level": "load command and path absence; no runtime binding"
+      },
+      "new_sdk_client_control": {
+        "sdk": "iPhoneOS 26.5",
+        "target": "arm64 iOS 17.0",
+        "device": "iPadOS 16.7.16",
+        "positive": "tracking and mutation passed with experimental dylib via DYLD_LIBRARY_PATH",
+        "negative": "dyld reported missing libswiftObservation without library path",
+        "scope": "one independently built client; not complete ABI or SwiftUI integration",
+        "evidence": "research/observation-probe/test-sdk-client-device.sh"
+      }
+    },
+    {
+      "id": "symbols-sora-subset",
+      "source_install_name": "/System/Library/Frameworks/Symbols.framework/Symbols",
+      "replacement_kind": "name-matching fixture",
+      "target_os_profile": "iPadOS 16.7.16",
+      "architecture": "arm64",
+      "exports_observed_in_sora": 16,
+      "name_match_passed": true,
+      "swift_abi_equivalence_verified": false,
+      "behavioral_probe_passed": false,
+      "direct_missing_install_name_mechanism_passed_with_marker_only": true,
+      "normal_app_launch_verified": false,
+      "included_in_omnikit_deb": false,
+      "evidence": [
+        "research/symbols-abi-probe",
+        "research/early-dyld-probe/symbol/test-insert-image-device.sh"
+      ],
+      "public_corpus_absolute_dependency": {
+        "builds_checked": 7,
+        "required_by": [
+          "com.liuliuya.PiliNative",
+          "dev.modernamusement.sift"
+        ],
+        "evidence": [
+          "docs/research/public-ios16-paths/lilite.json",
+          "docs/research/public-ios16-paths/sift.json"
+        ],
+        "level": "load command and path absence; prototype export coverage for these builds not checked"
+      }
+    },
+    {
+      "id": "foundation-urlcomponents-encoding-invalid-characters",
+      "source_install_name": "/System/Library/Frameworks/Foundation.framework/Foundation",
+      "replacement_kind": "not implemented",
+      "target_os_profile": "iPadOS 16.7.16",
+      "architecture": "arm64",
+      "sora_import_observed_as_missing": true,
+      "ios_18_reference_behavior_verified": false,
+      "normal_app_launch_verified": false,
+      "evidence": [
+        "docs/research/sora-runtime-compatibility.md",
+        "research/foundation-url-probe"
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "bundle_identifier": "com.openai.noface",
+      "version": "1.2026.076",
+      "build": "1773776537",
+      "minimum_os": "18.0",
+      "main_executable_sha256": "1400947a1c2808f990a89607adc5ddf01436c0e80fd6a498285407fd95dedfa1",
+      "state": "blocked_before_app_code",
+      "first_observed_failure": "required Symbols.framework/Symbols image missing",
+      "profile_enabled": false,
+      "app_store_binary_modified": false,
+      "evidence": [
+        "docs/research/sora-bundle-inventory.json",
+        "docs/research/sora-device-dependency-paths.json",
+        "docs/research/sora-runtime-compatibility.md"
+      ]
+    },
+    {
+      "bundle_identifier": "com.anthropic.claude",
+      "version": "1.261204.19",
+      "build": "47469503860",
+      "minimum_os": "18.0",
+      "main_executable_sha256": "9841c7a44af90a3c7d3f988300e977915edc3600eff80b07167cb2d38246a2e0",
+      "state": "installed_launch_not_verified",
+      "first_observed_failure": null,
+      "profile_enabled": false,
+      "app_store_binary_modified": false,
+      "evidence": [
+        "docs/research/claude-install-success-2026-12-05.json",
+        "docs/research/claude-bundle-inventory.json",
+        "docs/research/claude-ios16-paths.json"
+      ],
+      "limitations": "Static bundle metadata collected; full imports, ABI and launch remain unverified.",
+      "required_missing_system_images": [
+        "Symbols.framework/Symbols",
+        "libswiftObservation.dylib",
+        "libswiftSynchronization.dylib",
+        "libswift_errno.dylib",
+        "libswift_signal.dylib",
+        "libswift_stdio.dylib"
+      ],
+      "synchronization_imports": "Eight distinct names in main image include Mutex, Atomic, and metadata/conformance; no adapter verified.",
+      "synchronization_global_lookup": {
+        "process": "appstored",
+        "device_os": "16.7.16",
+        "main_image_names_checked": 8,
+        "found_in_current_global_namespace": 0,
+        "interpretation": "Per-process loaded images only; does not prove absence from every system image or ABI incompatibility."
+      }
+    }
+  ]
+}

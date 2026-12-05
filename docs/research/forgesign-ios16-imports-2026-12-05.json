@@ -1,0 +1,58 @@
+{
+  "input_sha256": "3afe6b2206ef759851bfa5fb01058432ba271f6beb4cf9834ed3f96986afba0f",
+  "pid": 15531,
+  "overlays_loaded": {
+    "SwiftUI": true,
+    "libswiftFoundation": true,
+    "libswiftUIKit": true
+  },
+  "libraries": {
+    "Foundation": {
+      "total": 282,
+      "unresolved_strong": [],
+      "unresolved_weak_only": [],
+      "found_globally": []
+    },
+    "UIKit": {
+      "total": 11,
+      "unresolved_strong": [],
+      "unresolved_weak_only": [],
+      "found_globally": []
+    },
+    "SwiftUI": {
+      "total": 593,
+      "unresolved_strong": [],
+      "unresolved_weak_only": [
+        "$s7SwiftUI11WindowGroupV2id5title11lazyContentACyxGSSSg_AA4TextVSgxyctcfC",
+        "$s7SwiftUI14_TaskModifier2V4name18executorPreference8priority6actionACSS_Sch_pSgScPyyYaYAcntcfC",
+        "$s7SwiftUI14_TaskModifier2VAA12ViewModifierAAMc",
+        "$s7SwiftUI14_TaskModifier2VMa",
+        "$s7SwiftUI14_TaskModifier2VMn",
+        "$s7SwiftUI19_TaskValueModifier2V2id4name18executorPreference8priority6actionACyxGx_SSSch_pSgScPyyYaYAcntcfC",
+        "$s7SwiftUI19_TaskValueModifier2VMa",
+        "$s7SwiftUI19_TaskValueModifier2VMn",
+        "$s7SwiftUI19_TaskValueModifier2VyxGAA12ViewModifierAAMc",
+        "$s7SwiftUI24_TagTraitWritingModifierVMa",
+        "$s7SwiftUI24_TagTraitWritingModifierVMn",
+        "$s7SwiftUI24_TagTraitWritingModifierVyxGAA04ViewF0AAMc",
+        "$s7SwiftUI29UIViewControllerRepresentableP14_layoutOptionsyAA013_PlatformViewe6LayoutG0V0cD4TypeQzFZTq",
+        "$s7SwiftUI29UIViewControllerRepresentablePAAE14_layoutOptionsyAA013_PlatformViewe6LayoutG0V0cD4TypeQzFZ",
+        "$s7SwiftUI4ViewPAAE11glassEffect_2inQrAA5GlassV_qd__tAA5ShapeRd__lF",
+        "$s7SwiftUI4ViewPAAE11glassEffect_2inQrAA5GlassV_qd__tAA5ShapeRd__lFQOMQ",
+        "$s7SwiftUI5GlassV11interactiveyACSbF",
+        "$s7SwiftUI5GlassV5clearACvgZ",
+        "$s7SwiftUI5GlassV7regularACvgZ",
+        "$s7SwiftUI5GlassVMa"
+      ],
+      "found_globally": []
+    },
+    "libswiftCore": {
+      "total": 324,
+      "unresolved_strong": [],
+      "unresolved_weak_only": [
+        "swift_willThrowTypedImpl"
+      ],
+      "found_globally": []
+    }
+  }
+}

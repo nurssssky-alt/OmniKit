@@ -1,0 +1,46 @@
+{
+  "input_sha256": "a0b8981470bf634d34efc042bf1214d28085d18c895a25a6ab1947bd0c6112e7",
+  "pid": 15531,
+  "overlays_loaded": {
+    "SwiftUI": true,
+    "libswiftFoundation": true,
+    "libswiftUIKit": true
+  },
+  "libraries": {
+    "Foundation": {
+      "total": 105,
+      "unresolved_strong": [],
+      "unresolved_weak_only": [],
+      "found_globally": []
+    },
+    "UIKit": {
+      "total": 177,
+      "unresolved_strong": [],
+      "unresolved_weak_only": [
+        "OBJC_CLASS_$_UITextLoupeSession",
+        "OBJC_CLASS_$_UITextSelectionDisplayInteraction",
+        "OBJC_CLASS_$_UITraitUserInterfaceStyle",
+        "UIAccessibilityTraitToggleButton"
+      ],
+      "found_globally": []
+    },
+    "SwiftUI": {
+      "total": 64,
+      "unresolved_strong": [],
+      "unresolved_weak_only": [
+        "$s7SwiftUI11WindowGroupV2id5title11lazyContentACyxGSSSg_AA4TextVSgxyctcfC",
+        "$s7SwiftUI29UIViewControllerRepresentableP14_layoutOptionsyAA013_PlatformViewe6LayoutG0V0cD4TypeQzFZTq",
+        "$s7SwiftUI29UIViewControllerRepresentablePAAE14_layoutOptionsyAA013_PlatformViewe6LayoutG0V0cD4TypeQzFZ"
+      ],
+      "found_globally": []
+    },
+    "libswiftCore": {
+      "total": 528,
+      "unresolved_strong": [],
+      "unresolved_weak_only": [
+        "swift_willThrowTypedImpl"
+      ],
+      "found_globally": []
+    }
+  }
+}

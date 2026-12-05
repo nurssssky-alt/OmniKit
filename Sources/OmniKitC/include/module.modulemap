@@ -1,0 +1,4 @@
+module OmniKitC {
+    umbrella "."
+    export *
+}

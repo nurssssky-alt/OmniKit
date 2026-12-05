@@ -1,0 +1,101 @@
+{
+  "input_sha256": "855f7c2b64524abde9abeca29f27bd2850d9a5cfc2aedbfc2396e7169f687de8",
+  "pid": 15531,
+  "overlays_loaded": {
+    "SwiftUI": true,
+    "libswiftFoundation": true,
+    "libswiftUIKit": true
+  },
+  "libraries": {
+    "Foundation": {
+      "total": 330,
+      "unresolved_strong": [],
+      "unresolved_weak_only": [],
+      "found_globally": []
+    },
+    "UIKit": {
+      "total": 29,
+      "unresolved_strong": [],
+      "unresolved_weak_only": [],
+      "found_globally": []
+    },
+    "SwiftUI": {
+      "total": 936,
+      "unresolved_strong": [
+        "$s7SwiftUI10TransitionPAAE8combined4withQrqd___tAaBRd__lF",
+        "$s7SwiftUI10TransitionPAAE8combined4withQrqd___tAaBRd__lFQOMQ",
+        "$s7SwiftUI11DragGestureV15minimumDistance15coordinateSpaceAC12CoreGraphics7CGFloatV_xtcAA010CoordinateH8ProtocolRzlufC",
+        "$s7SwiftUI11WindowGroupV2id5title11lazyContentACyxGSSSg_AA4TextVSgxyctcfC",
+        "$s7SwiftUI13AnyTransitionVyACxcAA0D0RzlufC",
+        "$s7SwiftUI14MoveTransitionV4edgeAcA4EdgeO_tcfC",
+        "$s7SwiftUI14MoveTransitionVAA0D0AAMc",
+        "$s7SwiftUI14MoveTransitionVMa",
+        "$s7SwiftUI14MoveTransitionVMn",
+        "$s7SwiftUI15StrokeShapeViewVMn",
+        "$s7SwiftUI15StrokeShapeViewVyxq_q0_GAA0E0AAMc",
+        "$s7SwiftUI17OpacityTransitionVAA0D0AAMc",
+        "$s7SwiftUI17OpacityTransitionVACycfC",
+        "$s7SwiftUI17OpacityTransitionVMa",
+        "$s7SwiftUI17OpacityTransitionVMn",
+        "$s7SwiftUI20LocalCoordinateSpaceVAA0dE8ProtocolAAWP",
+        "$s7SwiftUI20LocalCoordinateSpaceVMa",
+        "$s7SwiftUI20ToolbarItemPlacementV13topBarLeadingACvgZ",
+        "$s7SwiftUI20ToolbarItemPlacementV14topBarTrailingACvgZ",
+        "$s7SwiftUI23CoordinateSpaceProtocolPA2A05LocalcD0VRszrlE5localAEvgZ",
+        "$s7SwiftUI29UIViewControllerRepresentableP14_layoutOptionsyAA013_PlatformViewe6LayoutG0V0cD4TypeQzFZTq",
+        "$s7SwiftUI29UIViewControllerRepresentablePAAE14_layoutOptionsyAA013_PlatformViewe6LayoutG0V0cD4TypeQzFZ",
+        "$s7SwiftUI4ViewPAAE8onChange2of7initial_Qrqd___Sbyqd___qd__tctSQRd__lF",
+        "$s7SwiftUI4ViewPAAE8onChange2of7initial_Qrqd___Sbyqd___qd__tctSQRd__lFQOMQ",
+        "$s7SwiftUI4ViewPAAE8onChange2of7initial_Qrqd___SbyyctSQRd__lF",
+        "$s7SwiftUI4ViewPAAE8onChange2of7initial_Qrqd___SbyyctSQRd__lFQOMQ",
+        "$s7SwiftUI6LayoutP05_makeC4View4root6inputs4bodyAA01_E7OutputsVAA11_GraphValueVyxG_AA01_E6InputsVAA01_e4ListI0VAA01_J0V_ANtXEtFZTq",
+        "$s7SwiftUI6LayoutPAAE05_makeC4View4root6inputs4bodyAA01_E7OutputsVAA11_GraphValueVyxG_AA01_E6InputsVAA01_e4ListI0VAA01_J0V_ANtXEtFZ"
+      ],
+      "unresolved_weak_only": [
+        "$s7SwiftUI17EnvironmentValuesV31tabViewBottomAccessoryPlacementAA03TabfghI0OSgvg",
+        "$s7SwiftUI17EnvironmentValuesV31tabViewBottomAccessoryPlacementAA03TabfghI0OSgvpMV",
+        "$s7SwiftUI20GlassEffectContainerV7spacing7contentACyxG12CoreGraphics7CGFloatVSg_xyXEtcfC",
+        "$s7SwiftUI20GlassEffectContainerVMn",
+        "$s7SwiftUI20GlassEffectContainerVyxGAA4ViewAAMc",
+        "$s7SwiftUI23DefaultGlassEffectShapeVAA0F0AAMc",
+        "$s7SwiftUI23DefaultGlassEffectShapeVACycfC",
+        "$s7SwiftUI23DefaultGlassEffectShapeVMa",
+        "$s7SwiftUI23DefaultGlassEffectShapeVMn",
+        "$s7SwiftUI24_TagTraitWritingModifierVMa",
+        "$s7SwiftUI24_TagTraitWritingModifierVMn",
+        "$s7SwiftUI24_TagTraitWritingModifierVyxGAA04ViewF0AAMc",
+        "$s7SwiftUI31TabViewBottomAccessoryPlacementO6inlineyA2CmFWC",
+        "$s7SwiftUI31TabViewBottomAccessoryPlacementOMa",
+        "$s7SwiftUI31TabViewBottomAccessoryPlacementOMn",
+        "$s7SwiftUI31TabViewBottomAccessoryPlacementOSQAAMc",
+        "$s7SwiftUI4ViewPAAE03tabC15BottomAccessory9isEnabled7contentQrSb_qd__yXEtAaBRd__lF",
+        "$s7SwiftUI4ViewPAAE03tabC15BottomAccessory9isEnabled7contentQrSb_qd__yXEtAaBRd__lFQOMQ",
+        "$s7SwiftUI4ViewPAAE11glassEffect_2inQrAA5GlassV_qd__tAA5ShapeRd__lF",
+        "$s7SwiftUI4ViewPAAE11glassEffect_2inQrAA5GlassV_qd__tAA5ShapeRd__lFQOMQ",
+        "$s7SwiftUI4ViewPAAE16glassEffectUnion2id9namespaceQrqd__Sg_AA9NamespaceV2IDVtSHRd__lF",
+        "$s7SwiftUI4ViewPAAE16glassEffectUnion2id9namespaceQrqd__Sg_AA9NamespaceV2IDVtSHRd__lFQOMQ",
+        "$s7SwiftUI5GlassV11interactiveyACSbF",
+        "$s7SwiftUI5GlassV7regularACvgZ",
+        "$s7SwiftUI5GlassVMa"
+      ],
+      "found_globally": []
+    },
+    "libswiftCore": {
+      "total": 406,
+      "unresolved_strong": [
+        "$sSa034_makeUniqueAndReserveCapacityIfNotB0yyFyXl_Ts5",
+        "$sSa16_createNewBuffer14bufferIsUnique15minimumCapacity13growForAppendySb_SiSbtFyXl_Ts5",
+        "$sSa37_appendElementAssumeUniqueAndCapacity_03newB0ySi_xntFyXl_Ts5",
+        "$ss12_ArrayBufferV19_getElementSlowPathyyXlSiFyXl_Ts5",
+        "swift_getOpaqueTypeConformance2",
+        "swift_getTypeByMangledNameInContext2",
+        "swift_getTypeByMangledNameInContextInMetadataState2"
+      ],
+      "unresolved_weak_only": [
+        "swift_coroFrameAlloc",
+        "swift_getExtendedFunctionTypeMetadata"
+      ],
+      "found_globally": []
+    }
+  }
+}

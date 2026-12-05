@@ -1,0 +1,41 @@
+{
+  "input_sha256": "768c4fe9de665bcda73d6ccdd434353c54af2a235baa9e916832103b639d1228",
+  "pid": 15531,
+  "overlays_loaded": {
+    "SwiftUI": true,
+    "libswiftFoundation": true,
+    "libswiftUIKit": true
+  },
+  "libraries": {
+    "Foundation": {
+      "total": 32,
+      "unresolved_strong": [],
+      "unresolved_weak_only": [],
+      "found_globally": []
+    },
+    "SwiftUI": {
+      "total": 95,
+      "unresolved_strong": [
+        "$s7SwiftUI14FillShapeStyleVMn",
+        "$s7SwiftUI28ContainerBackgroundPlacementVMa",
+        "$s7SwiftUI30HierarchicalShapeStyleModifierVMn",
+        "$s7SwiftUI30HierarchicalShapeStyleModifierVyxGAA0dE0AAMc",
+        "$s7SwiftUI4TextV15foregroundStyleyACxAA05ShapeE0RzlF",
+        "$s7SwiftUI4ViewPAAE19containerBackground_3forQrqd___AA09ContainerE9PlacementVtAA10ShapeStyleRd__lF",
+        "$s7SwiftUI4ViewPAAE19containerBackground_3forQrqd___AA09ContainerE9PlacementVtAA10ShapeStyleRd__lFQOMQ"
+      ],
+      "unresolved_weak_only": [],
+      "found_globally": []
+    },
+    "libswiftCore": {
+      "total": 77,
+      "unresolved_strong": [
+        "swift_getOpaqueTypeConformance2",
+        "swift_getTypeByMangledNameInContext2",
+        "swift_getTypeByMangledNameInContextInMetadataState2"
+      ],
+      "unresolved_weak_only": [],
+      "found_globally": []
+    }
+  }
+}

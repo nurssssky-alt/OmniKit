@@ -1,0 +1,92 @@
+{
+  "store_package": "0.0.1-22+debug",
+  "store_rewrite_enabled": true,
+  "user_observation": "Gemini product page Open; iOS 18.2 minimum",
+  "screenshot_verified": true,
+  "captured_task_resumes": {
+    "app": [
+      {
+        "host": "amp-api-edge.apps.apple.com",
+        "path_class": "/<redacted>",
+        "ua_ios": "16.7.16",
+        "count": 7
+      },
+      {
+        "host": "amp-api-search-edge.apps.apple.com",
+        "path_class": "/<redacted>",
+        "ua_ios": "16.7.16",
+        "count": 7
+      },
+      {
+        "host": "xp.apple.com",
+        "path_class": "/report/2/xp_amp_appstore",
+        "ua_ios": "16.7.16",
+        "count": 3
+      }
+    ],
+    "daemon": []
+  },
+  "attribution": "Requests were observed during user navigation; endpoints and exact relation to Gemini remain unknown.",
+  "privacy": "URLs, queries, bodies, header values other than OS versions omitted.",
+  "search_route_followup": {
+    "host": "amp-api-search-edge.apps.apple.com",
+    "route_class": "catalog",
+    "user_agent_ios": "16.7.16",
+    "osVersion_query_or_header": "not observed",
+    "header_names": [
+      "X-Apple-Tz",
+      "Cookie",
+      "iCloud-DSID",
+      "User-Agent",
+      "X-Apple-Store-Front",
+      "X-DSID",
+      "X-Apple-TID-Pkey",
+      "X-Apple-TID-State",
+      "X-Apple-Client-Application",
+      "X-Apple-TID-SignatureVersion",
+      "X-Apple-I-TimeZone",
+      "X-Apple-I-Client-Time",
+      "Authorization",
+      "Accept-Language",
+      "X-Apple-I-MD-RINFO",
+      "X-Apple-ADSID",
+      "Accept-Encoding",
+      "X-Apple-I-MD-M",
+      "X-Apple-I-Locale",
+      "X-Apple-I-MD"
+    ],
+    "values": "only OS version retained; all credentials and identifiers omitted",
+    "attribution": "search input, not proven to control update eligibility"
+  },
+  "manual_account_refresh": {
+    "user_result": "Account updates list empty after pull-to-refresh",
+    "appstored_observed": {
+      "host": "su.itunes.apple.com",
+      "path": "redacted",
+      "user_agent_ios": "16.7.16",
+      "osVersion_query_or_header": "not observed",
+      "header_names": [
+        "Content-Type",
+        "X-Apple-I-MD-RINFO",
+        "X-DSID",
+        "iCloud-DSID",
+        "X-Apple-Store-Front",
+        "Content-Encoding",
+        "X-Apple-I-Locale",
+        "Accept-Encoding",
+        "Accept-Language",
+        "X-Apple-Client-Application",
+        "X-Apple-I-MD-M",
+        "Content-Length",
+        "User-Agent",
+        "X-Apple-I-MD",
+        "X-Apple-I-Client-Time",
+        "X-Apple-ADSID",
+        "X-Apple-I-TimeZone",
+        "Cookie",
+        "X-Apple-Tz"
+      ]
+    },
+    "attribution": "One request observed during capture window; exact causal relation to gesture not established. Request body and response were not captured."
+  }
+}

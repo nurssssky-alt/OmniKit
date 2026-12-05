@@ -1,0 +1,13 @@
+#!/bin/sh
+
+LAUNCHCTL=/var/jb/usr/bin/launchctl
+if [ ! -x "$LAUNCHCTL" ]; then
+	echo "OmniKit: launchctl not found; restart appstored before App Store testing." >&2
+	exit 0
+fi
+
+if ! "$LAUNCHCTL" kickstart -k user/501/com.apple.appstored; then
+	echo "OmniKit: appstored restart failed; restart it before App Store testing." >&2
+fi
+
+exit 0

@@ -1,0 +1,2491 @@
+{
+  "bundle_identifier": "com.openai.noface",
+  "process": "appstored",
+  "pid": 11268,
+  "method": "access(F_OK) and _dyld_shared_cache_contains_path in attached process; no dlopen",
+  "capabilities": {
+    "shared_cache_api": true,
+    "access_api": true
+  },
+  "absolute_dependency_count": 122,
+  "dependencies": [
+    {
+      "path": "/System/Library/Frameworks/AVFAudio.framework/AVFAudio",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/AVFoundation.framework/AVFoundation",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/LiveKitWebRTC.framework/LiveKitWebRTC",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/AVKit.framework/AVKit",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Accelerate.framework/Accelerate",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/LiveKitWebRTC.framework/LiveKitWebRTC",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Accessibility.framework/Accessibility",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/ActivityKit.framework/ActivityKit",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/AdServices.framework/AdServices",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/AudioToolbox.framework/AudioToolbox",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/LiveKitWebRTC.framework/LiveKitWebRTC",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/AuthenticationServices.framework/AuthenticationServices",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CFNetwork.framework/CFNetwork",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CarPlay.framework/CarPlay",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Charts.framework/Charts",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Combine.framework/Combine",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Contacts.framework/Contacts",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/ContactsUI.framework/ContactsUI",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CoreData.framework/CoreData",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/LiveKitWebRTC.framework/LiveKitWebRTC",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/LiveKitWebRTC.framework/LiveKitWebRTC",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CoreHaptics.framework/CoreHaptics",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CoreImage.framework/CoreImage",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CoreLocation.framework/CoreLocation",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CoreMedia.framework/CoreMedia",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/LiveKitWebRTC.framework/LiveKitWebRTC",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CoreServices.framework/CoreServices",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CoreTelephony.framework/CoreTelephony",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CoreText.framework/CoreText",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CoreTransferable.framework/CoreTransferable",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CoreVideo.framework/CoreVideo",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/LiveKitWebRTC.framework/LiveKitWebRTC",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CryptoKit.framework/CryptoKit",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/DeveloperToolsSupport.framework/DeveloperToolsSupport",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Assets.framework/Assets",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/DeviceCheck.framework/DeviceCheck",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Foundation.framework/Foundation",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Assets.framework/Assets",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/LiveKitWebRTC.framework/LiveKitWebRTC",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/ImageIO.framework/ImageIO",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Intents.framework/Intents",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/JavaScriptCore.framework/JavaScriptCore",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/LinkPresentation.framework/LinkPresentation",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/LocalAuthentication.framework/LocalAuthentication",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/MapKit.framework/MapKit",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/MediaPlayer.framework/MediaPlayer",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/MessageUI.framework/MessageUI",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Metal.framework/Metal",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/LiveKitWebRTC.framework/LiveKitWebRTC",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/MetalKit.framework/MetalKit",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/LiveKitWebRTC.framework/LiveKitWebRTC",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/MetricKit.framework/MetricKit",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/NaturalLanguage.framework/NaturalLanguage",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Network.framework/Network",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/LiveKitWebRTC.framework/LiveKitWebRTC",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/PDFKit.framework/PDFKit",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/PassKit.framework/PassKit",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/PencilKit.framework/PencilKit",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Photos.framework/Photos",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/PhotosUI.framework/PhotosUI",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/QuartzCore.framework/QuartzCore",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/LiveKitWebRTC.framework/LiveKitWebRTC",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/QuickLook.framework/QuickLook",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/ReplayKit.framework/ReplayKit",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/SafariServices.framework/SafariServices",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Security.framework/Security",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/StoreKit.framework/StoreKit",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Assets.framework/Assets",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Symbols.framework/Symbols",
+      "shared_cache": false,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/SystemConfiguration.framework/SystemConfiguration",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/UIKit.framework/UIKit",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Assets.framework/Assets",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/LiveKitWebRTC.framework/LiveKitWebRTC",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/UserNotifications.framework/UserNotifications",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/VideoToolbox.framework/VideoToolbox",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/LiveKitWebRTC.framework/LiveKitWebRTC",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Vision.framework/Vision",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/WebKit.framework/WebKit",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/_AVKit_SwiftUI.framework/_AVKit_SwiftUI",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/_AuthenticationServices_SwiftUI.framework/_AuthenticationServices_SwiftUI",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/_MapKit_SwiftUI.framework/_MapKit_SwiftUI",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/_PassKit_SwiftUI.framework/_PassKit_SwiftUI",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/_PhotosUI_SwiftUI.framework/_PhotosUI_SwiftUI",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/_QuickLook_SwiftUI.framework/_QuickLook_SwiftUI",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/_StoreKit_SwiftUI.framework/_StoreKit_SwiftUI",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/libSystem.B.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Assets.framework/Assets",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/LiveKitWebRTC.framework/LiveKitWebRTC",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/Sentry.framework/Sentry",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/libswiftCompatibilitySpan.dylib",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/libc++.1.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/libswiftCompatibilitySpan.dylib",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/libcompression.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/libicucore.A.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/libobjc.A.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Assets.framework/Assets",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/LiveKitWebRTC.framework/LiveKitWebRTC",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/libz.1.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftAVFoundation.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftAccelerate.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCarPlay.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCompression.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCore.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Assets.framework/Assets",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/libswiftCompatibilitySpan.dylib",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreAudio.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreFoundation.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Assets.framework/Assets",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreGraphics.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreImage.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Assets.framework/Assets",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreLocation.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreMIDI.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreMedia.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftDarwin.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Assets.framework/Assets",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftDataDetection.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftDispatch.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Assets.framework/Assets",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftFoundation.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftIntents.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftMapKit.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftMetal.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Assets.framework/Assets",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftMetalKit.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftMetricKit.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftModelIO.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftNaturalLanguage.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftOSLog.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Assets.framework/Assets",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftObjectiveC.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Assets.framework/Assets",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftObservation.dylib",
+      "shared_cache": false,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftPassKit.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftQuartzCore.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Assets.framework/Assets",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftRegexBuilder.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftSpatial.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Assets.framework/Assets",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftSynchronization.dylib",
+      "shared_cache": false,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftUIKit.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Assets.framework/Assets",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftXPC.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Assets.framework/Assets",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswift_Builtin_float.dylib",
+      "shared_cache": false,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswift_Concurrency.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswift_StringProcessing.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswift_errno.dylib",
+      "shared_cache": false,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswift_math.dylib",
+      "shared_cache": false,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswift_signal.dylib",
+      "shared_cache": false,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswift_stdio.dylib",
+      "shared_cache": false,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswift_time.dylib",
+      "shared_cache": false,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftos.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Assets.framework/Assets",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftsimd.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/Assets.framework/Assets",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Frameworks/Lottie.framework/Lottie",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftsys_time.dylib",
+      "shared_cache": false,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftunistd.dylib",
+      "shared_cache": false,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/NoFace.framework/NoFace",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    }
+  ]
+}

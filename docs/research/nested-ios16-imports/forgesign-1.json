@@ -1,0 +1,31 @@
+{
+  "input_sha256": "bb9281bd0724fa0364dddebbc6340eedfcdc8847290bf15b40cc9fb08632e70d",
+  "pid": 15531,
+  "overlays_loaded": {
+    "SwiftUI": true,
+    "libswiftFoundation": true,
+    "libswiftUIKit": true
+  },
+  "libraries": {
+    "Foundation": {
+      "total": 131,
+      "unresolved_strong": [],
+      "unresolved_weak_only": [],
+      "found_globally": []
+    },
+    "UIKit": {
+      "total": 1,
+      "unresolved_strong": [],
+      "unresolved_weak_only": [],
+      "found_globally": []
+    },
+    "libswiftCore": {
+      "total": 110,
+      "unresolved_strong": [],
+      "unresolved_weak_only": [
+        "swift_willThrowTypedImpl"
+      ],
+      "found_globally": []
+    }
+  }
+}

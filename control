@@ -1,0 +1,9 @@
+Package: com.nurssssky.omnikit
+Name: OmniKit
+Version: 0.0.1
+Architecture: iphoneos-arm
+Description: OmniKit compatibility framework and settings
+Maintainer: nurssssky
+Author: nurssssky
+Section: Tweaks
+Depends: ${ORION}, firmware (>= 15.0), preferenceloader

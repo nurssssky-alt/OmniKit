@@ -1,0 +1,74 @@
+{
+  "observed": "2026-12-05",
+  "installed_package": "0.0.1-17+debug",
+  "package_sha256": "7af04a422bf11b7d19d30d2045ba1148cbd966ff5c69726562f939c150d5fd7b",
+  "preference_file_sha256": "393cdae6da1c093c75d675dffd258159a2d16e6b9168332c435506d1aee21380",
+  "rootless_preferences": {
+    "enabled": true,
+    "appStoreUnlockEnabled": true,
+    "minimumOSInstallBypassEnabled": "absent"
+  },
+  "rootfs_preferences": "file absent",
+  "appstored_pid": 14926,
+  "AppStore_pid": 15531,
+  "loaded_modules": {
+    "appstored": [
+      "OmniKitStore.dylib"
+    ],
+    "AppStore": [
+      "OmniKitStore.dylib"
+    ]
+  },
+  "notify_state": {
+    "store": 0,
+    "installer": 1
+  },
+  "interpretation": "The running process can read the same file but published notification state differs. This is consistent with stale state after file modification without a notification, but cause is unproven. Publishing or restarting could enable the currently installed broad rewrite.",
+  "appstored_direct_plist_read": {
+    "readable": true,
+    "enabled": true,
+    "appStoreUnlockEnabled": true,
+    "minimumOSInstallBypassEnabled": null,
+    "method": "NSDictionary read inside running appstored via Frida, no state changes"
+  },
+  "post_upgrade": {
+    "installed_package": "0.0.1-20+debug",
+    "package_sha256": "3548d1ac19ed4b05e4a79562f0e399b6148100fd813127c0f069c8714ac63c70",
+    "installed_dylib_sha256_match_package": {
+      "OmniKitStore": true,
+      "OmniKitInstaller": true
+    },
+    "appstored_pid": 15884,
+    "AppStore_pid_before_reload": 15531,
+    "published_store": 0,
+    "published_installer": 1,
+    "appstore_reload": "pending Vesper local approval",
+    "installer_hook_runtime_test": "not performed"
+  },
+  "package_21": {
+    "version": "0.0.1-21+debug",
+    "package_sha256": "97f1f0c9e49afcea6a3980e2b22b7ab00ea82368cb61f877004f0976d614645f",
+    "appstored_pid_after_install": 16139,
+    "startup_published_states": {
+      "store": 1,
+      "installer": 1
+    },
+    "stale_state_control": {
+      "method": "temporarily set both Darwin notification states to zero without changing plist",
+      "initial": [
+        1,
+        1
+      ],
+      "forced": [
+        0,
+        0
+      ],
+      "after_seven_seconds": [
+        1,
+        1
+      ]
+    },
+    "settings_ui_toggle_test": "not performed",
+    "cause_of_prior_mismatch": "unproven"
+  }
+}

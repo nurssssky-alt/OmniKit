@@ -1,0 +1,131 @@
+{
+  "observed_at": "2026-12-05",
+  "process": "appstored",
+  "device": {
+    "model": "iPad6,4",
+    "os": "iPadOS 16.7.16"
+  },
+  "capture_seconds": 120,
+  "user_action": "Refreshed Gemini product card and account App Updates list; Gemini card showed Open, the App Updates list was empty, and no Update was tapped.",
+  "observations": [
+    {
+      "host": "p72-buy.itunes.apple.com",
+      "path": "/WebObjects/MZBuy.woa/wa/buyProduct",
+      "user_agent_ios_version": "18.0.0",
+      "os_version_query_or_header": "not observed",
+      "interpretation": "Purchase-validation request; confirms the scoped User-Agent rewrite, not catalog or App Updates metadata."
+    },
+    {
+      "host": "xp.apple.com",
+      "path": "/report/2/<telemetry-endpoint>",
+      "user_agent_ios_version": "16.7.16",
+      "interpretation": "Apple telemetry; not an app catalog or update eligibility request."
+    },
+    {
+      "host": "iosapps.itunes.apple.com",
+      "path": "/itunes-assets/<redacted>.ipa",
+      "user_agent_ios_version": "16.7.16",
+      "interpretation": "Signed IPA request. The user identified it as Claude and stated its minimum OS is 18.0. The separate device log archive confirms two Claude transfers completed, but does not join this URL to a specific attempt."
+    }
+  ],
+  "gemini_update": {
+    "app_updates_row_result": "List empty; Gemini absent (user correction)",
+    "gemini_asset_request_observed": false,
+    "package_received": false,
+    "installation_attempted": false,
+    "existing_installation_preserved": true
+  },
+  "vesper_ui": {
+    "ipad_side_frida_server_present": true,
+    "local_mcp_project": "tools/vesper",
+    "config": {
+      "appstore_allowlisted": true,
+      "frida_remote": "127.0.0.1:27045"
+    },
+    "device_discovery": "succeeded",
+    "appstore_pid_before": 13115,
+    "ui_capture_before_restart": {
+      "result": "failed",
+      "phase": "process_attach",
+      "reason": "timeout"
+    },
+    "app_restart": {
+      "approval_scope": "ipad/com.apple.AppStore",
+      "tool_result": "Frida transport connection closed during script_create",
+      "observed_pid_after": 13625
+    },
+    "ui_capture_after_restart": {
+      "result": "failed",
+      "phase": "script_create",
+      "reason": "connection closed"
+    },
+    "idevicescreenshot": "unavailable: screenshotr service not present without Developer disk image; no image mounted",
+    "ui_action_performed": false,
+    "update_tapped": false,
+    "latest_check": {
+      "observed_at": "2026-12-05",
+      "server_status": "ok; Vesper 0.1.0; no retained sessions",
+      "device_info": "iPad6,4 / iPadOS 16.7.16 / arm64; SSH probe reports installed frida-server 17.31.0",
+      "frida_endpoint": "127.0.0.1:27045; active tunnel targets the separate 17.24.3 server on device port 27044, matching the local Frida Python client 17.24.3",
+      "appstore_process": {
+        "pid": 13782,
+        "path": "/Applications/AppStore.app",
+        "enumeration": "Vesper device_list_apps"
+      },
+      "ui_capture": {
+        "result": "failed",
+        "mode": "summary",
+        "phase": "script_create",
+        "reason": "TransportError: connection is closed"
+      },
+      "ui_state_captured": false,
+      "ui_action_performed": false,
+      "update_tapped": false,
+      "download_started": false,
+      "interpretation": "App Store process discovery and launch are verified, but current UI state was not captured; this is a Frida transport failure, not an App Store result."
+    }
+  },
+  "system_log_correlation": {
+    "appstored_updates_events_with_gemini_name_or_item_id": 0,
+    "generic_updates_events": 3,
+    "catalog_or_feed_endpoint_identified": false
+  },
+  "privacy": "No full asset path, query, request body, credentials, or account identifiers retained.",
+  "latest_follow_up": {
+    "observed_at": "2026-12-05",
+    "source": "read-only device log archive after Vesper app_restart",
+    "appstore_process_pid": 15154,
+    "appstore_offer_action": "Download action observed for searchTerm claude; actor not established",
+    "appstored_purchase_result": {
+      "domain": "AMSErrorDomain",
+      "code": 305,
+      "reason": "Server canceled the purchase",
+      "server_http_status": 200,
+      "customer_message": "requires iOS 18.0 or later"
+    },
+    "asset_request_observed": false,
+    "installer_activity_observed": false,
+    "store_rewrite_preference": false,
+    "installer_minimum_os_bypass_preference": true,
+    "vesper": {
+      "approval_id": "approval_d782da3efdbe4bc09c752798708ef039",
+      "approval_status": "approved locally",
+      "app_restart": "AppStore process launched",
+      "frida_session": "failed during script_create with TransportError"
+    },
+    "screenshot": "unavailable: screenshotr service requires Developer disk image; none mounted",
+    "privacy": "No full URL, request body, credentials, cookies, account identifiers, or signed asset path retained.",
+    "omnikit_rewrite_log_events": {
+      "appstored": 0,
+      "AppStore": 0,
+      "ProductPageExtension": 0
+    },
+    "separate_appstore_network_task": {
+      "tls": "connected",
+      "http_status": 200,
+      "request_bytes": 5693,
+      "response_bytes": 527,
+      "relationship_to_purchase_transaction": "not established"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "bundle_identifier": "com.anthropic.claude",
+  "version": "1.261204.19",
+  "build": "47469503860",
+  "minimum_os": "18.0",
+  "device_os": "16.7.16",
+  "package": "0.0.1-20+debug",
+  "transfer_bytes": 170399744,
+  "transfer_complete": true,
+  "installation": "installd Install (New) Success at 21:26:13",
+  "installer_hook": "allowed minimum OS check logged in installd during transaction",
+  "registered_in_user_app_inventory": true,
+  "launch_verified": false,
+  "request_headers_captured_for_attempt": false,
+  "notes": "Store rewrite and installer bypass enabled; causal contribution of each rewritten request field is not established."
+}
