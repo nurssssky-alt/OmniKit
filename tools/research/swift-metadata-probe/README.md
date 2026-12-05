@@ -1,0 +1,7 @@
+# Swift metadata probe
+
+This experiment forwards `swift_getTypeByMangledNameInContext2` to the older runtime entry point on arm64. Swift's [runtime definitions](https://github.com/swiftlang/swift/blob/main/include/swift/Runtime/RuntimeFunctions.def) list matching argument shapes. Its newer entry points use signed descriptors, so the experiment explicitly rejects arm64e. It is not packaged into OmniKit.
+
+Build with `make -C tools/research/swift-metadata-probe`. Copy the two resulting files from `/tmp/omnikit-swift-metadata-probe` to a rootless temporary device directory and run `client` as mobile with that directory in `DYLD_LIBRARY_PATH`.
+
+On iPadOS 16.7.16, the explicitly linked owned client passed comparisons for Int, String, Bool and an invalid name, all with null context and generic arguments. The device's libswiftCore exported the older function and not the newer one. This does not establish correct handling of generic arguments, contextual or symbolic references, SwiftUI, actual App Store binaries, or arm64e. In particular, linking an owned client directly to this adapter does not prove that dyld will bind existing apps' two-level references to it.
