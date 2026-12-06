@@ -14,6 +14,9 @@ cp "$out/probe" "$out/baseline"
 python3 "$here/redirect-import-fixture.py" "$out/probe" 1
 xcrun dyld_info -fixups "$out/probe" | grep -q 'OmniKitFoundation/_omnikit_foundation_probe'
 xcrun dyld_info -fixups "$out/probe" | grep -q 'Foundation/_NSClassFromString'
+python3 "$here/reorder-dependency-fixture.py" "$out/probe"
+xcrun dyld_info -fixups "$out/probe" | grep -q 'OmniKitFoundation/_omnikit_foundation_probe'
+xcrun dyld_info -fixups "$out/probe" | grep -q 'Foundation/_NSClassFromString'
 ldid -S "$out/probe"
 xcrun clang -target arm64-apple-ios15.0 -isysroot "$sdk" -dynamiclib "$here/wrapper.c" -Wl,-install_name,@rpath/OmniKitFoundation.dylib -o "$out/OmniKitFoundation.dylib"
 ldid -S "$out/OmniKitFoundation.dylib"
