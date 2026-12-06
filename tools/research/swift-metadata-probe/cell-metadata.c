@@ -20,18 +20,11 @@ const void *omnikit_cell_metadata(const char *name, size_t length) {
     memcpy(&referenced, name + 1 + offset, sizeof(referenced));
     if (referenced != descriptor) return NULL;
     const void *element = NULL;
-    if (length == 9 && memcmp(name + 6, "SiG", 3) == 0) {
-        element = dlsym(RTLD_DEFAULT, "$sSiN");
-    } else if (length == 12 && name[11] == 'G' && name[6] == 1) {
-        element = swift_getTypeByMangledNameInContext(name + 6, 5, NULL, NULL);
-    } else if (length == 12 && name[11] == 'G' && name[6] == 2) {
-        int32_t elementOffset;
-        const void *elementDescriptor;
-        memcpy(&elementOffset, name + 7, sizeof(elementOffset));
-        memcpy(&elementDescriptor, name + 7 + elementOffset, sizeof(elementDescriptor));
-        if (elementDescriptor == dlsym(RTLD_DEFAULT, "$ss6UInt64VMn"))
-            element = dlsym(RTLD_DEFAULT, "$ss6UInt64VN");
-    }
+    if (length == 9 && name[8] == 'G' &&
+        (memcmp(name + 6, "Si", 2) == 0 || memcmp(name + 6, "Sb", 2) == 0)) {
+        element = swift_getTypeByMangledNameInContext(name + 6, 2, NULL, NULL);
+    } else if (length == 12 && name[11] == 'G' && (name[6] == 1 || name[6] == 2)) {
+        element = swift_getTypeByMangledNameInContext(name + 6, 5, NULL, NULL);    }
     if (!element) return NULL;
     return accessor(0, element).value;
 }

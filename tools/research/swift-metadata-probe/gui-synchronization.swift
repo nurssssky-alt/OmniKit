@@ -21,6 +21,9 @@ public func omnikitSynchronizationTest() -> Int32 {
     let wideValue = Mutex<UInt64>(7)
     wideValue.withLock { $0 += 35 }
     guard wideValue.withLock({ $0 == 42 }) else { return 0 }
+    let booleanValue = Mutex<Bool>(false)
+    booleanValue.withLock { $0 = true }
+    guard booleanValue.withLock({ $0 }) else { return 0 }
     let counter = ConcurrentCounter()
     DispatchQueue.concurrentPerform(iterations: 8) { _ in
         for _ in 0..<1_000 { counter.value.withLock { $0 += 1 } }
