@@ -54,6 +54,10 @@ for _ in 0..<8 {
     precondition(converted[1] === secondObject)
     precondition(converted[2] === thirdObject)
 }
+if ProcessInfo.processInfo.environment["OMNIKIT_TEST_BOUNDS"] == "1" {
+    _ = converted[3]
+    fatalError("out-of-bounds access unexpectedly returned")
+}
 let sharedObjects = objects
 for _ in 0..<128 { objects.append(NSObject()) }
 precondition(sharedObjects.count == 1)

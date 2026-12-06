@@ -38,4 +38,7 @@ scp -O "$out/client" "$host:$remote/"
 result=$(ssh "$host" "/var/jb/usr/bin/su mobile -c $remote/client" 2>&1)
 case "$result" in *'slow-path reached'*) ;; *) printf 'FAIL: slow path not reached: %s\n' "$result" >&2; exit 1 ;; esac
 case "$result" in *'PASS: String Int object empty and copy-on-write bridge cases'*) ;; *) printf 'FAIL: %s\n' "$result" >&2; exit 1 ;; esac
-echo 'PASS: fixture append sequence and bridge'
+bounds=$(ssh "$host" "/var/jb/usr/bin/su mobile -c 'OMNIKIT_TEST_BOUNDS=1 $remote/client'" 2>&1)
+case "$bounds" in *'out-of-bounds access unexpectedly returned'*) printf 'FAIL: bounds access returned\n' >&2; exit 1 ;; esac
+case "$bounds" in *'NSRangeException'*'index 3 beyond bounds'*|*'Fatal error: Index out of range'*|*'Fatal error: Array index out of range'*) ;; *) printf 'FAIL: unexpected bounds result: %s\n' "$bounds" >&2; exit 1 ;; esac
+echo 'PASS: fixture append sequence, bridge and bounds control' 
