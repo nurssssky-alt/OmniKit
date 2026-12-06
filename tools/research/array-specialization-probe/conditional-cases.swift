@@ -62,3 +62,25 @@ let boolean = NSArray(object: NSNumber(value: true))
 var booleanInts: [Int]?
 let booleanOK = [Int]._conditionallyBridgeFromObjectiveC(boolean, result: &booleanInts)
 print("boolInt=\(booleanOK) value=\(booleanInts?.first ?? -1)")
+struct TaggedValue: _ObjectiveCBridgeable {
+    let value: String
+    func _bridgeToObjectiveC() -> NSString { value as NSString }
+    static func _forceBridgeFromObjectiveC(_ source: NSString, result: inout TaggedValue?) {
+        result = TaggedValue(value: source as String)
+    }
+    static func _conditionallyBridgeFromObjectiveC(_ source: NSString, result: inout TaggedValue?) -> Bool {
+        if source == "reject" { result = nil; return false }
+        result = TaggedValue(value: source as String)
+        return true
+    }
+    static func _unconditionallyBridgeFromObjectiveC(_ source: NSString?) -> TaggedValue {
+        TaggedValue(value: source as String? ?? "")
+    }
+}
+var custom: [TaggedValue]?
+let customOK = [TaggedValue]._conditionallyBridgeFromObjectiveC(stringSource, result: &custom)
+print("custom=\(customOK) value=\(custom?.first?.value ?? "nil")")
+
+var rejected: [TaggedValue]?
+let rejectedOK = [TaggedValue]._conditionallyBridgeFromObjectiveC(NSArray(object: NSString(string: "reject")), result: &rejected)
+print("customReject=\(rejectedOK) isNil=\(rejected == nil)")

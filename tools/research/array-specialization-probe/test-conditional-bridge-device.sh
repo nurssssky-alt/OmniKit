@@ -39,7 +39,9 @@ optionalAny=true isNSNull=true
 triple=true shape=inner-nil
 nestedNull=true shape=value
 fraction=false value=-1
-boolInt=true value=1'
+boolInt=true value=1
+custom=true value=text
+customReject=false isNil=true'
 expected_candidate=$expected
 for mode in baseline client; do
     result=$(ssh "$host" "/var/jb/usr/bin/su mobile -c $remote/$mode" 2>&1)
