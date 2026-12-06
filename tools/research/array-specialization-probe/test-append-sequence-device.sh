@@ -15,6 +15,7 @@ mapping = {
     '$sSa034_makeUniqueAndReserveCapacityIfNotB0yyFyXl_Ts5': 'omnikit_make_unique',
     '$sSa16_createNewBuffer14bufferIsUnique15minimumCapacity13growForAppendySb_SiSbtFyXl_Ts5': 'omnikit_create_buffer',
     '$sSa37_appendElementAssumeUniqueAndCapacity_03newB0ySi_xntFyXl_Ts5': 'omnikit_append_element',
+    '$ss12_ArrayBufferV19_getElementSlowPathyyXlSiFyXl_Ts5': 'omnikit_array_slow_path',
     '$ss20__StaticArrayStorageCN': '$ss19__EmptyArrayStorageCN',
     '$sSa10FoundationE19_bridgeToObjectiveCSo7NSArrayCyF': 'omnikit_bridge',
 }
@@ -28,10 +29,13 @@ xcrun clang -target arm64-apple-ios18.0 -isysroot "$sdk" -c "$out/client.ll" -o 
 xcrun swiftc -O -parse-as-library -target arm64-apple-ios15.0 -sdk "$old_sdk" -c "$here/adapter.swift" -o "$out/array.o"
 xcrun swiftc -O -parse-as-library -target arm64-apple-ios18.0 -sdk "$sdk" -c "$here/../static-array-probe/materializing-bridge.swift" -o "$out/bridge.o"
 xcrun clang -target arm64-apple-ios15.0 -isysroot "$old_sdk" -c "$here/../swift-metadata-probe/adapter.c" -o "$out/metadata.o"
-xcrun swiftc -target arm64-apple-ios18.0 -sdk "$sdk" "$out/client.o" "$out/array.o" "$out/bridge.o" "$out/metadata.o" -o "$out/client"
+xcrun clang -target arm64-apple-ios15.0 -isysroot "$old_sdk" -c "$here/slow-path.c" -o "$out/slow.o"
+xcrun swiftc -O -parse-as-library -target arm64-apple-ios15.0 -sdk "$old_sdk" -c "$here/slow-path-metadata.swift" -o "$out/slow-metadata.o"
+xcrun swiftc -target arm64-apple-ios18.0 -sdk "$sdk" "$out/slow.o" "$out/slow-metadata.o" "$out/client.o" "$out/array.o" "$out/bridge.o" "$out/metadata.o" -o "$out/client"
 ldid -S "$out/client"
 ssh "$host" "mkdir -p $remote"
 scp -O "$out/client" "$host:$remote/"
 result=$(ssh "$host" "/var/jb/usr/bin/su mobile -c $remote/client" 2>&1)
-[ "$result" = 'PASS: String Int object empty and copy-on-write bridge cases' ] || { printf 'FAIL: %s\n' "$result" >&2; exit 1; }
+case "$result" in *'slow-path reached'*) ;; *) printf 'FAIL: slow path not reached: %s\n' "$result" >&2; exit 1 ;; esac
+case "$result" in *'PASS: String Int object empty and copy-on-write bridge cases'*) ;; *) printf 'FAIL: %s\n' "$result" >&2; exit 1 ;; esac
 echo 'PASS: fixture append sequence and bridge'

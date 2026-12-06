@@ -31,6 +31,9 @@ let objects = [object]
     precondition(weakObject == nil)
 }
 ownershipCheck()
+let foreign = NSArray(object: object)
+let converted = foreign as! [NSObject]
+precondition(converted.count == 1 && converted[0] === object)
 let sharedObjects = objects
 for _ in 0..<128 { objects.append(NSObject()) }
 precondition(sharedObjects.count == 1)
