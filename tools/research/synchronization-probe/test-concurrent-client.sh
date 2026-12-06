@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+host=${1:-ipad}
+here=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
+out=${OUT:-/tmp/omnikit-sync-client}
+remote=/var/jb/tmp/omnikit-sync-client
+sdk=${SDK:-$(xcrun --sdk iphoneos --show-sdk-path)}
+mkdir -p "$out"
+xcrun swiftc -target arm64-apple-ios18.0 -sdk "$sdk" "$here/ConcurrentClient.swift" -o "$out/client"
+ldid -S "$out/client"
+"$here/test-load-device.sh"
+ssh "$host" "mkdir -p $remote"
+scp -O "$out/client" "$host:$remote/"
+result=$(ssh "$host" "/var/jb/usr/bin/su mobile -c 'DYLD_LIBRARY_PATH=/var/jb/tmp/omnikit-sync-probe $remote/client'" 2>&1)
+case "$result" in
+  'PASS: mutex concurrent counter 80000') printf '%s\n' "$result" ;;
+  *'Symbol not found: _swift_getTypeByMangledNameInContext2'*) printf '%s\n' 'BLOCKED: missing libswiftCore metadata symbol'; exit 1 ;;
+  *) printf 'Unexpected result: %s\n' "$result" >&2; exit 1 ;;
+esac
