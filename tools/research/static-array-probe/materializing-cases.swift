@@ -15,6 +15,28 @@ objects.append(object)
 #else
 let objects = [object]
 #endif
+#if ARRAY_APPEND
+@inline(never) func ownershipCheck() {
+    weak var weakObject: NSObject?
+    autoreleasepool {
+        var held = [NSObject]()
+        autoreleasepool {
+            let item = NSObject()
+            weakObject = item
+            held.append(item)
+        }
+        precondition(weakObject != nil)
+        held.removeAll()
+    }
+    precondition(weakObject == nil)
+}
+ownershipCheck()
+let sharedObjects = objects
+for _ in 0..<128 { objects.append(NSObject()) }
+precondition(sharedObjects.count == 1)
+precondition(objects.count == 129)
+objects.removeLast(128)
+#endif
 let objectBridge = objects as NSArray
 precondition(objectBridge.count == 1 && (objectBridge[0] as AnyObject) === object)
 let empty: [String] = []
