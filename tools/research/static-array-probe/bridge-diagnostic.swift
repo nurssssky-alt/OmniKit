@@ -6,7 +6,14 @@ func report(_ text: String) {
 @inline(never) func values() -> [String] { ["alpha", "beta", "gamma"] }
 let array = values()
 report("swift-count=\(array.count)")
+#if COPY
+var copy = array
+copy.append("temporary")
+copy.removeLast()
+let bridged = copy as NSArray
+#else
 let bridged = array as NSArray
+#endif
 report("ns-count=\(bridged.count)")
 #if INDEX
 report("ns-element=\(bridged[2])")

@@ -6,9 +6,10 @@ out=/tmp/omnikit-static-array-bridge-diagnostic
 sdk=${SDK:-$(xcrun --sdk iphoneos --show-sdk-path)}
 mkdir -p "$out"
 xcrun clang -target arm64-apple-ios15.0 -isysroot /Users/nurssssky/theos/sdks/iPhoneOS16.5.sdk -c "$here/../swift-metadata-probe/adapter.c" -o "$out/adapter.o"
-for mode in count index; do
+for mode in count index copy; do
     flag=''
     [ "$mode" = count ] || flag='-DINDEX'
+    [ "$mode" = copy ] && flag='-DINDEX -DCOPY' 
     xcrun swiftc -O $flag -target arm64-apple-ios18.0 -sdk "$sdk" -emit-ir "$here/bridge-diagnostic.swift" -o "$out/$mode.ll"
     python3 - "$out/$mode.ll" "$out/$mode-alias.ll" <<'PY'
 import pathlib, sys
@@ -23,9 +24,11 @@ PY
     ldid -S "$out/$mode"
 done
 ssh "$host" 'mkdir -p /var/jb/tmp/omnikit-static-array-bridge-diagnostic'
-scp -O "$out/count" "$out/index" "$host:/var/jb/tmp/omnikit-static-array-bridge-diagnostic/"
+scp -O "$out/count" "$out/index" "$out/copy" "$host:/var/jb/tmp/omnikit-static-array-bridge-diagnostic/"
 count=$(ssh "$host" '/var/jb/usr/bin/su mobile -c /var/jb/tmp/omnikit-static-array-bridge-diagnostic/count' 2>&1)
 case "$count" in *'swift-count=3'*'ns-count=3'*) ;; *) printf 'FAIL: count: %s\n' "$count" >&2; exit 1 ;; esac
 index=$(ssh "$host" '/var/jb/usr/bin/su mobile -c /var/jb/tmp/omnikit-static-array-bridge-diagnostic/index' 2>&1)
 case "$index" in *'swift-count=3'*'ns-count=3'*'Fatal error: Array index out of range'*) ;; *) printf 'FAIL: index: %s\n' "$index" >&2; exit 1 ;; esac
-echo 'PASS: count works but accessing a bridged element fails for the unsafe alias' 
+copy=$(ssh "$host" '/var/jb/usr/bin/su mobile -c /var/jb/tmp/omnikit-static-array-bridge-diagnostic/copy' 2>&1)
+case "$copy" in *'swift-count=3'*'ns-count=3'*'ns-element=gamma'*) ;; *) printf 'FAIL: copy: %s\n' "$copy" >&2; exit 1 ;; esac
+echo 'PASS: direct bridge access fails while an explicitly mutated copy succeeds'  
