@@ -10,7 +10,7 @@ typedef MetadataResponse (__attribute__((swiftcall)) *CellAccessor)(uintptr_t, c
 
 // Research control for symbolic names emitted by our owned fixture.
 const void *omnikit_cell_metadata(const char *name, size_t length) {
-    if (!name || (length != 9 && length != 12) || name[0] != 2 || name[5] != 'y') return NULL;
+    if (!name || length < 8 || length > 128 || name[0] != 2 || name[5] != 'y' || name[length - 1] != 'G') return NULL;
     int32_t offset;
     memcpy(&offset, name + 1, sizeof(offset));
     const void *descriptor = dlsym(RTLD_DEFAULT, "$s15Synchronization5_CellVMn");
@@ -19,12 +19,7 @@ const void *omnikit_cell_metadata(const char *name, size_t length) {
     const void *referenced;
     memcpy(&referenced, name + 1 + offset, sizeof(referenced));
     if (referenced != descriptor) return NULL;
-    const void *element = NULL;
-    if (length == 9 && name[8] == 'G' &&
-        (memcmp(name + 6, "Si", 2) == 0 || memcmp(name + 6, "Sb", 2) == 0)) {
-        element = swift_getTypeByMangledNameInContext(name + 6, 2, NULL, NULL);
-    } else if (length == 12 && name[11] == 'G' && (name[6] == 1 || name[6] == 2)) {
-        element = swift_getTypeByMangledNameInContext(name + 6, 5, NULL, NULL);    }
+    const void *element = swift_getTypeByMangledNameInContext(name + 6, length - 7, NULL, NULL);
     if (!element) return NULL;
     return accessor(0, element).value;
 }

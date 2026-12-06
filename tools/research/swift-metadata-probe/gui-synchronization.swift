@@ -24,6 +24,12 @@ public func omnikitSynchronizationTest() -> Int32 {
     let booleanValue = Mutex<Bool>(false)
     booleanValue.withLock { $0 = true }
     guard booleanValue.withLock({ $0 }) else { return 0 }
+    let textValue = Mutex<String>("before")
+    textValue.withLock { $0 = "after" }
+    guard textValue.withLock({ $0 == "after" }) else { return 0 }
+    let listValue = Mutex<[Int]>([])
+    listValue.withLock { $0.append(42) }
+    guard listValue.withLock({ $0.count == 1 && $0[0] == 42 }) else { return 0 }
     let counter = ConcurrentCounter()
     DispatchQueue.concurrentPerform(iterations: 8) { _ in
         for _ in 0..<1_000 { counter.value.withLock { $0 += 1 } }
