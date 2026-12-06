@@ -1,0 +1,5 @@
+# AnyObject array specialization probe
+
+An owned iOS 18 fixture importing the absent `$sSa034_makeUniqueAndReserveCapacityIfNotB0yyFyXl_Ts5` emits a Swift calling convention with its mutable Array self parameter in `swiftself`. `adapter.swift` builds a separately named experimental `Array<AnyObject>` mutating method with the same observed parameter shape and reserves `count + 1`. The iPadOS 16.7.16 control verifies append after the call for a shared one-element array and an empty array, including identity and copy-on-write assertions. Build and run using `./tools/research/array-specialization-probe/test-device.sh`.
+
+This does not compare the original iOS 18 function's behavior, test capacity or allocation edge cases, overflow, arbitrary element types or retain/lifetime behavior, and does not redirect an existing app's call. Matching one emitted signature does not establish ABI equivalence. Other AnyObject-specialized functions needed for an actual append are also missing on this device. This is a research candidate only, not a production shim. The build reports an incompatible-sysroot warning.
