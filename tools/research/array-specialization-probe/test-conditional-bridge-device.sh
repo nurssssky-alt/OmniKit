@@ -43,7 +43,9 @@ boolInt=true value=1
 customAfterBridge=2
 custom=true value=text
 customAfterAccess=2
-customReject=false isNil=true'
+customReject=false isNil=true
+partial=false isNil=true calls=2
+last=false isNil=true calls=3'
 expected_candidate=$expected
 for mode in baseline client; do
     result=$(ssh "$host" "/var/jb/usr/bin/su mobile -c $remote/$mode" 2>&1)

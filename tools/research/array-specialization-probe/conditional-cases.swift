@@ -88,3 +88,18 @@ print("customAfterAccess=\(conversionCount)")
 var rejected: [TaggedValue]?
 let rejectedOK = [TaggedValue]._conditionallyBridgeFromObjectiveC(NSArray(object: NSString(string: "reject")), result: &rejected)
 print("customReject=\(rejectedOK) isNil=\(rejected == nil)")
+
+conversionCount = 0
+var partial: [TaggedValue]?
+let partialOK = [TaggedValue]._conditionallyBridgeFromObjectiveC(
+    NSArray(objects: NSString(string: "one"), NSString(string: "reject"), NSString(string: "three")),
+    result: &partial
+)
+print("partial=\(partialOK) isNil=\(partial == nil) calls=\(conversionCount)")
+conversionCount = 0
+var lastRejected: [TaggedValue]?
+let lastOK = [TaggedValue]._conditionallyBridgeFromObjectiveC(
+    NSArray(objects: NSString(string: "one"), NSString(string: "two"), NSString(string: "reject")),
+    result: &lastRejected
+)
+print("last=\(lastOK) isNil=\(lastRejected == nil) calls=\(conversionCount)")
