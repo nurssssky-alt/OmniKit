@@ -31,9 +31,29 @@ let objects = [object]
     precondition(weakObject == nil)
 }
 ownershipCheck()
-let foreign = NSArray(object: object)
+@inline(never) func bridgedOwnershipCheck() {
+    weak var weakObject: NSObject?
+    autoreleasepool {
+        let item = NSObject()
+        weakObject = item
+        let foreign = NSArray(object: item)
+        let converted = foreign as! [NSObject]
+        for _ in 0..<8 { precondition(converted[0] === item) }
+        precondition(weakObject != nil)
+    }
+    precondition(weakObject == nil)
+}
+bridgedOwnershipCheck()
+let secondObject = NSObject()
+let thirdObject = NSObject()
+let foreign = NSArray(objects: object, secondObject, thirdObject)
 let converted = foreign as! [NSObject]
-precondition(converted.count == 1 && converted[0] === object)
+precondition(converted.count == 3)
+for _ in 0..<8 {
+    precondition(converted[0] === object)
+    precondition(converted[1] === secondObject)
+    precondition(converted[2] === thirdObject)
+}
 let sharedObjects = objects
 for _ in 0..<128 { objects.append(NSObject()) }
 precondition(sharedObjects.count == 1)
