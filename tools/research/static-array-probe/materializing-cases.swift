@@ -58,6 +58,12 @@ if ProcessInfo.processInfo.environment["OMNIKIT_TEST_BOUNDS"] == "1" {
     _ = converted[3]
     fatalError("out-of-bounds access unexpectedly returned")
 }
+if ProcessInfo.processInfo.environment["OMNIKIT_TEST_TYPE"] == "1" {
+    let mixed = NSArray(object: NSNumber(value: 42))
+    let invalid = mixed as! [NSString]
+    _ = invalid[0]
+    fatalError("invalid element unexpectedly accepted")
+}
 let sharedObjects = objects
 for _ in 0..<128 { objects.append(NSObject()) }
 precondition(sharedObjects.count == 1)
