@@ -62,6 +62,7 @@ let boolean = NSArray(object: NSNumber(value: true))
 var booleanInts: [Int]?
 let booleanOK = [Int]._conditionallyBridgeFromObjectiveC(boolean, result: &booleanInts)
 print("boolInt=\(booleanOK) value=\(booleanInts?.first ?? -1)")
+var conversionCount = 0
 struct TaggedValue: _ObjectiveCBridgeable {
     let value: String
     func _bridgeToObjectiveC() -> NSString { value as NSString }
@@ -69,6 +70,7 @@ struct TaggedValue: _ObjectiveCBridgeable {
         result = TaggedValue(value: source as String)
     }
     static func _conditionallyBridgeFromObjectiveC(_ source: NSString, result: inout TaggedValue?) -> Bool {
+        conversionCount += 1
         if source == "reject" { result = nil; return false }
         result = TaggedValue(value: source as String)
         return true
@@ -79,7 +81,9 @@ struct TaggedValue: _ObjectiveCBridgeable {
 }
 var custom: [TaggedValue]?
 let customOK = [TaggedValue]._conditionallyBridgeFromObjectiveC(stringSource, result: &custom)
+print("customAfterBridge=\(conversionCount)")
 print("custom=\(customOK) value=\(custom?.first?.value ?? "nil")")
+print("customAfterAccess=\(conversionCount)")
 
 var rejected: [TaggedValue]?
 let rejectedOK = [TaggedValue]._conditionallyBridgeFromObjectiveC(NSArray(object: NSString(string: "reject")), result: &rejected)

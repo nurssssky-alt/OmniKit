@@ -40,7 +40,9 @@ triple=true shape=inner-nil
 nestedNull=true shape=value
 fraction=false value=-1
 boolInt=true value=1
+customAfterBridge=2
 custom=true value=text
+customAfterAccess=2
 customReject=false isNil=true'
 expected_candidate=$expected
 for mode in baseline client; do
