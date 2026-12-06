@@ -6,7 +6,8 @@ out=${OUT:-/tmp/omnikit-sync-client}
 remote=/var/jb/tmp/omnikit-sync-client
 sdk=${SDK:-$(xcrun --sdk iphoneos --show-sdk-path)}
 mkdir -p "$out"
-xcrun swiftc -target arm64-apple-ios18.0 -sdk "$sdk" "$here/ConcurrentClient.swift" -o "$out/client"
+xcrun clang -target arm64-apple-ios15.0 -isysroot /Users/nurssssky/theos/sdks/iPhoneOS16.5.sdk -c "$here/../swift-metadata-probe/adapter.c" -o "$out/adapter.o"
+xcrun swiftc -target arm64-apple-ios18.0 -sdk "$sdk" "$here/ConcurrentClient.swift" "$out/adapter.o" -o "$out/client"
 ldid -S "$out/client"
 "$here/test-load-device.sh"
 ssh "$host" "mkdir -p $remote"

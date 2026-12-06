@@ -12,3 +12,15 @@ swift_getTypeByMangledNameInContext2(const char *name, size_t length,
                                     const void *context, const void *const *arguments) {
     return swift_getTypeByMangledNameInContext(name, length, context, arguments);
 }
+
+extern const void * __attribute__((swiftcall))
+swift_getTypeByMangledNameInContextInMetadataState(size_t, const char *, size_t,
+                                                  const void *, const void *const *);
+
+const void * __attribute__((swiftcall))
+swift_getTypeByMangledNameInContextInMetadataState2(size_t state, const char *name,
+                                                    size_t length, const void *context,
+                                                    const void *const *arguments) {
+    return swift_getTypeByMangledNameInContextInMetadataState(state, name, length,
+                                                              context, arguments);
+}

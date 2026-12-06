@@ -12,4 +12,6 @@ A separate owned Swift client passed a contextual lookup of the first generic pa
 
 Setting `DYLD_FORCE_FLAT_NAMESPACE=1` along with the direct insertion produced the same unresolved-symbol failure for this client on the same device. The device's launch policy and this individual outcome do not establish the behavior of every dyld version or launch route.
 
+The adapter also provides the metadata-state variant through the older corresponding function. The Synchronization probe's owned concurrent client links both definitions directly and completed its counter test on the iPad. This does not resolve existing apps' system-library imports or establish general behavior for metadata states and signed descriptors.
+
 The system-binding test runs the client as mobile, the normal application user. On this device `su` returned zero even when the child aborted in dyld, so the script classifies that failure by the specific dyld message and requires the complete assertion message for success. A zero status alone is not evidence that the client ran.
