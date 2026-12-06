@@ -2,6 +2,8 @@
 
 These are self-contained research programs, not OmniKit's compatibility implementation. `./test-device.sh` builds an iOS command and framework and checks both missing-framework and replacement-framework behavior as user mobile on the configured jailbroken iPad. It writes only to `/var/jb/tmp/omnikit-dyld-probe`. `make gui` builds the separate UIKit fixture; a manual Frida app-spawn experiment showed its delegate ran with a supplied framework path, but no ordinary home-screen launch mechanism is implemented here.
 
+On 2026-12-06 the GUI fixture was temporarily registered again on iPadOS 16.7.16. A Frida spawn without an environment override reported the missing `OmniKitProbe.framework` and exited. A separate Frida spawn with `DYLD_FRAMEWORK_PATH` targeting the temporary test directory logged `OmniKit GUI probe: 73` and remained alive until terminated. A subsequent `uiopen` launch left no running fixture process; no crash log was collected for that attempt. The fixture was unregistered afterward. The controlled Frida route does not establish how to pass the environment during an ordinary home-screen launch.
+
 The `symbol` directory models an application referencing a newer function absent from an old library. On iPadOS 16.7.16, injecting another dylib and requesting a flat namespace did not resolve that two-level reference. It is not a test of every possible replacement mechanism.
 
 `wrapper/test-device.sh` demonstrates an ordinary dylib wrapper that adds one symbol while re-exporting another. `foundation-wrapper/test-device.sh` exercises the same idea against Foundation's shared-cache identity; on the tested iPad, the original cached Foundation remains the symbol provider. Neither experiment patches system files or changes global launch settings.
