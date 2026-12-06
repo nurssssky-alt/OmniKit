@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include <stdint.h>
 
 #if !defined(__aarch64__) || defined(__arm64e__)
 #error This experiment is restricted to arm64 without pointer authentication.
@@ -32,4 +33,18 @@ const void * __attribute__((swiftcall))
 swift_getOpaqueTypeConformance2(const void *const *arguments, const void *descriptor,
                                 size_t index) {
     return swift_getOpaqueTypeConformance(arguments, descriptor, index);
+}
+
+typedef struct {
+    const void *value;
+    uintptr_t state;
+} MetadataResponse;
+
+extern MetadataResponse __attribute__((swiftcall))
+swift_getOpaqueTypeMetadata(uintptr_t, const void *const *, const void *, unsigned);
+
+MetadataResponse __attribute__((swiftcall))
+swift_getOpaqueTypeMetadata2(uintptr_t request, const void *const *arguments,
+                             const void *descriptor, unsigned index) {
+    return swift_getOpaqueTypeMetadata(request, arguments, descriptor, index);
 }

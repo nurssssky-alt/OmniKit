@@ -18,4 +18,6 @@ The adapter also provides the metadata-state variant through the older correspon
 
 The probe also checks an opaque generic wrapper instantiated with an integer array, a string and an empty array. All passed on the same device. These cases exercise a generic parameter and a Collection conformance, but do not cover all opaque descriptors or witness-table layouts.
 
+The same script compares the old opaque-metadata function with a directly linked arm64 forwarding implementation of `swift_getOpaqueTypeMetadata2`, using a descriptor from the owned provider library. Both returned the provider's expected type metadata and the same state on iPadOS 16.7.16. This covers one non-generic descriptor and one request; it does not establish general metadata-state handling, signed descriptors, or a method for resolving existing system-library imports.
+
 The system-binding test runs the client as mobile, the normal application user. On this device `su` returned zero even when the child aborted in dyld, so the script classifies that failure by the specific dyld message and requires the complete assertion message for success. A zero status alone is not evidence that the client ran.
