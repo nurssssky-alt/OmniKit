@@ -24,3 +24,12 @@ swift_getTypeByMangledNameInContextInMetadataState2(size_t state, const char *na
     return swift_getTypeByMangledNameInContextInMetadataState(state, name, length,
                                                               context, arguments);
 }
+
+extern const void * __attribute__((swiftcall))
+swift_getOpaqueTypeConformance(const void *const *, const void *, size_t);
+
+const void * __attribute__((swiftcall))
+swift_getOpaqueTypeConformance2(const void *const *arguments, const void *descriptor,
+                                size_t index) {
+    return swift_getOpaqueTypeConformance(arguments, descriptor, index);
+}

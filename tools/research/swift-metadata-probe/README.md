@@ -14,4 +14,6 @@ Setting `DYLD_FORCE_FLAT_NAMESPACE=1` along with the direct insertion produced t
 
 The adapter also provides the metadata-state variant through the older corresponding function. The Synchronization probe's owned concurrent client links both definitions directly and completed its counter test on the iPad. This does not resolve existing apps' system-library imports or establish general behavior for metadata states and signed descriptors.
 
+`test-opaque-device.sh` builds an owned library with an opaque protocol-conforming return value and a separate client. The baseline bind table requires `swift_getOpaqueTypeConformance2`; a build with the arm64 experimental adapter directly linked successfully invoked the protocol method on iPadOS 16.7.16. This covers one conformance and does not resolve imports in existing binaries or establish arm64e pointer-authentication behavior. The iOS SDK compilation emitted incompatible-sysroot warnings.
+
 The system-binding test runs the client as mobile, the normal application user. On this device `su` returned zero even when the child aborted in dyld, so the script classifies that failure by the specific dyld message and requires the complete assertion message for success. A zero status alone is not evidence that the client ran.
