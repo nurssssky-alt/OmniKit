@@ -103,3 +103,30 @@ let lastOK = [TaggedValue]._conditionallyBridgeFromObjectiveC(
     result: &lastRejected
 )
 print("last=\(lastOK) isNil=\(lastRejected == nil) calls=\(conversionCount)")
+var destroyedTokens = 0
+final class LifetimeToken {
+    deinit { destroyedTokens += 1 }
+}
+struct TrackedValue: _ObjectiveCBridgeable {
+    let token: LifetimeToken
+    func _bridgeToObjectiveC() -> NSString { "value" }
+    static func _forceBridgeFromObjectiveC(_ source: NSString, result: inout TrackedValue?) {
+        result = TrackedValue(token: LifetimeToken())
+    }
+    static func _conditionallyBridgeFromObjectiveC(_ source: NSString, result: inout TrackedValue?) -> Bool {
+        if source == "reject" { result = nil; return false }
+        result = TrackedValue(token: LifetimeToken())
+        return true
+    }
+    static func _unconditionallyBridgeFromObjectiveC(_ source: NSString?) -> TrackedValue {
+        TrackedValue(token: LifetimeToken())
+    }
+}
+autoreleasepool {
+    var failed: [TrackedValue]?
+    let success = [TrackedValue]._conditionallyBridgeFromObjectiveC(
+        NSArray(objects: NSString(string: "one"), NSString(string: "reject")), result: &failed
+    )
+    precondition(!success && failed == nil)
+}
+print("partialReleased=\(destroyedTokens)")
