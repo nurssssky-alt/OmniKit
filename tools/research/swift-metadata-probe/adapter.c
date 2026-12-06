@@ -14,10 +14,18 @@ const void *swift_conformsToProtocol2(const void *metadata, const void *protocol
 extern const void * __attribute__((swiftcall))
 swift_getTypeByMangledNameInContext(const char *, size_t, const void *, const void *const *);
 
+#if defined(OMNIKIT_TEST_CELL_FALLBACK)
+extern const void *omnikit_cell_metadata(const char *, size_t);
+#endif
+
 const void * __attribute__((swiftcall))
 swift_getTypeByMangledNameInContext2(const char *name, size_t length,
                                     const void *context, const void *const *arguments) {
-    return swift_getTypeByMangledNameInContext(name, length, context, arguments);
+    const void *value = swift_getTypeByMangledNameInContext(name, length, context, arguments);
+#if defined(OMNIKIT_TEST_CELL_FALLBACK)
+    if (!value && !context && !arguments) value = omnikit_cell_metadata(name, length);
+#endif
+    return value;
 }
 
 extern const void * __attribute__((swiftcall))
