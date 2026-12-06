@@ -41,4 +41,7 @@ optional_base=$(ssh "$host" "/var/jb/usr/bin/su mobile -c 'OMNIKIT_OPTIONAL=1 $r
 case "$optional_base" in *'optional count=1 nil=true'*) ;; *) printf 'FAIL baseline optional: %s\n' "$optional_base" >&2; exit 1 ;; esac
 optional_client=$(ssh "$host" "/var/jb/usr/bin/su mobile -c 'OMNIKIT_OPTIONAL=1 $remote/client'" 2>&1)
 case "$optional_client" in *'optional count=1 nil=true'*) ;; *) printf 'FAIL: optional candidate mismatch: %s\n' "$optional_client" >&2; exit 1 ;; esac
+for output in "$optional_base" "$optional_client"; do
+    case "$output" in *'nested shape=inner-nil'*'nullableNull isNil=false'*'any isNSNull=true'*'mutableSnapshot=before'*) ;; *) printf 'FAIL: nested optional mismatch: %s\n' "$output" >&2; exit 1 ;; esac
+done
 echo 'PASS: unconditional optional bridge matches selected baseline' 
