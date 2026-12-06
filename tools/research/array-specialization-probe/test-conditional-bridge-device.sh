@@ -31,12 +31,14 @@ strings=true value=text
 numbers=true sum=3
 any=true count=2
 empty=true count=0
-optional=true count=2 secondNil=true'
-expected_candidate=$(printf '%s' "$expected" | sed 's/optional=true count=2 secondNil=true/optional=false count=-1 secondNil=false/')
+optional=true count=2 secondNil=true
+nullableNull=true isNil=false
+anyNull=true isNSNull=true'
+expected_candidate=$expected
 for mode in baseline client; do
     result=$(ssh "$host" "/var/jb/usr/bin/su mobile -c $remote/$mode" 2>&1)
     wanted=$expected
     [ "$mode" = baseline ] || wanted=$expected_candidate
     [ "$result" = "$wanted" ] || { printf 'FAIL %s: %s\n' "$mode" "$result" >&2; exit 1; }
 done
-echo 'PASS: conditional bridge optional-element defect reproduced'
+echo 'PASS: conditional bridge matches selected baseline outcomes'

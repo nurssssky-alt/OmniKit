@@ -25,3 +25,10 @@ let nullSource = NSArray(objects: NSString(string: "text"), NSNull())
 var optionalStrings: [String?]?
 let optionalOK = [String?]._conditionallyBridgeFromObjectiveC(nullSource, result: &optionalStrings)
 print("optional=\(optionalOK) count=\(optionalStrings?.count ?? -1) secondNil=\(optionalStrings.map { $0[1] == nil } ?? false)")
+let nullOnly = NSArray(object: NSNull())
+var nullableNull: [NSNull?]?
+let nullOK = [NSNull?]._conditionallyBridgeFromObjectiveC(nullOnly, result: &nullableNull)
+print("nullableNull=\(nullOK) isNil=\(nullableNull.map { $0[0] == nil } ?? false)")
+var anyNull: [Any]?
+let anyNullOK = [Any]._conditionallyBridgeFromObjectiveC(nullOnly, result: &anyNull)
+print("anyNull=\(anyNullOK) isNSNull=\(anyNull.map { $0[0] is NSNull } ?? false)")
