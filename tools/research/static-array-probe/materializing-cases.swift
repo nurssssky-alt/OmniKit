@@ -9,7 +9,12 @@ let numbersBridge = numbersArray as NSArray
 precondition(wordsBridge.count == 3 && (wordsBridge[2] as? String) == "gamma")
 precondition(numbersBridge.count == 3 && (numbersBridge[2] as? Int) == 33)
 let object = NSObject()
+#if ARRAY_APPEND
+var objects = [NSObject]()
+objects.append(object)
+#else
 let objects = [object]
+#endif
 let objectBridge = objects as NSArray
 precondition(objectBridge.count == 1 && (objectBridge[0] as AnyObject) === object)
 let empty: [String] = []
