@@ -1,5 +1,10 @@
 import Synchronization
 import Darwin
+import Dispatch
+
+private final class ConcurrentCounter: @unchecked Sendable {
+    let value = Mutex<Int>(0)
+}
 
 @_cdecl("omnikit_synchronization_test")
 public func omnikitSynchronizationTest() -> Int32 {
@@ -12,5 +17,10 @@ public func omnikitSynchronizationTest() -> Int32 {
     fputs("mutex:second-lock\n", stderr)
     let matched = value.withLock { $0 == 42 }
     fputs("mutex:read-complete\n", stderr)
-    return matched ? 1 : 0
+    guard matched else { return 0 }
+    let counter = ConcurrentCounter()
+    DispatchQueue.concurrentPerform(iterations: 8) { _ in
+        for _ in 0..<1_000 { counter.value.withLock { $0 += 1 } }
+    }
+    return counter.value.withLock { $0 == 8_000 } ? 1 : 0
 }
