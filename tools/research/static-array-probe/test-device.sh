@@ -5,6 +5,8 @@ here=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
 out=${OUT:-/tmp/omnikit-static-array-probe}
 sdk=${SDK:-$(xcrun --sdk iphoneos --show-sdk-path)}
 mkdir -p "$out"
+xcrun swiftc -O -target arm64-apple-ios18.0 -sdk "$sdk" -emit-ir "$here/client.swift" -o "$out/client.ll"
+grep -q '__StaticArrayStorageCN.*_swiftImmortalRefCount' "$out/client.ll"
 xcrun clang -target arm64-apple-ios15.0 -isysroot /Users/nurssssky/theos/sdks/iPhoneOS16.5.sdk -c "$here/../swift-metadata-probe/adapter.c" -o "$out/adapter.o"
 xcrun swiftc -O -target arm64-apple-ios18.0 -sdk "$sdk" "$here/client.swift" "$out/adapter.o" -o "$out/client"
 xcrun llvm-objdump --macho --bind "$out/client" | grep -q 'libswiftCore.*__StaticArrayStorageCN'
