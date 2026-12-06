@@ -6,13 +6,13 @@ out=/tmp/omnikit-materializing-bridge
 remote=/var/jb/tmp/omnikit-materializing-bridge
 sdk=${SDK:-$(xcrun --sdk iphoneos --show-sdk-path)}
 mkdir -p "$out"
-xcrun swiftc -O -D INDEX -target arm64-apple-ios18.0 -sdk "$sdk" -emit-ir "$here/bridge-diagnostic.swift" -o "$out/client.ll"
+xcrun swiftc -O -D INDEX -target arm64-apple-ios18.0 -sdk "$sdk" -emit-ir "$here/materializing-cases.swift" -o "$out/client.ll"
 python3 - "$out/client.ll" "$out/redirect.ll" <<'PY'
 import pathlib, sys
 s = pathlib.Path(sys.argv[1]).read_text()
 old = '$ss20__StaticArrayStorageCN'
 bridge = '$sSa10FoundationE19_bridgeToObjectiveCSo7NSArrayCyF'
-if old not in s or s.count(bridge) != 2:
+if old not in s or s.count(bridge) < 2:
     raise SystemExit('unexpected fixture IR')
 s = s.replace(old, '$ss19__EmptyArrayStorageCN').replace(bridge, 'omnikit_bridge')
 pathlib.Path(sys.argv[2]).write_text(s)
@@ -25,5 +25,5 @@ ldid -S "$out/client"
 ssh "$host" "mkdir -p $remote"
 scp -O "$out/client" "$host:$remote/"
 result=$(ssh "$host" "/var/jb/usr/bin/su mobile -c $remote/client" 2>&1)
-case "$result" in *'swift-count=3'*'storage-class=Swift.__EmptyArrayStorage'*'ns-count=3'*'ns-element=gamma'*) ;; *) printf 'FAIL: %s\n' "$result" >&2; exit 1 ;; esac
-echo 'PASS: materialized String array bridges without modifying source metadata'
+[ "$result" = 'PASS: String Int object empty and copy-on-write bridge cases' ] || { printf 'FAIL: %s\n' "$result" >&2; exit 1; }
+echo 'PASS: materialized bridge cases'
