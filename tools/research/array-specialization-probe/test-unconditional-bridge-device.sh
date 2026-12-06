@@ -21,7 +21,7 @@ if slow not in s:
 pathlib.Path(sys.argv[2]).write_text(s.replace(old, 'omnikit_unconditional_bridge').replace(slow, 'omnikit_array_slow_path'))
 PY
 xcrun clang -target arm64-apple-ios18.0 -isysroot "$sdk" -c "$out/client.ll" -o "$out/client.o"
-xcrun swiftc -O -parse-as-library -target arm64-apple-ios15.0 -sdk "$old" -c "$here/eager-unconditional-bridge.swift" -o "$out/bridge.o"
+xcrun swiftc -O -parse-as-library -whole-module-optimization -target arm64-apple-ios15.0 -sdk "$old" -c "$here/eager-bridge-value.swift" "$here/eager-unconditional-bridge.swift" -o "$out/bridge.o"
 xcrun clang -target arm64-apple-ios15.0 -isysroot "$old" -c "$here/../swift-metadata-probe/adapter.c" -o "$out/metadata.o"
 xcrun clang -target arm64-apple-ios15.0 -isysroot "$old" -c "$here/slow-path.c" -o "$out/slow.o"
 xcrun swiftc -O -parse-as-library -target arm64-apple-ios15.0 -sdk "$old" -c "$here/slow-path-metadata.swift" -o "$out/slow-metadata.o"
@@ -37,4 +37,8 @@ for mode in baseline client; do
     case "$invalid" in *'invalid element unexpectedly accepted'*) printf 'FAIL: invalid accepted %s\n' "$mode" >&2; exit 1 ;; esac
     case "$invalid" in *'NSArray element failed to match the Swift Array Element type'*|*'array element type mismatch'*) ;; *) printf 'FAIL %s invalid: %s\n' "$mode" "$invalid" >&2; exit 1 ;; esac
 done
-echo 'PASS: unconditional bridge matches selected baseline outcomes'
+optional_base=$(ssh "$host" "/var/jb/usr/bin/su mobile -c 'OMNIKIT_OPTIONAL=1 $remote/baseline'" 2>&1)
+case "$optional_base" in *'optional count=1 nil=true'*) ;; *) printf 'FAIL baseline optional: %s\n' "$optional_base" >&2; exit 1 ;; esac
+optional_client=$(ssh "$host" "/var/jb/usr/bin/su mobile -c 'OMNIKIT_OPTIONAL=1 $remote/client'" 2>&1)
+case "$optional_client" in *'optional count=1 nil=true'*) ;; *) printf 'FAIL: optional candidate mismatch: %s\n' "$optional_client" >&2; exit 1 ;; esac
+echo 'PASS: unconditional optional bridge matches selected baseline' 

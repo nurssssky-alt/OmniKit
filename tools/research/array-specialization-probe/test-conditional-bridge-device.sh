@@ -18,7 +18,7 @@ if old not in s:
 pathlib.Path(sys.argv[2]).write_text(s.replace(old, 'omnikit_conditional_bridge'))
 PY
 xcrun clang -target arm64-apple-ios18.0 -isysroot "$sdk" -c "$out/client.ll" -o "$out/client.o"
-xcrun swiftc -O -parse-as-library -target arm64-apple-ios15.0 -sdk "$old" -c "$here/eager-conditional-bridge.swift" -o "$out/bridge.o"
+xcrun swiftc -O -parse-as-library -whole-module-optimization -target arm64-apple-ios15.0 -sdk "$old" -c "$here/eager-bridge-value.swift" "$here/eager-conditional-bridge.swift" -o "$out/bridge.o"
 xcrun clang -target arm64-apple-ios15.0 -isysroot "$old" -c "$here/../swift-metadata-probe/adapter.c" -o "$out/metadata.o"
 xcrun swiftc -target arm64-apple-ios18.0 -sdk "$sdk" "$out/client.o" "$out/bridge.o" "$out/metadata.o" -o "$out/client"
 ldid -S "$out/baseline"

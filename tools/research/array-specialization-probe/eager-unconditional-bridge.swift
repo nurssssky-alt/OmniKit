@@ -5,7 +5,7 @@ public func bridgeUnconditional<T>(_ source: NSArray?) -> [T] {
     var values: [T] = []
     values.reserveCapacity(source.count)
     for element in source {
-        guard let value = element as? T else { fatalError("array element type mismatch") }
+        guard let value = eagerBridgeValue(element, as: T.self) else { fatalError("array element type mismatch") }
         values.append(value)
     }
     return values
