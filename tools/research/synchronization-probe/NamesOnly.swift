@@ -3,6 +3,9 @@ public protocol AtomicRepresentable {
     static func encodeAtomicRepresentation(_ value: consuming Self) -> AtomicRepresentation
     static func decodeAtomicRepresentation(_ storage: consuming AtomicRepresentation) -> Self
 }
+@frozen @_alignment(8) public struct _Atomic64BitStorage {
+    public var storage: UInt64
+}
 @frozen @_rawLayout(like: Value) public struct _Cell<Value: ~Copyable>: ~Copyable {}
 @frozen @_rawLayout(like: Value.AtomicRepresentation) @_staticExclusiveOnly public struct Atomic<Value: AtomicRepresentable>: ~Copyable {}
 @frozen @_staticExclusiveOnly public struct Mutex<Value: ~Copyable>: ~Copyable {

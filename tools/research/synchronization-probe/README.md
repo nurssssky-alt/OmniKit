@@ -14,4 +14,4 @@ The same test also throws from a locked closure, verifies the mutation remains v
 
 The test holds the mutex on another thread, verifies `withLockIfAvailable` returns nil while held, then checks that it succeeds after release. Both semaphore waits have five-second deadlines.
 
-`test-atomic-client.sh` builds an owned client using `Atomic<Int>` for 80,000 concurrent increments and compare-exchange. On iPadOS 16.7.16, dyld reported that the fixture lacks `_Atomic64BitStorage` metadata before the assertions ran. The script exits nonzero for that blocker. The eight-name Claude comparison does not imply complete atomic storage or runtime support.
+`test-atomic-client.sh` builds an owned client using `Atomic<Int>` for 80,000 concurrent increments and compare-exchange. The initial fixture failed to load due to missing `_Atomic64BitStorage` metadata. After adding an eight-byte aligned storage fixture, this specific client passed on iPadOS 16.7.16. Its atomic operations are compiled into the client from the system SDK. This result does not verify general atomic representations, all memory orderings, the ABI of the fixture, or unchanged apps.
