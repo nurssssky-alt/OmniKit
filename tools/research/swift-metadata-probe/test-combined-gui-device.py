@@ -54,6 +54,9 @@ def main():
     fixture_pid = None
     try:
         ssh(f"test -f {FIXTURE}/OmniKitGUIProbe && test -f /var/jb/tmp/omnikit-combined-gui/Symbols")
+        baseline = ssh(f"/var/jb/usr/bin/su mobile -c {FIXTURE}/OmniKitGUIProbe 2>&1").stdout
+        if "Library not loaded: /System/Library/Frameworks/Symbols.framework/Symbols" not in baseline:
+            raise RuntimeError(f"unexpected baseline result: {baseline}")
         ssh(f"/var/jb/usr/bin/uicache -p {FIXTURE}")
         registered = True
         with tempfile.NamedTemporaryFile(mode="w", suffix=".js", dir=VESPER, delete=False) as source:
@@ -93,7 +96,8 @@ def main():
             probe.unload()
         finally:
             child.detach()
-        ui_script_source = VESPER / ".omnikit-ui-check.js"
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".js", dir=VESPER, delete=False) as ui_source:
+            ui_script_source = pathlib.Path(ui_source.name)
         ui_script_source.write_text('''import ObjC from "frida-objc-bridge";
 ObjC.schedule(ObjC.mainQueue, () => { try { const app = ObjC.classes.UIApplication.sharedApplication(); const label = app.keyWindow().rootViewController().view(); send(label.text().toString()); } catch(e) { send("error: " + e); } });''')
         try:
