@@ -26,9 +26,17 @@ ldid -S "$out/client"
 ssh "$host" "mkdir -p $remote"
 scp -O "$out/baseline" "$out/client" "$host:$remote/"
 expected='good=true count=2
-bad=false result=nil'
+bad=false result=nil
+strings=true value=text
+numbers=true sum=3
+any=true count=2
+empty=true count=0
+optional=true count=2 secondNil=true'
+expected_candidate=$(printf '%s' "$expected" | sed 's/optional=true count=2 secondNil=true/optional=false count=-1 secondNil=false/')
 for mode in baseline client; do
     result=$(ssh "$host" "/var/jb/usr/bin/su mobile -c $remote/$mode" 2>&1)
-    [ "$result" = "$expected" ] || { printf 'FAIL %s: %s\n' "$mode" "$result" >&2; exit 1; }
+    wanted=$expected
+    [ "$mode" = baseline ] || wanted=$expected_candidate
+    [ "$result" = "$wanted" ] || { printf 'FAIL %s: %s\n' "$mode" "$result" >&2; exit 1; }
 done
-echo 'PASS: conditional bridge matches two baseline outcomes'
+echo 'PASS: conditional bridge optional-element defect reproduced'

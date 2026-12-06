@@ -7,3 +7,21 @@ print("good=\(ok) count=\(result?.count ?? -1)")
 result = ["old"]
 let failed = [NSString]._conditionallyBridgeFromObjectiveC(bad, result: &result)
 print("bad=\(failed) result=\(result == nil ? "nil" : "set")")
+let stringSource = NSArray(objects: NSString(string: "text"), NSString(string: "two"))
+var strings: [String]?
+let stringOK = [String]._conditionallyBridgeFromObjectiveC(stringSource, result: &strings)
+print("strings=\(stringOK) value=\(strings?.first ?? "nil")")
+let numberSource = NSArray(objects: NSNumber(value: 1), NSNumber(value: 2))
+var numbers: [Int]?
+let numberOK = [Int]._conditionallyBridgeFromObjectiveC(numberSource, result: &numbers)
+print("numbers=\(numberOK) sum=\(numbers?.reduce(0, +) ?? -1)")
+var anyValues: [Any]?
+let anyOK = [Any]._conditionallyBridgeFromObjectiveC(bad, result: &anyValues)
+print("any=\(anyOK) count=\(anyValues?.count ?? -1)")
+var empty: [NSString]? = ["old"]
+let emptyOK = [NSString]._conditionallyBridgeFromObjectiveC(NSArray(), result: &empty)
+print("empty=\(emptyOK) count=\(empty?.count ?? -1)")
+let nullSource = NSArray(objects: NSString(string: "text"), NSNull())
+var optionalStrings: [String?]?
+let optionalOK = [String?]._conditionallyBridgeFromObjectiveC(nullSource, result: &optionalStrings)
+print("optional=\(optionalOK) count=\(optionalStrings?.count ?? -1) secondNil=\(optionalStrings.map { $0[1] == nil } ?? false)")
