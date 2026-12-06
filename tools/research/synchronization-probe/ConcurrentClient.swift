@@ -15,6 +15,21 @@ do {
     precondition(counter.value.withLock { $0 } == 5)
     counter.value.withLock { $0 = 0 }
 }
+let locked = DispatchSemaphore(value: 0)
+let release = DispatchSemaphore(value: 0)
+let finished = DispatchSemaphore(value: 0)
+DispatchQueue.global().async {
+    counter.value.withLock { _ in
+        locked.signal()
+        release.wait()
+    }
+    finished.signal()
+}
+precondition(locked.wait(timeout: .now() + 5) == .success)
+precondition(counter.value.withLockIfAvailable { $0 } == nil)
+release.signal()
+precondition(finished.wait(timeout: .now() + 5) == .success)
+precondition(counter.value.withLockIfAvailable { $0 } == 0)
 DispatchQueue.concurrentPerform(iterations: 8) { _ in
     for _ in 0..<10000 {
         counter.value.withLock { $0 += 1 }
