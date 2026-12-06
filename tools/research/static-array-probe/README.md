@@ -1,0 +1,5 @@
+# Static array dependency probe
+
+`test-device.sh` compiles an owned optimized iOS 18 client containing a string array and Foundation bridge. The build verifies its bind table references `Swift.__StaticArrayStorage` in libswiftCore. Two experimental metadata functions are linked directly into this client to reach the next observed failure. On iPadOS 16.7.16 dyld reports the static-array metadata is missing before the program runs. The script exits nonzero for this failure.
+
+Claude build `1.261204.19` has 2,605 binding entries for the same symbol in `__DATA_CONST,__const`. The installed protected executable's SHA-256 matched the existing inventory. This is a static bind-table count, not a count of executed array operations. Swift upstream describes the type as static read-only array storage, with compiler-emitted object headers and specialized Foundation bridging ([storage implementation](https://github.com/swiftlang/swift/blob/main/stdlib/public/core/ContiguousArrayBuffer.swift), [runtime representation](https://github.com/swiftlang/swift/blob/main/stdlib/public/core/EmbeddedRuntime.swift)). A placeholder metadata pointer is not a verified replacement.
