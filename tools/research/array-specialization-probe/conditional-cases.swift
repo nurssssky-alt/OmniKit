@@ -42,3 +42,23 @@ var optionalAny: [Any?]?
 let optionalAnyOK = [Any?]._conditionallyBridgeFromObjectiveC(nullOnly, result: &optionalAny)
 let optionalAnyNull = optionalAny.map { $0[0] is NSNull } ?? false
 print("optionalAny=\(optionalAnyOK) isNSNull=\(optionalAnyNull)")
+var triple: [String???]?
+let tripleOK = [String???]._conditionallyBridgeFromObjectiveC(nullOnly, result: &triple)
+let tripleShape = triple.map { value -> String in
+    switch value[0] { case .none: return "outer-nil"; case .some(.none): return "middle-nil"; case .some(.some(.none)): return "inner-nil"; case .some(.some(.some)): return "value" }
+} ?? "failed"
+print("triple=\(tripleOK) shape=\(tripleShape)")
+var nestedNull: [NSNull??]?
+let nestedNullOK = [NSNull??]._conditionallyBridgeFromObjectiveC(nullOnly, result: &nestedNull)
+let nestedNullShape = nestedNull.map { value -> String in
+    switch value[0] { case .none: return "outer-nil"; case .some(.none): return "inner-nil"; case .some(.some): return "value" }
+} ?? "failed"
+print("nestedNull=\(nestedNullOK) shape=\(nestedNullShape)")
+let fractional = NSArray(object: NSNumber(value: 1.5))
+var integerFraction: [Int]?
+let fractionOK = [Int]._conditionallyBridgeFromObjectiveC(fractional, result: &integerFraction)
+print("fraction=\(fractionOK) value=\(integerFraction?.first ?? -1)")
+let boolean = NSArray(object: NSNumber(value: true))
+var booleanInts: [Int]?
+let booleanOK = [Int]._conditionallyBridgeFromObjectiveC(boolean, result: &booleanInts)
+print("boolInt=\(booleanOK) value=\(booleanInts?.first ?? -1)")
