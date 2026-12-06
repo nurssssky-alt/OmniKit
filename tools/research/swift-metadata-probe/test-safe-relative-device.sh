@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+host=${1:-ipad}
+here=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
+out=/tmp/omnikit-safe-relative
+sdk=${SDK:-/Users/nurssssky/theos/sdks/iPhoneOS16.5.sdk}
+xcrun clang -target arm64-apple-ios15.0 -isysroot "$sdk" "$here/safe-relative.c" "$here/safe-relative-test.c" -o "$out"
+ldid -S "$out"
+scp -O "$out" "$host:/var/jb/tmp/omnikit-safe-relative"
+# Avoid su here: it can hide a signal from the child process.
+ssh "$host" /var/jb/tmp/omnikit-safe-relative
+echo 'PASS: valid and invalid relative pointer reads'
