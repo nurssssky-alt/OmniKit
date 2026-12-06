@@ -80,9 +80,10 @@ def main():
         ssh(f"/var/jb/usr/bin/uiopen --bundleid {BUNDLE}")
         time.sleep(5)
         processes = [p for p in device.enumerate_processes() if p.name == "OmniKitGUIProbe"]
+        if len(processes) == 1:
+            fixture_pid = processes[0].pid
         if not events or errors or len(processes) != 1:
             raise RuntimeError(f"launch failed: hook events={len(events)}, errors={errors}, processes={len(processes)}")
-        fixture_pid = processes[0].pid
         child = device.attach(fixture_pid)
         try:
             probe = child.create_script('send(Process.enumerateModules().map(m => m.name))')
@@ -96,14 +97,20 @@ def main():
             raise RuntimeError("fixture did not load both controlled images")
         print("PASS: exact fixture launch loaded both controlled images")
     finally:
-        if script:
-            script.unload()
-        if session:
-            session.detach()
-        if fixture_pid is not None:
-            device.kill(fixture_pid)
-        if registered:
-            ssh(f"/var/jb/usr/bin/uicache -u {FIXTURE}")
+        try:
+            try:
+                if script:
+                    script.unload()
+            finally:
+                if session:
+                    session.detach()
+        finally:
+            try:
+                if fixture_pid is not None:
+                    device.kill(fixture_pid)
+            finally:
+                if registered:
+                    ssh(f"/var/jb/usr/bin/uicache -u {FIXTURE}")
 
 
 if __name__ == "__main__":
