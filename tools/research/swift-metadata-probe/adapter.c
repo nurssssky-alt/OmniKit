@@ -5,6 +5,12 @@
 #error This experiment is restricted to arm64 without pointer authentication.
 #endif
 
+extern const void *swift_conformsToProtocol(const void *, const void *);
+
+const void *swift_conformsToProtocol2(const void *metadata, const void *protocol) {
+    return swift_conformsToProtocol(metadata, protocol);
+}
+
 extern const void * __attribute__((swiftcall))
 swift_getTypeByMangledNameInContext(const char *, size_t, const void *, const void *const *);
 
