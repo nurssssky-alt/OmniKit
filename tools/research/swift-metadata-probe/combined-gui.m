@@ -4,6 +4,7 @@
 #include <stdint.h>
 extern int32_t swift_errno_value(void) __asm__("_$s6Darwin5errnos5Int32Vvg");
 int metadata_probe_main(void);
+extern int32_t omnikit_observation_test(void);
 int omnikit_probe_value(void);
 @interface ProbeDelegate : UIResponder <UIApplicationDelegate>
 @property (strong, nonatomic) UIWindow *window;
@@ -11,7 +12,7 @@ int omnikit_probe_value(void);
 @implementation ProbeDelegate
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)options {
     errno = EDOM;
-    if (omnikit_probe_value() != 73 || swift_errno_value() != EDOM || metadata_probe_main() != 0) abort();
+    if (omnikit_probe_value() != 73 || swift_errno_value() != EDOM || metadata_probe_main() != 0 || omnikit_observation_test() != 1) abort();
     self.window = [[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds];
     UIViewController *controller = [UIViewController new];
     UILabel *label = [UILabel new];

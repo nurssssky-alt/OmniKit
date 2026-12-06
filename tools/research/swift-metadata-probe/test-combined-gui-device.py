@@ -26,10 +26,11 @@ Interceptor.attach(ObjC.classes.FBProcessExecutionContext["- setEnvironment:"].i
       const marker = "/var/jb/tmp/omnikit-combined-gui/Symbols";
       const shim = "/var/jb/tmp/omnikit-combined-gui/libOmniKitMetadataProbe.dylib";
       const errno = "/var/jb/tmp/omnikit-combined-gui/libswift_errno.dylib";
+      const observation = "/var/jb/tmp/omnikit-combined-gui/libswiftObservation.dylib";
       // Seed a controlled existing entry; this is not an independently installed tweak.
       const previous = env.objectForKey_(key);
       const entries = previous ? previous.toString().split(":").filter(Boolean) : [];
-      for (const path of [marker, shim, errno]) if (!entries.includes(path)) entries.push(path);
+      for (const path of [marker, shim, errno, observation]) if (!entries.includes(path)) entries.push(path);
       env.setObject_forKey_(ObjC.classes.NSString.stringWithString_(entries.join(":")), key);
       this.environment = env.retain(); args[2] = env.handle; send("target");
     } catch (e) { send("error: " + e); }
@@ -119,9 +120,9 @@ ObjC.schedule(ObjC.mainQueue, () => { try { const app = ObjC.classes.UIApplicati
             check_session.detach()
         if "OmniKit combined probe passed" not in ui:
             raise RuntimeError(f"fixture UI not confirmed: {ui}")
-        if not {"Symbols", "libOmniKitMetadataProbe.dylib", "libswift_errno.dylib"}.issubset(loaded):
+        if not {"Symbols", "libOmniKitMetadataProbe.dylib", "libswift_errno.dylib", "libswiftObservation.dylib"}.issubset(loaded):
             raise RuntimeError("fixture did not load both controlled images")
-        print("PASS: combined fixture reached its success UI with all three images loaded")
+        print("PASS: combined fixture reached its success UI with all four images loaded")
     finally:
         try:
             try:
