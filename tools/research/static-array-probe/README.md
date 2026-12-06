@@ -7,3 +7,5 @@ Claude build `1.261204.19` has 2,605 binding entries for the same symbol in `__D
 For the owned test client, optimized LLVM IR shows a constant array object whose header references `__StaticArrayStorage` metadata and `_swiftImmortalRefCount`. The test verifies this compiler output before device execution. This establishes how this fixture is emitted, not the structure or correctness of every static array in Claude.
 
 `test-empty-alias-device.sh` changes only the owned test client's generated LLVM IR to use the old runtime's `__EmptyArrayStorage` metadata. On iPadOS 16.7.16 the resulting process reached Foundation bridging and terminated with an array-index fatal error. This negative control shows that this particular metadata substitution is not a correct implementation. It does not modify or test Claude.
+
+A separate build of that owned client with the same metadata substitution passed direct count and element reads before the Foundation bridge. The paired checks show why a launch or simple read alone is insufficient acceptance for this substitution.
