@@ -14,6 +14,8 @@ Setting `DYLD_FORCE_FLAT_NAMESPACE=1` along with the direct insertion produced t
 
 The adapter also provides the metadata-state variant through the older corresponding function. The Synchronization probe's owned concurrent client links both definitions directly and completed its counter test on the iPad. This does not resolve existing apps' system-library imports or establish general behavior for metadata states and signed descriptors.
 
+The explicitly linked C client additionally compares old and forwarded metadata-state lookups at complete, nontransitive, layout-complete and abstract states for primitive, concrete generic, optional and invalid names. All passed on iPadOS 16.7.16 with null context and generic argument pointers. This does not test partially initialized generic metadata or signed descriptors.
+
 `test-opaque-device.sh` builds an owned library with an opaque protocol-conforming return value and a separate client. The baseline bind table requires `swift_getOpaqueTypeConformance2`; a build with the arm64 experimental adapter directly linked successfully invoked the protocol method on iPadOS 16.7.16. This covers one conformance and does not resolve imports in existing binaries or establish arm64e pointer-authentication behavior. The iOS SDK compilation emitted incompatible-sysroot warnings.
 
 The probe also checks an opaque generic wrapper instantiated with an integer array, a string and an empty array. All passed on the same device. These cases exercise a generic parameter and a Collection conformance, but do not cover all opaque descriptors or witness-table layouts.
