@@ -5,7 +5,13 @@ private protocol OptionalValue {
 }
 
 extension Optional: OptionalValue {
-    fileprivate static var nilValue: Any { Self.none as Any }
+    fileprivate static var nilValue: Any {
+        if let innerType = Wrapped.self as? OptionalValue.Type,
+           let innerNil = innerType.nilValue as? Wrapped {
+            return Self.some(innerNil) as Any
+        }
+        return Self.none as Any
+    }
 }
 @_silgen_name("omnikit_conditional_bridge")
 public func bridgeConditional<T>(_ source: NSArray, _ result: inout [T]?) -> Bool {

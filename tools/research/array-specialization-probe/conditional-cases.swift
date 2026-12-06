@@ -32,3 +32,13 @@ print("nullableNull=\(nullOK) isNil=\(nullableNull.map { $0[0] == nil } ?? false
 var anyNull: [Any]?
 let anyNullOK = [Any]._conditionallyBridgeFromObjectiveC(nullOnly, result: &anyNull)
 print("anyNull=\(anyNullOK) isNSNull=\(anyNull.map { $0[0] is NSNull } ?? false)")
+var nested: [String??]?
+let nestedOK = [String??]._conditionallyBridgeFromObjectiveC(nullOnly, result: &nested)
+let nestedShape = nested.map { value -> String in
+    switch value[0] { case .none: return "outer-nil"; case .some(.none): return "inner-nil"; case .some(.some): return "value" }
+} ?? "failed"
+print("nested=\(nestedOK) shape=\(nestedShape)")
+var optionalAny: [Any?]?
+let optionalAnyOK = [Any?]._conditionallyBridgeFromObjectiveC(nullOnly, result: &optionalAny)
+let optionalAnyNull = optionalAny.map { $0[0] is NSNull } ?? false
+print("optionalAny=\(optionalAnyOK) isNSNull=\(optionalAnyNull)")
