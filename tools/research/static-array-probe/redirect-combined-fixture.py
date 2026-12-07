@@ -5,7 +5,7 @@ import struct
 import sys
 
 path = pathlib.Path(sys.argv[1]).resolve()
-if path != pathlib.Path('/tmp/omnikit-static-combined/client').resolve():
+if path not in {pathlib.Path('/tmp/omnikit-static-combined/client').resolve(), pathlib.Path('/tmp/omnikit-swift-redirection/client-system').resolve()}:
     raise SystemExit('Only the locally built research client may be modified')
 data = bytearray(path.read_bytes())
 u32 = lambda p: struct.unpack_from('<I', data, p)[0]

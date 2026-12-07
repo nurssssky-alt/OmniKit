@@ -45,6 +45,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--host", default="ipad")
     parser.add_argument("--frida", default="127.0.0.1:27045")
+    parser.add_argument("--static-arrays", action="store_true")
     args = parser.parse_args()
     device = frida.get_device_manager().add_remote_device(args.frida)
     if any(p.name == "OmniKitGUIProbe" for p in device.enumerate_processes()):
@@ -63,7 +64,14 @@ def main():
         ssh(f"/var/jb/usr/bin/uicache -p {FIXTURE}")
         registered = True
         with tempfile.NamedTemporaryFile(mode="w", suffix=".js", dir=VESPER, delete=False) as source:
-            source.write(SCRIPT)
+            script_source = SCRIPT
+            if args.static_arrays:
+                script_source = script_source.replace(
+                    '[marker, shim, errno, observation, synchronization]',
+                    '[marker, shim, errno, observation, synchronization, ' 
+                    '"/var/jb/tmp/omnikit-combined-gui/libOmniKitStaticBridge.dylib", '
+                    '"/var/jb/tmp/omnikit-combined-gui/libOmniKitBridge.dylib"]')
+            source.write(script_source)
             path = pathlib.Path(source.name)
         try:
             code = frida.Compiler().build(str(path), project_root=str(VESPER), source_maps="omitted", compression="terser")
@@ -121,9 +129,12 @@ ObjC.schedule(ObjC.mainQueue, () => { try { const app = ObjC.classes.UIApplicati
             check_session.detach()
         if "OmniKit combined probe passed" not in ui:
             raise RuntimeError(f"fixture UI not confirmed: {ui}")
-        if not {"Symbols", "libOmniKitMetadataProbe.dylib", "libswift_errno.dylib", "libswiftObservation.dylib", "libswiftSynchronization.dylib"}.issubset(loaded):
+        required = {"Symbols", "libOmniKitMetadataProbe.dylib", "libswift_errno.dylib", "libswiftObservation.dylib", "libswiftSynchronization.dylib"}
+        if args.static_arrays:
+            required.update({"libOmniKitStaticBridge.dylib", "libOmniKitBridge.dylib"})
+        if not required.issubset(loaded):
             raise RuntimeError("fixture did not load both controlled images")
-        print("PASS: combined fixture reached its success UI with all five images loaded")
+        print(f"PASS: combined fixture reached its success UI with {len(required)} images loaded")
     finally:
         try:
             try:
