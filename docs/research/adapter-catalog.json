@@ -146,6 +146,19 @@
           "docs/research/public-ios16-paths/sift.json"
         ],
         "level": "load command and path absence; prototype export coverage for these builds not checked"
+      },
+      "variable_color_value_semantics": {
+        "native_reference": "macOS 26.7.1 Symbols",
+        "device": "iPadOS 16.7.16 arm64",
+        "fixture_passed": true,
+        "evidence": "tools/research/symbols-abi-probe/test-variable-color-device.sh",
+        "scope": "equality and option composition only; not rendering or SwiftUI integration"
+      },
+      "xonora_coverage_after_variable_color": {
+        "main_image_import_names": 7,
+        "missing_export_names": 0,
+        "evidence": "docs/research/xonora-symbols-coverage-variable-color-2026-12-07.json",
+        "scope": "symbol names only; fixture is not a production replacement"
       }
     },
     {

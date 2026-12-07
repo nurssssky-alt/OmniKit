@@ -1,0 +1,10 @@
+{
+  "input_sha256": "a3c24def45ddf4d6266a6f0bf633784341fb713e5a2cf0944ad839f868155a8d",
+  "adapter_sha256": "583cdb026e0bd99406e7f1dd5f711d79cfa4758bbcb68cdbdf9f512f033eeb98",
+  "library": "Symbols",
+  "architecture": "arm64",
+  "import_count": 7,
+  "missing_strong": [],
+  "missing_weak_only": [],
+  "scope": "export names only; not proof of binding, ABI, or behavior"
+}
