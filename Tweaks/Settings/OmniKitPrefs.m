@@ -16,9 +16,11 @@ extern char **environ;
 - (void)reloadSpecifiers;
 - (void)setSpecifiers:(NSArray *)specifiers;
 @end
+#if OMNIKIT_EXPERIMENTAL_EARLY_LAUNCH
 @interface PSTableCell : UITableViewCell
 + (NSInteger)cellTypeFromString:(NSString *)name;
 @end
+#endif
 
 enum { PSGroupCell = 0, PSTitleValueCell = 4, PSSwitchCell = 6 };
 static NSString *const Domain = @"com.nurssssky.omnikit";
@@ -48,6 +50,7 @@ static NSString *L(NSString *key) {
     [items addObject:[PSSpecifier preferenceSpecifierNamed:L(@"STORE_ENABLE") target:self set:@selector(setStoreEnabled:specifier:) get:@selector(storeEnabled:) detail:Nil cell:PSSwitchCell edit:Nil]];
     group(L(@"INSTALLER_GROUP"), L(@"INSTALLER_FOOTER"));
     [items addObject:[PSSpecifier preferenceSpecifierNamed:L(@"INSTALLER_ENABLE") target:self set:@selector(setInstallerBypassEnabled:specifier:) get:@selector(installerBypassEnabled:) detail:Nil cell:PSSwitchCell edit:Nil]];
+#if OMNIKIT_EXPERIMENTAL_EARLY_LAUNCH
     group(L(@"COMPATIBILITY_GROUP"), L(@"COMPATIBILITY_FOOTER"));
     [items addObject:[PSSpecifier preferenceSpecifierNamed:L(@"COMPATIBILITY_ENABLE") target:self set:@selector(setEarlyLaunchEnabled:specifier:) get:@selector(earlyLaunchEnabled:) detail:Nil cell:PSSwitchCell edit:Nil]];
     Class tableCell = NSClassFromString(@"PSTableCell");
@@ -57,6 +60,7 @@ static NSString *L(NSString *key) {
         [apps setProperty:@"com.example.app" forKey:@"placeholder"];
         [items addObject:apps];
     }
+#endif
     group(L(@"DIAGNOSTICS"), L(@"DIAGNOSTICS_FOOTER"));
     value(L(@"IOS_VERSION"), @selector(systemVersion:));
     value(L(@"PANEL_STATUS"), @selector(panelStatus:));
@@ -67,6 +71,7 @@ static NSString *L(NSString *key) {
     return self.omniSpecifiers;
 }
 - (void)viewDidLoad { [super viewDidLoad]; self.title = @"OmniKit"; }
+#if OMNIKIT_EXPERIMENTAL_EARLY_LAUNCH
 - (id)earlyLaunchEnabled:(PSSpecifier *)specifier {
     CFPreferencesAppSynchronize((__bridge CFStringRef)Domain);
     CFPropertyListRef value = CFPreferencesCopyAppValue(CFSTR("earlyLaunchEnabled"), (__bridge CFStringRef)Domain);
@@ -90,6 +95,7 @@ static NSString *L(NSString *key) {
         CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(), CFSTR("com.nurssssky.omnikit/preferences.changed"), NULL, NULL, true);
     }
 }
+#endif
 - (id)enabled:(PSSpecifier *)specifier {
     CFPreferencesAppSynchronize((__bridge CFStringRef)Domain);
     CFPropertyListRef value = CFPreferencesCopyAppValue(CFSTR("enabled"), (__bridge CFStringRef)Domain);

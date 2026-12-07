@@ -1,5 +1,7 @@
 # Early launch library injection
 
+The normal package excludes this experimental component after a SpringBoard SIGBUS occurred shortly after a temporary native-hook test. Its exact cause is unconfirmed. Keep it out of device builds until the failure has been diagnosed and stability established. Developers may compile it explicitly with `OMNIKIT_EXPERIMENTAL_EARLY_LAUNCH=1` for isolated tests.
+
 This experimental SpringBoard hook is disabled by default. It sets `DYLD_INSERT_LIBRARIES` only for an explicitly configured embedded application. It preserves existing entries and accepts existing files under `/var/jb/Library/OmniKit/` only. The global OmniKit switch also disables it.
 
 The Settings bundle exposes an opt-in switch and a comma-separated list of app bundle IDs. For those apps, OmniKit selects the packaged Swift Darwin adapters only if their system counterparts are absent from both the dyld cache and the filesystem. If the cache lookup is unavailable, no automatic adapter is selected. The preferences domain also accepts an `earlyLaunchLibraries` dictionary mapping exact bundle identifiers to explicit library paths. No apps are selected by default. The hook relies on private FrontBoard interfaces and has not yet been validated in SpringBoard as an installed tweak.
