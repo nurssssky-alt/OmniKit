@@ -17,5 +17,5 @@ for column, name in [(2, "strict"), (3, "encoding")]:
     indices = [a[0] for a, b in zip(reference, candidate) if a[column] != b[column]]
     print(f"{name} mismatches: {len(indices)} of {expected}; indices: {indices[:20]}")
     failed |= bool(indices)
-if failed:
+if failed and "--observe" not in sys.argv[4:]:
     raise SystemExit(1)
