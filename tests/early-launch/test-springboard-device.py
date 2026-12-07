@@ -39,11 +39,11 @@ rpc.exports = {
   module=Module.load(hookPath);
   hooked=method.implementation;
   if(hooked.equals(original)) throw Error("native hook not installed");
-  observer=Interceptor.attach(hooked, {onEnter(args) {try {let id=new ObjC.Object(args[0]).identity(); if(id && id.isEmbeddedApplication() && id.embeddedApplicationIdentifier().toString()==="com.nurssssky.omnikit.guiprobe") { count++; this.target=new ObjC.Object(args[0]); }} catch(e) {send("ERROR "+e);}}, onLeave() {}});
+  observer=Interceptor.attach(hooked, {onEnter(args) {try {let id=new ObjC.Object(args[0]).identity(); if(id && id.isEmbeddedApplication() && id.embeddedApplicationIdentifier().toString()==="com.nurssssky.omnikit.guiprobe") { count++; }} catch(e) {send("ERROR "+e);}}, onLeave() {}});
   return "ready";
  },
  stats() {return count;},
- stop() {if(observer) observer.detach(); if(method && hooked) {if(!method.implementation.equals(hooked)) throw Error("hook changed concurrently"); method.implementation=original;} if(prefs) prefs.detach(); if(valueYes) valueYes.release(); if(valueApps) valueApps.release(); return "restored";}
+ stop() {if(observer) observer.detach(); if(method && hooked) {if(!method.implementation.equals(hooked)) throw Error("hook changed concurrently"); method.implementation=original;} if(module) new NativeFunction(module.getExportByName("OmniKitStopObservingPreferences"),"void",[])(); if(prefs) prefs.detach(); if(valueYes) valueYes.release(); if(valueApps) valueApps.release(); return "restored";}
 };'''
 
 

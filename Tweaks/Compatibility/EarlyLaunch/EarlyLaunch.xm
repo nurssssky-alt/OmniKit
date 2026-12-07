@@ -1,6 +1,7 @@
 #import <Foundation/Foundation.h>
 #import <CoreFoundation/CoreFoundation.h>
 #import "EarlyLaunchPolicy.h"
+#import "EarlyLaunchPreferences.h"
 
 @interface OmniKitExecutionIdentity : NSObject
 - (BOOL)isEmbeddedApplication;
@@ -42,6 +43,7 @@
     Class cls = NSClassFromString(@"FBProcessExecutionContext");
     if (cls && [cls instancesRespondToSelector:@selector(identity)] &&
         [cls instancesRespondToSelector:@selector(setEnvironment:)]) {
+        OmniKitObservePreferences(CFSTR("com.nurssssky.omnikit"), CFSTR("com.nurssssky.omnikit/preferences.changed"));
         %init(EarlyLaunch);
     }
 }
