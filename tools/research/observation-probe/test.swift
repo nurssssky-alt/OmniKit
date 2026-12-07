@@ -1,7 +1,7 @@
 import Observation
 import Foundation
 import Dispatch
-#if os(iOS)
+#if os(iOS) && OMNIKIT_TEST_COUNTERS
 @_silgen_name("_omnikit_observation_live_locks")
 func observationLiveLocks() -> Int
 #endif
@@ -93,7 +93,7 @@ DispatchQueue.concurrentPerform(iterations: 128) { _ in
 }
 shared.value = 42
 precondition(sharedCount.value == 128, "concurrent registrations were lost")
-#if os(iOS)
+#if os(iOS) && OMNIKIT_TEST_COUNTERS
 let baselineLocks = observationLiveLocks()
 for iteration in 0..<1000 {
     autoreleasepool {
@@ -109,5 +109,5 @@ for iteration in 0..<1000 {
 precondition(observationLiveLocks() == baselineLocks, "observation lock resources did not return to baseline")
 print("PASS: properties, timing, nested, throw, TLS, concurrent registration and lock lifecycle")
 #else
-print("PASS: native properties, timing, nested, throw, TLS and concurrent registration")
+print("PASS: properties, timing, nested, throw, TLS and concurrent registration")
 #endif

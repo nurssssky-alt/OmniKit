@@ -22,7 +22,7 @@ xcrun swiftc -target arm64-apple-ios15.0 -sdk "$sdk" -module-name Observation -s
 nm -gU "$build/libswiftObservation.dylib" | awk '{print $NF}' | sort > "$build/exports.txt"
 missing=$(comm -23 "$here/expected-symbols.txt" "$build/exports.txt")
 [ -z "$missing" ] || { printf 'Missing symbols:\n%s\n' "$missing"; exit 1; }
-xcrun swiftc -target arm64-apple-ios15.0 -sdk "$sdk" -swift-version 5 -I "$build" -L "$build" -l swiftObservation "$here/test.swift" -o "$build/test" 2>>"$build/warnings.log"
+xcrun swiftc -target arm64-apple-ios15.0 -sdk "$sdk" -swift-version 5 -DOMNIKIT_TEST_COUNTERS -I "$build" -L "$build" -l swiftObservation "$here/test.swift" -o "$build/test" 2>>"$build/warnings.log"
 ldid -S "$build/libswiftObservation.dylib"
 ldid -S "$build/test"
 ssh "$host" "mkdir -p $remote"

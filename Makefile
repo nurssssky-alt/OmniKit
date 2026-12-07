@@ -17,6 +17,9 @@ include $(THEOS_MAKE_PATH)/tweak.mk
 
 SUBPROJECTS += Tweaks/Settings Tweaks/InstallFixes/AppStore Tweaks/InstallFixes/Installer
 ifeq ($(OMNIKIT_EXPERIMENTAL_EARLY_LAUNCH),1)
-SUBPROJECTS += Tweaks/Compatibility/EarlyLaunch Tweaks/Compatibility/SwiftDarwin
+SUBPROJECTS += Tweaks/Compatibility/EarlyLaunch Tweaks/Compatibility/SwiftDarwin Tweaks/Compatibility/Observation
+after-stage::
+	mkdir -p "$(THEOS_STAGING_DIR)/Library/OmniKit/Licenses"
+	cp Tweaks/Compatibility/Observation/LICENSE.txt "$(THEOS_STAGING_DIR)/Library/OmniKit/Licenses/Swift-LICENSE.txt"
 endif
 include $(THEOS_MAKE_PATH)/aggregate.mk

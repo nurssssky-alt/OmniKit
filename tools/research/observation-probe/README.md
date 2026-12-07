@@ -2,7 +2,9 @@
 
 This is not yet a production compatibility library. `Bridge.c` replaces Swift runtime-internal lock/TLS wrappers for an isolated experiment, and `test.swift` tests one observed property on an iPad. Neither file includes upstream source.
 
-The experiment compiled the files in Swift's `swift-5.9-RELEASE` `stdlib/public/Observation/Sources/Observation` directory, using its five Swift sources and this pthread bridge instead of the two runtime-internal C++ files. The upstream project and its sources are licensed under Apache License 2.0 with Runtime Library Exception: https://github.com/swiftlang/swift/tree/swift-5.9-RELEASE/stdlib/public/Observation/Sources/Observation. No upstream source has been installed or vendored into OmniKit.
+An experimental Theos module based on this work, including the attributed upstream sources, is now at `Tweaks/Compatibility/Observation/`. It remains excluded from the normal package. `test-module-device.sh` tests the actual module separately from the research build.
+
+The experiment compiled the files in Swift's `swift-5.9-RELEASE` `stdlib/public/Observation/Sources/Observation` directory, using its five Swift sources and this pthread bridge instead of the two runtime-internal C++ files. The upstream project and its sources are licensed under Apache License 2.0 with Runtime Library Exception: https://github.com/swiftlang/swift/tree/swift-5.9-RELEASE/stdlib/public/Observation/Sources/Observation. The original research build used sources outside the repository; the experimental module now vendors those sources with attribution.
 
 An iOS 15-targeted experimental dylib built using Swift 6.3 and the existing iOS 16.5 Theos SDK exported the nine imported names observed in Sora. Its own test on iPadOS 16.7.16 printed `observation=1, value=42`. Compilation warned about `SwiftStdlib` availability annotations and the sysroot. This does not establish ABI equivalence to Apple's iOS 18 implementation, full behavior, memory safety of the bridge, or integration with older SwiftUI. The file remains outside production packaging.
 
