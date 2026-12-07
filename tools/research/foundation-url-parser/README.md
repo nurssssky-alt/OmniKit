@@ -1,0 +1,9 @@
+# Experimental URL parser differential
+
+This research-only prototype adapts `URLParser.swift` from the Swift Foundation `swift-6.0-RELEASE` tag. The upstream file is under Apache 2.0 with the Swift Runtime Library Exception; see `LICENSE.md`. It is not linked into OmniKit or injected into any process.
+
+The adaptation supplies the otherwise internal component and byte helpers, replaces the unavailable internal output buffer and UTF-8 validation helpers with public equivalents, and connects IDNA conversion to the iPad's ICU library through `IDNA.c`. The bridge has a fixed 2048-byte buffer and is an experiment, not a complete implementation. Its handling of ICU versions, Unicode, length limits, concurrency, and all URL component properties still needs investigation.
+
+Run `./tools/research/foundation-url-parser/test-device.sh [ssh-host]` with an iPad available over SSH, the configured iOS SDK, `ldid`, and a macOS SDK supporting the newer initializer. This builds disposable standalone executables and compares synthetic strings; it does not access application data or inject into SpringBoard. The first fixture uses 2,000 deterministic inputs; the second adds 48 targeted cases. The macOS host is a comparative reference, not an iOS 18 oracle. The script reports mismatches and cleans up the temporary device executable.
+
+On macOS 26.7.1 and iPadOS 16.7.16, both fixtures produced zero string mismatches in strict and encoding modes. This establishes only the parser's output for these inputs. Passing the parsed string to iPadOS 16 `URLComponents(string:)` yielded 37 strict and 334 encoding mismatches out of 2,000 because the old Foundation object reinterprets some URLs. Therefore this is **not an implementation of the missing initializer**, and it does not solve dyld's two-level binding to system Foundation. Do not deploy it as a compatibility fix without solving object representation, binding, property semantics, and expanded differential tests.
