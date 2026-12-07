@@ -23,7 +23,7 @@ int main(int argc, char **argv) {
     @autoreleasepool {
         require(argc == 2, @"fixture path required");
         CFStringRef domain = CFSTR("com.nurssssky.omnikit");
-        NSArray *keys = @[@"earlyLaunchEnabled", @"earlyLaunchLibraries", @"enabled"];
+        NSArray *keys = @[@"earlyLaunchEnabled", @"earlyLaunchLibraries", @"enabled", @"earlyLaunchApplications"];
         NSMutableArray *saved = [NSMutableArray array];
         for (NSString *key in keys) {
             id value = CFBridgingRelease(CFPreferencesCopyAppValue((__bridge CFStringRef)key, domain));
@@ -47,6 +47,13 @@ int main(int argc, char **argv) {
         NSString *expected = [@"/existing.dylib:" stringByAppendingString:library];
         BOOL injected = [context.environment[@"DYLD_INSERT_LIBRARIES"] isEqual:expected];
         BOOL preserved = [context.environment[@"KEEP"] isEqual:@"preserved"];
+        CFPreferencesSetAppValue(CFSTR("earlyLaunchLibraries"), NULL, domain);
+        CFPreferencesSetAppValue(CFSTR("earlyLaunchApplications"), CFSTR("example.omnikit.fixture"), domain);
+        context.environment = input;
+        NSString *automatic = context.environment[@"DYLD_INSERT_LIBRARIES"];
+        BOOL automaticSelected = [automatic containsString:@"/var/jb/Library/OmniKit/libswift_errno.dylib"] &&
+                                 [automatic containsString:@"/var/jb/Library/OmniKit/libswift_signal.dylib"] &&
+                                 [automatic containsString:@"/var/jb/Library/OmniKit/libswift_stdio.dylib"];
         identity.embeddedApplicationIdentifier = @"example.omnikit.other";
         context.environment = input;
         BOOL otherUnchanged = [context.environment isEqual:input];
@@ -65,6 +72,7 @@ int main(int argc, char **argv) {
         require(disabledUnchanged, @"disabled leaves environment intact");
         require(injected, @"selected application receives library");
         require(preserved, @"other environment is preserved");
+        require(automaticSelected, @"selected application receives absent Swift libraries");
         require(otherUnchanged, @"other application is unchanged");
         require(nonAppUnchanged, @"non-application is unchanged");
         require(globalDisabled, @"global switch disables hook");

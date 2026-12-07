@@ -2,6 +2,7 @@
 #import <CoreFoundation/CoreFoundation.h>
 #import "EarlyLaunchPolicy.h"
 #import "EarlyLaunchPreferences.h"
+#import "SwiftDarwinSelection.h"
 
 @interface OmniKitExecutionIdentity : NSObject
 - (BOOL)isEmbeddedApplication;
@@ -33,7 +34,16 @@
         return;
     }
     id applications = CFBridgingRelease(CFPreferencesCopyAppValue(CFSTR("earlyLaunchLibraries"), domain));
-    NSDictionary *updated = OmniKitEarlyLaunchEnvironment(environment, enabled, applications, identity.embeddedApplicationIdentifier);
+    NSString *identifier = identity.embeddedApplicationIdentifier;
+    id selection = CFBridgingRelease(CFPreferencesCopyAppValue(CFSTR("earlyLaunchApplications"), domain));
+    NSArray *automatic = OmniKitSwiftDarwinLibraries(selection, identifier, OmniKitSystemLibraryMissing);
+    if (automatic.count) {
+        NSMutableDictionary *combined = [applications isKindOfClass:NSDictionary.class] ? [applications mutableCopy] : [NSMutableDictionary dictionary];
+        id configured = combined[identifier];
+        combined[identifier] = [configured isKindOfClass:NSArray.class] ? [configured arrayByAddingObjectsFromArray:automatic] : automatic;
+        applications = combined;
+    }
+    NSDictionary *updated = OmniKitEarlyLaunchEnvironment(environment, enabled, applications, identifier);
     %orig(updated);
 }
 %end

@@ -18,3 +18,7 @@
 "INSTALLER_GROUP" = "App installation";
 "INSTALLER_ENABLE" = "Allow installs with a newer minimum iOS";
 "INSTALLER_FOOTER" = "Skips only a local MIInstallerErrorDomain code 9 minimum-OS rejection for any app. Signature and FairPlay checks remain. An app may still fail to launch if it needs missing APIs or frameworks.";
+"COMPATIBILITY_GROUP" = "App Compatibility";
+"COMPATIBILITY_ENABLE" = "Enable early loading";
+"COMPATIBILITY_APPS" = "App IDs";
+"COMPATIBILITY_FOOTER" = "Enter application bundle IDs separated by commas. Missing Swift errno, signal and stdio libraries will be supplied at launch. This does not guarantee that an app will launch. Restart SpringBoard after installing the tweak.";

@@ -16,6 +16,9 @@ extern char **environ;
 - (void)reloadSpecifiers;
 - (void)setSpecifiers:(NSArray *)specifiers;
 @end
+@interface PSTableCell : UITableViewCell
++ (NSInteger)cellTypeFromString:(NSString *)name;
+@end
 
 enum { PSGroupCell = 0, PSTitleValueCell = 4, PSSwitchCell = 6 };
 static NSString *const Domain = @"com.nurssssky.omnikit";
@@ -45,6 +48,15 @@ static NSString *L(NSString *key) {
     [items addObject:[PSSpecifier preferenceSpecifierNamed:L(@"STORE_ENABLE") target:self set:@selector(setStoreEnabled:specifier:) get:@selector(storeEnabled:) detail:Nil cell:PSSwitchCell edit:Nil]];
     group(L(@"INSTALLER_GROUP"), L(@"INSTALLER_FOOTER"));
     [items addObject:[PSSpecifier preferenceSpecifierNamed:L(@"INSTALLER_ENABLE") target:self set:@selector(setInstallerBypassEnabled:specifier:) get:@selector(installerBypassEnabled:) detail:Nil cell:PSSwitchCell edit:Nil]];
+    group(L(@"COMPATIBILITY_GROUP"), L(@"COMPATIBILITY_FOOTER"));
+    [items addObject:[PSSpecifier preferenceSpecifierNamed:L(@"COMPATIBILITY_ENABLE") target:self set:@selector(setEarlyLaunchEnabled:specifier:) get:@selector(earlyLaunchEnabled:) detail:Nil cell:PSSwitchCell edit:Nil]];
+    Class tableCell = NSClassFromString(@"PSTableCell");
+    if ([tableCell respondsToSelector:@selector(cellTypeFromString:)]) {
+        NSInteger textCell = [tableCell cellTypeFromString:@"PSEditTextCell"];
+        PSSpecifier *apps = [PSSpecifier preferenceSpecifierNamed:L(@"COMPATIBILITY_APPS") target:self set:@selector(setEarlyLaunchApplications:specifier:) get:@selector(earlyLaunchApplications:) detail:Nil cell:textCell edit:Nil];
+        [apps setProperty:@"com.example.app" forKey:@"placeholder"];
+        [items addObject:apps];
+    }
     group(L(@"DIAGNOSTICS"), L(@"DIAGNOSTICS_FOOTER"));
     value(L(@"IOS_VERSION"), @selector(systemVersion:));
     value(L(@"PANEL_STATUS"), @selector(panelStatus:));
@@ -55,6 +67,29 @@ static NSString *L(NSString *key) {
     return self.omniSpecifiers;
 }
 - (void)viewDidLoad { [super viewDidLoad]; self.title = @"OmniKit"; }
+- (id)earlyLaunchEnabled:(PSSpecifier *)specifier {
+    CFPreferencesAppSynchronize((__bridge CFStringRef)Domain);
+    CFPropertyListRef value = CFPreferencesCopyAppValue(CFSTR("earlyLaunchEnabled"), (__bridge CFStringRef)Domain);
+    return value ? CFBridgingRelease(value) : @NO;
+}
+- (void)setEarlyLaunchEnabled:(id)value specifier:(PSSpecifier *)specifier {
+    CFPreferencesSetAppValue(CFSTR("earlyLaunchEnabled"), (__bridge CFPropertyListRef)value, (__bridge CFStringRef)Domain);
+    if (CFPreferencesAppSynchronize((__bridge CFStringRef)Domain)) {
+        CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(), CFSTR("com.nurssssky.omnikit/preferences.changed"), NULL, NULL, true);
+    }
+}
+- (id)earlyLaunchApplications:(PSSpecifier *)specifier {
+    CFPreferencesAppSynchronize((__bridge CFStringRef)Domain);
+    id value = CFBridgingRelease(CFPreferencesCopyAppValue(CFSTR("earlyLaunchApplications"), (__bridge CFStringRef)Domain));
+    return [value isKindOfClass:NSString.class] ? value : @"";
+}
+- (void)setEarlyLaunchApplications:(id)value specifier:(PSSpecifier *)specifier {
+    if (![value isKindOfClass:NSString.class]) return;
+    CFPreferencesSetAppValue(CFSTR("earlyLaunchApplications"), (__bridge CFStringRef)value, (__bridge CFStringRef)Domain);
+    if (CFPreferencesAppSynchronize((__bridge CFStringRef)Domain)) {
+        CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(), CFSTR("com.nurssssky.omnikit/preferences.changed"), NULL, NULL, true);
+    }
+}
 - (id)enabled:(PSSpecifier *)specifier {
     CFPreferencesAppSynchronize((__bridge CFStringRef)Domain);
     CFPropertyListRef value = CFPreferencesCopyAppValue(CFSTR("enabled"), (__bridge CFStringRef)Domain);
