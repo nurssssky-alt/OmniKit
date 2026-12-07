@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-05",
+  "generated": "2026-12-07",
   "target_device": {
     "model": "iPad6,4",
     "os": "iPadOS 16.7.16",
     "architecture": "arm64"
   },
-  "scope": "Research evidence and release gates; not a runtime activation manifest.",
+  "scope": "Research evidence and release gates; not a runtime activation manifest. included_in_omnikit_deb describes the normal package; experimental inclusion is recorded separately.",
   "adapters": [
     {
       "id": "swift-darwin-errno",
@@ -26,8 +26,10 @@
       "evidence": [
         "tools/research/swift-darwin-reexports/test-device.sh",
         "tools/research/swift-darwin-reexports/test-client-device.sh",
-        "tools/research/swift-darwin-reexports/test-reexport-insert-device.sh"
-      ]
+        "tools/research/swift-darwin-reexports/test-reexport-insert-device.sh",
+        "tests/swift-darwin/test-packaged-device.sh"
+      ],
+      "included_in_experimental_deb": true
     },
     {
       "id": "swift-darwin-signal",
@@ -41,13 +43,15 @@
         "SIG_IGN getter",
         "signal registration and restoration"
       ],
-      "direct_missing_install_name_preload": false,
+      "direct_missing_install_name_preload": true,
       "normal_app_launch_verified": false,
       "included_in_omnikit_deb": false,
       "evidence": [
         "tools/research/swift-darwin-reexports/test-device.sh",
-        "tools/research/swift-darwin-reexports/test-client-device.sh"
-      ]
+        "tools/research/swift-darwin-reexports/test-client-device.sh",
+        "tests/swift-darwin/test-packaged-device.sh"
+      ],
+      "included_in_experimental_deb": true
     },
     {
       "id": "swift-darwin-stdio",
@@ -61,13 +65,15 @@
         "stderr getter",
         "fileno"
       ],
-      "direct_missing_install_name_preload": false,
+      "direct_missing_install_name_preload": true,
       "normal_app_launch_verified": false,
       "included_in_omnikit_deb": false,
       "evidence": [
         "tools/research/swift-darwin-reexports/test-device.sh",
-        "tools/research/swift-darwin-reexports/test-client-device.sh"
-      ]
+        "tools/research/swift-darwin-reexports/test-client-device.sh",
+        "tests/swift-darwin/test-packaged-device.sh"
+      ],
+      "included_in_experimental_deb": true
     },
     {
       "id": "observation-swift-5-9-probe",
@@ -79,11 +85,12 @@
       "behavioral_probe_passed": true,
       "swift_abi_equivalence_verified": false,
       "swiftui_integration_verified": false,
-      "direct_missing_install_name_preload": false,
+      "direct_missing_install_name_preload": true,
       "normal_app_launch_verified": false,
       "included_in_omnikit_deb": false,
       "evidence": [
-        "tools/research/observation-probe"
+        "tools/research/observation-probe",
+        "tools/research/observation-probe/test-module-device.sh"
       ],
       "public_corpus_absolute_dependency": {
         "builds_checked": 7,
@@ -101,6 +108,14 @@
         "negative": "dyld reported missing libswiftObservation without library path",
         "scope": "one independently built client; not complete ABI or SwiftUI integration",
         "evidence": "tools/research/observation-probe/test-sdk-client-device.sh"
+      },
+      "included_in_experimental_deb": true,
+      "xonora_coverage": {
+        "build": "1.0.8 (1)",
+        "main_image_import_names": 8,
+        "missing_export_names": 0,
+        "evidence": "docs/research/xonora-observation-coverage-2026-12-07.json",
+        "scope": "symbol-name comparison only"
       }
     },
     {
@@ -171,16 +186,17 @@
       "build": "47469503860",
       "minimum_os": "18.0",
       "main_executable_sha256": "9841c7a44af90a3c7d3f988300e977915edc3600eff80b07167cb2d38246a2e0",
-      "state": "installed_launch_not_verified",
+      "state": "blocked_before_app_code_under_experimental_overrides",
       "first_observed_failure": null,
       "profile_enabled": false,
       "app_store_binary_modified": false,
       "evidence": [
         "docs/research/claude-install-success-2026-12-05.json",
         "docs/research/claude-bundle-inventory.json",
-        "docs/research/claude-ios16-paths.json"
+        "docs/research/claude-ios16-paths.json",
+        "docs/research/claude-launch-baseline-2026-12-05.md"
       ],
-      "limitations": "Static bundle metadata collected; full imports, ABI and launch remain unverified.",
+      "limitations": "With temporary research-only substitutes, launch failed on a libswiftCore symbol; no app entry point was reached. Substitutes are not established as ABI-compatible.",
       "required_missing_system_images": [
         "Symbols.framework/Symbols",
         "libswiftObservation.dylib",
@@ -196,7 +212,8 @@
         "main_image_names_checked": 8,
         "found_in_current_global_namespace": 0,
         "interpretation": "Per-process loaded images only; does not prove absence from every system image or ABI incompatibility."
-      }
+      },
+      "experimental_override_first_observed_failure": "_$ss20__StaticArrayStorageCN in /usr/lib/swift/libswiftCore.dylib"
     }
   ]
 }

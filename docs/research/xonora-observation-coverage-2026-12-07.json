@@ -1,0 +1,10 @@
+{
+  "input_sha256": "a3c24def45ddf4d6266a6f0bf633784341fb713e5a2cf0944ad839f868155a8d",
+  "adapter_sha256": "19a4d84b44136eec43486eab7b0f0eae114891530514a8563eae5e9de16656f4",
+  "library": "libswiftObservation",
+  "architecture": "arm64",
+  "import_count": 8,
+  "missing_strong": [],
+  "missing_weak_only": [],
+  "scope": "export names only; not proof of binding, ABI, or behavior"
+}

@@ -10,4 +10,8 @@ The optional `--compare-global` flag also loads SwiftUI and the libswiftFoundati
 
 If `dyld_info` rejects an image, the bundle inventory falls back to `lipo` and `otool -l` for its load-command metadata and records the tool used. This does not imply the image is runnable. For example, the installed Sora NoFace framework required the fallback and remained protected; the resulting eight-image bundle metadata is saved in `docs/research/sora-bundle-inventory.json`.
 
+`python check_bundle_paths.py /tmp/example-bundle.json --pid 1234 --output /tmp/paths.json` checks absolute dependencies against the shared cache and filesystem in a specific disposable process. The result reflects that process's filesystem view; it does not resolve `@rpath` or prove that a dependency can load.
+
+`python compare_adapter_exports.py --macho /path/to/Executable --adapter /path/to/Adapter.dylib --library libswiftObservation --output /tmp/coverage.json` compares imported and exported names for arm64 by default. `--arch` selects another architecture. A matching name is not proof of binding, ABI compatibility, or behavior.
+
 The current evidence ledger is `docs/research/adapter-catalog.json`. It records the target app build and per-adapter evidence stage, including explicit false values for unverified ABI, normal launch, and package inclusion. It is intentionally not read by runtime code and does not activate the experimental adapters.

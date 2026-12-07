@@ -1,0 +1,1142 @@
+{
+  "bundle_identifier": "com.ma.xonora",
+  "process": "sleep",
+  "pid": 29397,
+  "method": "access(F_OK) and _dyld_shared_cache_contains_path in attached process; no dlopen",
+  "capabilities": {
+    "shared_cache_api": true,
+    "access_api": true
+  },
+  "absolute_dependency_count": 53,
+  "dependencies": [
+    {
+      "path": "/System/Library/Frameworks/AVFAudio.framework/AVFAudio",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/AVKit.framework/AVKit",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Accelerate.framework/Accelerate",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/AppIntents.framework/AppIntents",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CallKit.framework/CallKit",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CarPlay.framework/CarPlay",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Combine.framework/Combine",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": []
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": []
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": []
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/CryptoKit.framework/CryptoKit",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Foundation.framework/Foundation",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "PlugIns/XonoraIntents.appex/XonoraIntents",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": []
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Intents.framework/Intents",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "PlugIns/XonoraIntents.appex/XonoraIntents",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/MediaPlayer.framework/MediaPlayer",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Network.framework/Network",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/QuartzCore.framework/QuartzCore",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Security.framework/Security",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": []
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/Symbols.framework/Symbols",
+      "shared_cache": false,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": []
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/UIKit.framework/UIKit",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": []
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/UserNotifications.framework/UserNotifications",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/WatchConnectivity.framework/WatchConnectivity",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": []
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Frameworks/WatchKit.framework/WatchKit",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": []
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/libSystem.B.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Frameworks/FLAC.framework/FLAC",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Frameworks/ogg.framework/ogg",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "PlugIns/XonoraIntents.appex/XonoraIntents",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": []
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/libc++.1.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/libobjc.A.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "PlugIns/XonoraIntents.appex/XonoraIntents",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": []
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftAVFoundation.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftAccelerate.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCallKit.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCarPlay.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCore.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "PlugIns/XonoraIntents.appex/XonoraIntents",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": []
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreAudio.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreFoundation.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "PlugIns/XonoraIntents.appex/XonoraIntents",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": []
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreImage.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreLocation.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "PlugIns/XonoraIntents.appex/XonoraIntents",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreMIDI.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftCoreMedia.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftDispatch.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "PlugIns/XonoraIntents.appex/XonoraIntents",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": []
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftIntents.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "PlugIns/XonoraIntents.appex/XonoraIntents",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftMapKit.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftMetal.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftOSLog.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftObjectiveC.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "PlugIns/XonoraIntents.appex/XonoraIntents",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftObservation.dylib",
+      "shared_cache": false,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftQuartzCore.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftSceneKit.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftSpatial.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftWatchKit.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftXPC.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "PlugIns/XonoraIntents.appex/XonoraIntents",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswift_Builtin_float.dylib",
+      "shared_cache": false,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "PlugIns/XonoraIntents.appex/XonoraIntents",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswift_Concurrency.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": []
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftos.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "PlugIns/XonoraIntents.appex/XonoraIntents",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": []
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": []
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": []
+        }
+      ]
+    },
+    {
+      "path": "/usr/lib/swift/libswiftsimd.dylib",
+      "shared_cache": true,
+      "accessible": false,
+      "errno": 2,
+      "referenced_by": [
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64_32",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Watch/XonoraWatch Watch App.app/XonoraWatch Watch App",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        },
+        {
+          "image": "Xonora",
+          "architecture": "arm64",
+          "attributes": [
+            "weak-link"
+          ]
+        }
+      ]
+    }
+  ]
+}

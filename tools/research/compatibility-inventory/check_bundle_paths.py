@@ -34,7 +34,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('inventory', type=Path)
     p.add_argument('--remote', default='127.0.0.1:27045')
-    p.add_argument('--process', default='appstored')
+    target = p.add_mutually_exclusive_group()
+    target.add_argument('--process', default=None, help='Exact process name (default: appstored)')
+    target.add_argument('--pid', type=int, help='Inspect this explicit disposable process')
     p.add_argument('--output', required=True, type=Path)
     args = p.parse_args()
     inventory = json.loads(args.inventory.read_text())
@@ -48,9 +50,15 @@ def main():
                         'image': image['path'], 'architecture': slice_info['architecture'],
                         'attributes': dep['attributes']})
     device = frida.get_device_manager().add_remote_device(args.remote)
-    candidates = [proc for proc in device.enumerate_processes() if proc.name == args.process]
+    process_name = args.process or 'appstored'
+    processes = device.enumerate_processes()
+    if args.pid is not None:
+        candidates = [proc for proc in processes if proc.pid == args.pid]
+    else:
+        candidates = [proc for proc in processes if proc.name == process_name]
     if len(candidates) != 1:
-        raise SystemExit(f'expected one {args.process!r} process; found {len(candidates)}')
+        target_description = f'PID {args.pid}' if args.pid is not None else repr(process_name)
+        raise SystemExit(f'expected one {target_description} process; found {len(candidates)}')
     session = device.attach(candidates[0].pid)
     script = session.create_script(JS)
     script.load()
@@ -66,7 +74,7 @@ def main():
         item['referenced_by'] = references[item['path']]
     report = {
         'bundle_identifier': inventory.get('bundle_identifier'),
-        'process': args.process, 'pid': candidates[0].pid,
+        'process': candidates[0].name, 'pid': candidates[0].pid,
         'method': 'access(F_OK) and _dyld_shared_cache_contains_path in attached process; no dlopen',
         'capabilities': capabilities, 'absolute_dependency_count': len(checks),
         'dependencies': checks,

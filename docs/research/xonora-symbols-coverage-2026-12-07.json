@@ -1,0 +1,15 @@
+{
+  "input_sha256": "a3c24def45ddf4d6266a6f0bf633784341fb713e5a2cf0944ad839f868155a8d",
+  "adapter_sha256": "00fd77cf1e115768158a690f6fc0f7d0ad5d7d2dcd68cff6663c7cdc69ee8f38",
+  "library": "Symbols",
+  "architecture": "arm64",
+  "import_count": 7,
+  "missing_strong": [
+    "_$s7Symbols25VariableColorSymbolEffectV9iterativeACvg",
+    "_$s7Symbols25VariableColorSymbolEffectVAA0dE0AAMc",
+    "_$s7Symbols25VariableColorSymbolEffectVACycfC",
+    "_$s7Symbols25VariableColorSymbolEffectVMa"
+  ],
+  "missing_weak_only": [],
+  "scope": "export names only; not proof of binding, ABI, or behavior"
+}
