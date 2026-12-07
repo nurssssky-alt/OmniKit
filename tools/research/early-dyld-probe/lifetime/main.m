@@ -1,6 +1,7 @@
 #import <Foundation/Foundation.h>
 #import <objc/runtime.h>
 #import <dlfcn.h>
+#import <unistd.h>
 
 @interface OmniKitExecutionIdentity : NSObject
 - (BOOL)isEmbeddedApplication;
@@ -29,13 +30,16 @@ int main(int argc, char **argv) {
         FBProcessExecutionContext *context = [FBProcessExecutionContext new];
         context.identity = [OmniKitExecutionIdentity new];
         context.environment = @{@"before": @YES};
-        if (strcmp(argv[2], "restore") == 0) {
+        BOOL restore = strcmp(argv[2], "restore") == 0 || strcmp(argv[2], "restore-unlink") == 0;
+        BOOL removeImage = strcmp(argv[2], "restore-unlink") == 0 || strcmp(argv[2], "unrestored-unlink") == 0;
+        if (restore) {
             method_setImplementation(method, original);
             void (*stop)(void) = dlsym(handle, "OmniKitStopObservingPreferences");
             if (!stop) return 5;
             stop();
         }
         if (dlclose(handle) != 0) return 6;
+        if (removeImage && unlink(argv[1]) != 0) { perror("unlink test image"); return 8; }
         Dl_info info = {0};
         printf("hook-mapped-after-close=%d\n", dladdr((void *)hooked, &info) != 0);
         fflush(stdout);

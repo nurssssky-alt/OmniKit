@@ -13,9 +13,10 @@ THEOS="$theos" make -C "$root/Tweaks/Compatibility/EarlyLaunch" \
 xcrun clang -target arm64-apple-ios15.0 -isysroot "$sdk" -fobjc-arc \
     -framework Foundation -framework CoreFoundation "$(dirname "$0")/main.m" -o "$work/client"
 ldid -S "$work/client"
-ssh "$host" "chmod 755 $remote"
-scp -O "$work/client" "$root/Tweaks/Compatibility/EarlyLaunch/.theos/obj/debug/OmniKitEarlyLaunch.dylib" "$host:$remote/" >/dev/null
-for mode in restore unrestored; do
+ssh "$host" "chmod 755 $remote; chown mobile $remote"
+scp -O "$work/client" "$host:$remote/" >/dev/null
+for mode in restore unrestored restore-unlink unrestored-unlink; do
+    scp -O "$root/Tweaks/Compatibility/EarlyLaunch/.theos/obj/debug/OmniKitEarlyLaunch.dylib" "$host:$remote/$mode.dylib" >/dev/null
     echo "Testing $mode in a disposable process"
-    ssh "$host" "/var/jb/usr/bin/su mobile -c '$remote/client $remote/OmniKitEarlyLaunch.dylib $mode'"
+    ssh "$host" "/var/jb/usr/bin/su mobile -c '$remote/client $remote/$mode.dylib $mode'"
 done
