@@ -15,5 +15,5 @@ OmniKit_CFLAGS = -fobjc-arc -ITweaks/Compatibility/OmniKitC/include
 
 include $(THEOS_MAKE_PATH)/tweak.mk
 
-SUBPROJECTS += Tweaks/Settings Tweaks/InstallFixes/AppStore Tweaks/InstallFixes/Installer
+SUBPROJECTS += Tweaks/Compatibility/EarlyLaunch Tweaks/Settings Tweaks/InstallFixes/AppStore Tweaks/InstallFixes/Installer
 include $(THEOS_MAKE_PATH)/aggregate.mk
