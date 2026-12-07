@@ -9,4 +9,8 @@ ldid -S "$out"
 scp -O "$out" "$host:/var/jb/tmp/omnikit-safe-relative"
 # Avoid su here: it can hide a signal from the child process.
 ssh "$host" /var/jb/tmp/omnikit-safe-relative
-echo 'PASS: valid and invalid relative pointer reads'
+xcrun clang -target arm64-apple-ios15.0 -isysroot "$sdk" "$here/safe-relative.c" "$here/cell-metadata.c" "$here/cell-invalid-test.c" -o "$out-cell"
+ldid -S "$out-cell"
+scp -O "$out-cell" "$host:/var/jb/tmp/omnikit-cell-invalid"
+ssh "$host" /var/jb/tmp/omnikit-cell-invalid
+echo 'PASS: valid and invalid relative pointers and invalid Cell inputs' 
