@@ -70,21 +70,27 @@ xcrun clang -dynamiclib "$here/native.c" -install_name @rpath/libNative.dylib -o
 xcrun clang -dynamiclib "$root/old-api.c" -Wl,-reexport_library,"$work/libNative.dylib" -install_name @rpath/libProbe.dylib -o "$work/reexport.dylib"
 mv "$work/reexport.dylib" "$work/libProbe.dylib"
 run_debugger "$work/libConflict.dylib:$work/libAliasShim.dylib" alias_redirect "$work/reexport.log" || { cat "$work/reexport.log" >&2; exit 1; }
-grep -q 'Preserving fixture import: reexports not analyzed' "$work/reexport.log" || { cat "$work/reexport.log" >&2; exit 1; }
+grep -q 'Using existing fixture export' "$work/reexport.log" || { cat "$work/reexport.log" >&2; exit 1; }
 grep -q 'new: 19 legacy: 1' "$work/reexport.log" || { cat "$work/reexport.log" >&2; exit 1; }
 if grep -q 'Redirected owned fixture import to namespaced alias' "$work/reexport.log"; then
     echo 'FAIL: redirected an unexamined reexport' >&2; exit 1
 fi
-# Even an unrelated reexport must not be interpreted as proof of absence.
+# A missing reexport dependency is uncertainty, not a missing symbol.
+mv "$work/libNative.dylib" "$work/libNative.stashed"
+PYTHONPATH="$here" python3 - "$work/libProbe.dylib" "$work" <<'PY'
+import sys
+from fixture_exports import availability
+if availability(sys.argv[1], '_omnikit_new', sys.argv[2]) is not None:
+    raise SystemExit('FAIL: missing reexport dependency was not marked uncertain')
+PY
+mv "$work/libNative.stashed" "$work/libNative.dylib"
+# An inspected unrelated reexport allows the missing symbol to use the alias.
 xcrun clang -dynamiclib "$root/old-api.c" -install_name @rpath/libUnrelated.dylib -o "$work/libUnrelated.dylib"
 xcrun clang -dynamiclib "$root/old-api.c" -Wl,-reexport_library,"$work/libUnrelated.dylib" -install_name @rpath/libProbe.dylib -o "$work/reexport-missing.dylib"
 mv "$work/reexport-missing.dylib" "$work/libProbe.dylib"
 run_debugger "$work/libAliasShim.dylib" alias_redirect "$work/reexport-missing.log" || true
-grep -q 'Preserving fixture import: reexports not analyzed' "$work/reexport-missing.log" || { cat "$work/reexport-missing.log" >&2; exit 1; }
-grep -q 'Symbol not found: _omnikit_new' "$work/reexport-missing.log" || { cat "$work/reexport-missing.log" >&2; exit 1; }
-if grep -q 'Redirected owned fixture import to namespaced alias' "$work/reexport-missing.log"; then
-    echo 'FAIL: redirected despite unexamined reexports' >&2; exit 1
-fi
+grep -q 'Redirected owned fixture import to namespaced alias' "$work/reexport-missing.log" || { cat "$work/reexport-missing.log" >&2; exit 1; }
+grep -q 'new: 73 legacy: 1' "$work/reexport-missing.log" || { cat "$work/reexport-missing.log" >&2; exit 1; }
 after=$(shasum -a 256 "$work/client" | cut -d ' ' -f1)
 [ "$before" = "$after" ] || { echo 'FAIL: fixture file changed' >&2; exit 1; }
 echo 'PASS: direct and reexported APIs stay native; missing export uses alias; collision and absent alias controls pass'
