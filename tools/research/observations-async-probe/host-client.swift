@@ -7,6 +7,7 @@ import Observation
         set { registrar.withMutation(of: self, keyPath: \.value) { storage = newValue } }
     }
 }
+enum ProbeError: Error { case expected }
 @main struct Main {
     @MainActor static func main() async {
         let model = Model()
@@ -30,6 +31,37 @@ import Observation
         waiting.cancel()
         let cancelled = await waiting.value
         precondition(cancelled == nil)
-        print("PASS: independent iterators and cancellation")
+        let errorModel = Model()
+        let errors = Observations { () throws(ProbeError) -> Int in
+            let value = errorModel.value
+            if value < 0 { throw .expected }
+            return value
+        }
+        var errorIterator = errors.makeAsyncIterator()
+        let beforeError = try! await errorIterator.next(isolation: MainActor.shared)
+        precondition(beforeError == 1)
+        Task { @MainActor in errorModel.value = -1 }
+        do {
+            _ = try await errorIterator.next(isolation: MainActor.shared)
+            preconditionFailure("expected an observation error")
+        } catch {
+            precondition(error == .expected)
+        }
+        let afterError = try! await errorIterator.next(isolation: MainActor.shared)
+        precondition(afterError == nil)
+
+        let finishModel = Model()
+        let finite = Observations<Int, Never>.untilFinished {
+            let value = finishModel.value
+            return value > 1 ? .finish : .next(value)
+        }
+        var finiteIterator = finite.makeAsyncIterator()
+        let beforeFinish = await finiteIterator.next(isolation: MainActor.shared)
+        precondition(beforeFinish == 1)
+        Task { @MainActor in finishModel.value = 2 }
+        let finished = await finiteIterator.next(isolation: MainActor.shared)
+        let stillFinished = await finiteIterator.next(isolation: MainActor.shared)
+        precondition(finished == nil && stillFinished == nil)
+        print("PASS: iterators, cancellation, errors and finish")
     }
 }

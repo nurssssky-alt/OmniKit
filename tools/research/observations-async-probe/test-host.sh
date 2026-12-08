@@ -13,7 +13,7 @@ xcrun swiftc -parse-as-library -I "$work" -L "$work" -l swiftObservation -Xlinke
 python3 - "$work/native" "$work/candidate" <<'PYCODE'
 import subprocess
 import sys
-expected = "PASS: independent iterators and cancellation\n"
+expected = "PASS: iterators, cancellation, errors and finish\n"
 for path in sys.argv[1:]:
     result = subprocess.run([path], capture_output=True, text=True, timeout=10, check=True)
     if result.stdout != expected:
