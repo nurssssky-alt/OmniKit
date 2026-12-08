@@ -64,6 +64,41 @@ grep -q 'Symbol not found: _omnikit_new' "$work/alias-conflict.log" || { cat "$w
 if grep -q 'Redirected owned fixture import to namespaced alias' "$work/alias-conflict.log"; then
     echo 'FAIL: redirected an ambiguous alias' >&2; exit 1
 fi
+# Inspect the actual selected provider before the binding is consumed.
+verify_selected_provider() {
+    libraries=$1
+    log=$2
+    replacement=${3:-}
+    OMNIKIT_TEST_REPLACEMENT="$replacement" OMNIKIT_TEST_PROVIDER="$work/libProbe.dylib" OMNIKIT_TEST_INSERTED="$work/libAliasShim.dylib" OMNIKIT_TEST_ALIAS_PROVIDER="$work/libAliasShim.dylib" \
+        xcrun lldb -b -k 'thread backtrace' -k 'process kill' \
+        -o "settings set target.env-vars DYLD_INSERT_LIBRARIES=$libraries" \
+        -o 'process launch --stop-at-entry' -o 'breakpoint set -r restartWithDyldInCache -s dyld' -o continue \
+        -o 'breakpoint set --address $rcx' -o continue \
+        -o "command script import $here/resolved_provider.py" -o 'breakpoint set -r resolveSymbol -s dyld' \
+        -o 'breakpoint command add -F resolved_provider.redirect 3' -o continue \
+        -o 'breakpoint disable 3' -o 'thread step-out' \
+        -o 'script resolved_provider.swap_fixture_file_if_requested()' \
+        -o 'script resolved_provider.print_result(lldb.frame)' -o continue "$work/client" > "$log" 2>&1
+}
+verify_selected_provider "$work/libConflict.dylib:$work/libAliasShim.dylib" "$work/provider-good.log" || { cat "$work/provider-good.log" >&2; exit 1; }
+grep -q 'PROVIDER_IDENTITY_VERIFIED' "$work/provider-good.log" || { cat "$work/provider-good.log" >&2; exit 1; }
+grep -q 'new: 73 legacy: 1' "$work/provider-good.log" || { cat "$work/provider-good.log" >&2; exit 1; }
+# Deliberately omit a conflicting image from the fixture's preflight list.
+verify_selected_provider "$work/libAliasConflict.dylib:$work/libAliasShim.dylib" "$work/provider-wrong.log" || true
+grep -q 'PROVIDER_REJECTED' "$work/provider-wrong.log" || { cat "$work/provider-wrong.log" >&2; exit 1; }
+if grep -q 'new:' "$work/provider-wrong.log"; then
+    echo 'FAIL: fixture reached main with a wrong alias provider' >&2; exit 1
+fi
+# Swap only a disposable fixture file after dyld mapped it: equal path is not equal image.
+cp "$work/libAliasShim.dylib" "$work/libAliasShim.saved"
+cp "$work/libAliasConflict.dylib" "$work/replacement.dylib"
+verify_selected_provider "$work/libAliasShim.dylib" "$work/provider-uuid.log" "$work/replacement.dylib" || true
+grep -q 'FIXTURE_FILE_REPLACED' "$work/provider-uuid.log" || { cat "$work/provider-uuid.log" >&2; exit 1; }
+grep -q 'PROVIDER_REJECTED.*UUID mismatch' "$work/provider-uuid.log" || { cat "$work/provider-uuid.log" >&2; exit 1; }
+if grep -q 'new:' "$work/provider-uuid.log"; then
+    echo 'FAIL: fixture reached main after provider UUID mismatch' >&2; exit 1
+fi
+mv "$work/libAliasShim.saved" "$work/libAliasShim.dylib"
 # If the original provider exports the API, use it rather than the shim.
 xcrun clang -dynamiclib "$here/native.c" -install_name @rpath/libProbe.dylib -o "$work/native.dylib"
 mv "$work/native.dylib" "$work/libProbe.dylib"

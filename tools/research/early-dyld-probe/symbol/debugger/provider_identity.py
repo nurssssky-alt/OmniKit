@@ -3,13 +3,12 @@
 Calls private dyld functions inside the debuggee; never use with apps/devices.
 """
 import os
-import struct
 import sys
-import uuid
 import lldb
 
 sys.path.insert(0, os.path.dirname(__file__))
 from host_cache_exports import availability
+from macho_uuid import image_uuid as read_image_uuid
 
 
 def stop(frame, bp_loc, internal_dict):
@@ -62,31 +61,7 @@ def inspect(frame):
     if error.Fail() or path != '/usr/lib/swift/libswiftCore.dylib':
         raise RuntimeError('unexpected provider path')
 
-    def read(address, size):
-        error = lldb.SBError()
-        data = process.ReadMemory(address, size, error)
-        if error.Fail() or len(data) != size:
-            raise RuntimeError('cannot read provider header')
-        return data
-
-    header = read(image, 32)
-    magic, _, _, _, count, size, _, _ = struct.unpack('<IiiIIIII', header)
-    if magic != 0xFEEDFACF or count > 512 or size > 1_000_000:
-        raise RuntimeError('unexpected Mach-O header')
-    commands = read(image + 32, size)
-    cursor = 0
-    image_uuid = None
-    for _ in range(count):
-        if cursor + 8 > len(commands):
-            raise RuntimeError('truncated load command')
-        command, length = struct.unpack_from('<II', commands, cursor)
-        if length < 8 or cursor + length > len(commands):
-            raise RuntimeError('invalid load command')
-        if command == 0x1B:
-            if length != 24 or image_uuid is not None:
-                raise RuntimeError('invalid UUID command')
-            image_uuid = str(uuid.UUID(bytes=commands[cursor + 8:cursor + 24]))
-        cursor += length
+    image_uuid = read_image_uuid(process, image)
     if not image_uuid or availability(path, '_swift_getTypeByMangledNameInContext2', image_uuid) is not True:
         raise RuntimeError('provider UUID or export did not match local cache')
     print('PASS: early dyld provider UUID matches local cache export')
