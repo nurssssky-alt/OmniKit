@@ -39,7 +39,7 @@ run_debugger() {
     libraries=$1
     callback=$2
     log=$3
-    OMNIKIT_TEST_PROVIDER="$work/libProbe.dylib" xcrun lldb -b -k 'thread backtrace' -k 'process kill' \
+    OMNIKIT_TEST_PROVIDER="$work/libProbe.dylib" OMNIKIT_TEST_INSERTED="$libraries" OMNIKIT_TEST_ALIAS_PROVIDER="$work/libAliasShim.dylib" xcrun lldb -b -k 'thread backtrace' -k 'process kill' \
         -o "settings set target.env-vars DYLD_INSERT_LIBRARIES=$libraries" \
         -o 'process launch --stop-at-entry' \
         -o 'breakpoint set -r restartWithDyldInCache -s dyld' -o continue \
@@ -55,7 +55,15 @@ grep -q 'Redirected owned fixture import to namespaced alias' "$work/alias.log" 
 grep -q 'new: 73 legacy: 1' "$work/alias.log" || { cat "$work/alias.log" >&2; exit 1; }
 grep -q 'exited with status = 0' "$work/alias.log" || { cat "$work/alias.log" >&2; exit 1; }
 run_debugger "$work/libConflict.dylib" alias_redirect "$work/no-alias.log" || true
-grep -q "symbol not found in flat namespace '_omnikit_compat_new'" "$work/no-alias.log" || { cat "$work/no-alias.log" >&2; exit 1; }
+grep -q 'Preserving fixture import: alias provider uncertain' "$work/no-alias.log" || { cat "$work/no-alias.log" >&2; exit 1; }
+# A second export of the alias must never win the flat lookup silently.
+xcrun clang -dynamiclib "$here/alias-conflict.c" -install_name @rpath/libAliasConflict.dylib -o "$work/libAliasConflict.dylib"
+run_debugger "$work/libAliasConflict.dylib:$work/libAliasShim.dylib" alias_redirect "$work/alias-conflict.log" || true
+grep -q 'Preserving fixture import: alias provider uncertain' "$work/alias-conflict.log" || { cat "$work/alias-conflict.log" >&2; exit 1; }
+grep -q 'Symbol not found: _omnikit_new' "$work/alias-conflict.log" || { cat "$work/alias-conflict.log" >&2; exit 1; }
+if grep -q 'Redirected owned fixture import to namespaced alias' "$work/alias-conflict.log"; then
+    echo 'FAIL: redirected an ambiguous alias' >&2; exit 1
+fi
 # If the original provider exports the API, use it rather than the shim.
 xcrun clang -dynamiclib "$here/native.c" -install_name @rpath/libProbe.dylib -o "$work/native.dylib"
 mv "$work/native.dylib" "$work/libProbe.dylib"
@@ -93,4 +101,4 @@ grep -q 'Redirected owned fixture import to namespaced alias' "$work/reexport-mi
 grep -q 'new: 73 legacy: 1' "$work/reexport-missing.log" || { cat "$work/reexport-missing.log" >&2; exit 1; }
 after=$(shasum -a 256 "$work/client" | cut -d ' ' -f1)
 [ "$before" = "$after" ] || { echo 'FAIL: fixture file changed' >&2; exit 1; }
-echo 'PASS: direct and reexported APIs stay native; missing export uses alias; collision and absent alias controls pass'
+echo 'PASS: native APIs stay native; only the unambiguous fixture alias is selected'

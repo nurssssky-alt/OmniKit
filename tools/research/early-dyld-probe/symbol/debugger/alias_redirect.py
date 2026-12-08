@@ -1,6 +1,7 @@
 import lldb
 import os
 import sys
+from pathlib import Path
 sys.path.insert(0, os.path.dirname(__file__))
 from fixture_exports import availability
 
@@ -21,6 +22,24 @@ def redirect(frame, bp_loc, internal_dict):
         return False
     if status is None:
         print('Preserving fixture import: provider availability uncertain')
+        return False
+    # The fixture knows its entire inserted-image list. Do not select an
+    # alias when this bounded list contains another provider or is incomplete.
+    inserted = os.environ.get('OMNIKIT_TEST_INSERTED', '').split(':')
+    expected = os.environ.get('OMNIKIT_TEST_ALIAS_PROVIDER')
+    if not expected or not all(inserted):
+        print('Preserving fixture import: alias provider uncertain')
+        return False
+    matches = []
+    for image in inserted:
+        found = availability(image, '_omnikit_compat_new', os.path.dirname(provider))
+        if found is None:
+            print('Preserving fixture import: alias provider uncertain')
+            return False
+        if found:
+            matches.append(Path(image).resolve())
+    if matches != [Path(expected).resolve()]:
+        print('Preserving fixture import: alias provider uncertain')
         return False
     alias = b'_omnikit_compat_new\0'
     address = process.AllocateMemory(len(alias), lldb.ePermissionsReadable | lldb.ePermissionsWritable, error)
