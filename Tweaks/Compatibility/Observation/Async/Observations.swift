@@ -242,6 +242,10 @@ public struct Observations<Element: Sendable, Failure: Error>: AsyncSequence, Se
       }
     }
     
+    // Experimental bridge for runtimes whose iterator protocol requires next().
+    // The nil isolation forwarding has not been validated for arbitrary callers.
+    public mutating func next() async throws -> Element? { try await next(isolation: nil) }
+
     public mutating func next(isolation iterationIsolation: isolated (any Actor)? = #isolation) async throws(Failure) -> Element? {
       // early exit if the sequence is terminal already
       guard let state else { return nil }

@@ -6,9 +6,8 @@ root=$(CDPATH= cd -- "$here/../../.." && pwd)
 work=$(mktemp -d "${TMPDIR:-/tmp}/omnikit-observations-host.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 xcrun swiftc -parse-as-library "$here/host-client.swift" -o "$work/native"
-python3 "$here/adapt.py" "$here/Observations.swift" "$work/Adapted.swift"
 xcrun clang -c "$root/Tweaks/Compatibility/Observation/Bridge.c" -o "$work/Bridge.o"
-xcrun swiftc -emit-library -emit-module -module-name Observation -enable-library-evolution -swift-version 5 "$root"/Tweaks/Compatibility/Observation/Sources/*.swift "$work/Adapted.swift" "$work/Bridge.o" -Xlinker -install_name -Xlinker @rpath/libswiftObservation.dylib -o "$work/libswiftObservation.dylib" >"$work/build.log" 2>&1 || { cat "$work/build.log"; exit 1; }
+xcrun swiftc -emit-library -emit-module -module-name Observation -enable-library-evolution -swift-version 5 "$root"/Tweaks/Compatibility/Observation/Sources/*.swift "$root/Tweaks/Compatibility/Observation/Async/Observations.swift" "$work/Bridge.o" -Xlinker -install_name -Xlinker @rpath/libswiftObservation.dylib -o "$work/libswiftObservation.dylib" >"$work/build.log" 2>&1 || { cat "$work/build.log"; exit 1; }
 xcrun swiftc -parse-as-library -I "$work" "$work/libswiftObservation.dylib" -Xlinker -rpath -Xlinker "$work" "$here/host-client.swift" -o "$work/candidate"
 xcrun otool -L "$work/candidate" | grep -q '@rpath/libswiftObservation.dylib' || { echo 'FAIL: candidate is not linked to the experimental library' >&2; exit 1; }
 python3 - "$work/native" "$work/candidate" <<'PYCODE'
