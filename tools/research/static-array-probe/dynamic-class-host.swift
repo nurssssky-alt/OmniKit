@@ -18,7 +18,11 @@ fputs("metadata-replaced\n", stderr)
 #endif
 precondition(array.count == 3 && array[2] == "gamma")
 fputs("direct-ok\n", stderr)
+#if MATERIALIZE
+let bridged = omnikitBridge(array)
+#else
 let bridged = array as NSArray
+#endif
 fputs("converted\n", stderr)
 precondition(bridged.count == 3)
 fputs("count-ok\n", stderr)
