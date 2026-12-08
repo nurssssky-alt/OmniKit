@@ -1,0 +1,19 @@
+{
+  "input_sha256": "9841c7a44af90a3c7d3f988300e977915edc3600eff80b07167cb2d38246a2e0",
+  "adapter_sha256": "50c81ddf0f6c40cae86f5dd02bb885bce2ef5e8a343a74d91191adbd82ad3fe3",
+  "library": "libswiftObservation",
+  "architecture": "arm64",
+  "import_count": 17,
+  "missing_strong": [],
+  "missing_weak_only": [
+    "_$s11Observation12ObservationsV17makeAsyncIteratorAC0E0Vyxq__GyF",
+    "_$s11Observation12ObservationsV8IteratorV4next9isolationxSgScA_pSgYi_tYaq_YKF",
+    "_$s11Observation12ObservationsV8IteratorV4next9isolationxSgScA_pSgYi_tYaq_YKFTu",
+    "_$s11Observation12ObservationsV8IteratorVMa",
+    "_$s11Observation12ObservationsV8IteratorVMn",
+    "_$s11Observation12ObservationsVMa",
+    "_$s11Observation12ObservationsVMn",
+    "_$s11Observation12ObservationsVyACyxq_GxyYbq_YKYAccfC"
+  ],
+  "scope": "export names only; not proof of binding, ABI, or behavior"
+}

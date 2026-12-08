@@ -25,3 +25,9 @@ The installed Claude bundle was launched through Frida with temporary research-o
 ## Packaged Observation control, 2026-12-07
 
 The installed Claude build was spawned suspended with temporary, directly inserted research-only Symbols and Synchronization fixtures, the three packaged Swift Darwin re-exports, and `libswiftObservation` from experimental package `0.0.1-36+debug`. The loader again reported `_$ss20__StaticArrayStorageCN` missing from the system `libswiftCore`; attachment failed during dyld initialization and the application was not resumed. The temporary files were removed. The installed app and its signature were not changed. This does not prove that the substituted libraries are ABI-compatible or that Claude can run after resolving this symbol.
+
+## Observation export coverage, 2026-12-08
+
+The installed Claude main executable was copied read-only and its SHA-256 matched the earlier inventory. An arm64 bind-name comparison against the Observation library extracted from experimental package `0.0.1-38+debug` found all nine strong imported names among its exports. Eight additional names, all reported as weak-only imports, were absent; they belong to the async `Observation.Observations` sequence and its iterator. The [coverage report](claude-observation-coverage-2026-12-08.json) records the exact names and both hashes. A weak import is not by itself a launch blocker, but this comparison does not establish whether Claude guards or invokes these APIs, or whether the existing exports have compatible ABI or behavior. It covers the main executable only, not nested images.
+
+The three Swift Darwin libraries from the same package passed `tests/swift-darwin/test-packaged-device.sh` on the iPad for its owned command-line fixture. The test re-signs only its own client copies, not Claude. This does not resolve Claude's `libswiftCore` binding failure or prove application launch.
