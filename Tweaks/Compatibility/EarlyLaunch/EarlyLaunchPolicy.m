@@ -1,5 +1,6 @@
 #import "EarlyLaunchPolicy.h"
 #import <CoreFoundation/CoreFoundation.h>
+#import <sys/stat.h>
 
 #ifndef OMNIKIT_EARLY_LIB_DIR
 #define OMNIKIT_EARLY_LIB_DIR @"/var/jb/Library/OmniKit/"
@@ -14,12 +15,14 @@ NSDictionary *OmniKitEarlyLaunchEnvironment(NSDictionary *environment, id enable
     NSMutableArray<NSString *> *paths = [NSMutableArray array];
     if ([existing length] > 0) [paths addObjectsFromArray:[existing componentsSeparatedByString:@":"]];
     BOOL changed = NO;
+    NSString *resolvedRoot = [[OMNIKIT_EARLY_LIB_DIR stringByResolvingSymlinksInPath] stringByAppendingString:@"/"];
     for (id value in configured) {
         if (![value isKindOfClass:NSString.class]) continue;
         NSString *path = value;
         if (![path hasPrefix:OMNIKIT_EARLY_LIB_DIR] || [path containsString:@":"] || ![path isEqualToString:path.stringByStandardizingPath]) continue;
-        BOOL isDirectory = NO;
-        if (![NSFileManager.defaultManager fileExistsAtPath:path isDirectory:&isDirectory] || isDirectory || [paths containsObject:path]) continue;
+        NSString *resolvedPath = path.stringByResolvingSymlinksInPath;
+        struct stat info;
+        if (![resolvedPath hasPrefix:resolvedRoot] || stat(resolvedPath.fileSystemRepresentation, &info) != 0 || !S_ISREG(info.st_mode) || [paths containsObject:path]) continue;
         [paths addObject:path];
         changed = YES;
     }
