@@ -1,3 +1,8 @@
+ifeq ($(OMNIKIT_EXPERIMENTAL_EARLY_LAUNCH),1)
+THEOS_OBJ_DIR_NAME = obj-early-settings$(_THEOS_OBJ_DIR_EXTENSION)
+else
+THEOS_OBJ_DIR_NAME = obj-standard-settings$(_THEOS_OBJ_DIR_EXTENSION)
+endif
 include $(THEOS)/makefiles/common.mk
 BUNDLE_NAME = OmniKitPrefs
 OmniKitPrefs_FILES = OmniKitPrefs.m
