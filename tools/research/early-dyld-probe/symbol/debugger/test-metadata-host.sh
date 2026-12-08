@@ -66,6 +66,14 @@ PYCODE
         -o 'breakpoint set --address $rcx' -o continue \
         -o "command script import $here/metadata_redirect.py" -o 'breakpoint set -r resolveSymbol -s dyld' \
         -o 'breakpoint command add -F metadata_redirect.redirect 3' -o continue "$work/cache-client" > "$work/cache.log" 2>&1 || { cat "$work/cache.log" >&2; exit 1; }
+    # Check what LLDB knows at the resolver breakpoint, before main.
+    xcrun lldb -b -k 'thread backtrace' -k 'process kill' \
+        -o 'process launch --stop-at-entry' -o 'breakpoint set -r restartWithDyldInCache -s dyld' -o continue \
+        -o 'breakpoint set --address $rcx' -o continue \
+        -o "command script import $here/observe_cache.py" -o 'breakpoint set -r resolveSymbol -s dyld' \
+        -o 'breakpoint command add -F observe_cache.inspect 3' -o continue "$work/cache-client" > "$work/early-cache.log" 2>&1 || { cat "$work/early-cache.log" >&2; exit 1; }
+    grep -q 'EARLY_CACHE_IMAGE_UNREGISTERED' "$work/early-cache.log" || { cat "$work/early-cache.log" >&2; exit 1; }
+    grep -q 'PASS: metadata and legacy calls' "$work/early-cache.log" || { cat "$work/early-cache.log" >&2; exit 1; }
     # Compare the cache UUID reported by dyld_info with the actual image in
     # the owned process. This happens after binding and is not launch routing.
     xcrun lldb -b -o 'breakpoint set --name main' -o run -o 'image list' -o 'process kill' "$work/cache-client" > "$work/images.log" 2>&1 || { cat "$work/images.log" >&2; exit 1; }
