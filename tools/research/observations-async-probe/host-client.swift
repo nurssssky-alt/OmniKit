@@ -19,6 +19,21 @@ import Observation
     func update(_ value: Int) { self.value = value }
     func updateTwice() { value = 100; value = 101 }
 }
+@MainActor func consumeGeneric<S: AsyncSequence>(_ sequence: S, model: Model) async throws where S.Element == Int {
+    var received = 0
+    for try await value in sequence {
+        MainActor.preconditionIsolated()
+        received += 1
+        if received == 1 {
+            precondition(value == 1)
+            Task { @MainActor in model.value = 9 }
+        } else {
+            precondition(value == 9)
+            break
+        }
+    }
+    precondition(received == 2)
+}
 enum ProbeError: Error { case expected }
 @main struct Main {
     @MainActor static func main() async {
@@ -85,6 +100,16 @@ enum ProbeError: Error { case expected }
         Task { await worker.updateTwice() }
         let coalesced = await workerIterator.next(isolation: MainActor.shared)
         precondition(coalesced == 101)
-        print("PASS: iterators, cancellation, errors, finish and actors")
+        let genericModel = Model()
+        try! await consumeGeneric(Observations { genericModel.value }, model: genericModel)
+        let directModel = Model()
+        var directIterator = Observations { directModel.value }.makeAsyncIterator()
+        let directInitial = try! await directIterator.next()
+        precondition(directInitial == 1)
+        Task { @MainActor in directModel.value = 11 }
+        let directChanged = try! await directIterator.next()
+        MainActor.preconditionIsolated()
+        precondition(directChanged == 11)
+        print("PASS: iterators, cancellation, errors, finish, actors and generic iteration")
     }
 }
