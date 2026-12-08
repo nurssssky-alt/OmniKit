@@ -22,6 +22,14 @@ def redirect(frame, bp_loc, internal_dict):
     if any(line.split()[-1:] == ['_omnikit_new'] for line in output.splitlines()):
         print('Using existing fixture export')
         return False
+    try:
+        load_commands = subprocess.check_output(['/usr/bin/otool', '-l', provider], text=True, stderr=subprocess.PIPE)
+    except (OSError, subprocess.CalledProcessError) as error:
+        print('FAIL fixture load-command inspection', error)
+        return True
+    if any(line.strip() == 'cmd LC_REEXPORT_DYLIB' for line in load_commands.splitlines()):
+        print('Preserving fixture import: reexports not analyzed')
+        return False
     alias = b'_omnikit_compat_new\0'
     address = process.AllocateMemory(len(alias), lldb.ePermissionsReadable | lldb.ePermissionsWritable, error)
     if not error.Success():

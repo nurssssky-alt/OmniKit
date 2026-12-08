@@ -65,6 +65,26 @@ grep -q 'new: 19 legacy: 1' "$work/native.log" || { cat "$work/native.log" >&2; 
 if grep -q 'Redirected owned fixture import to namespaced alias' "$work/native.log"; then
     echo 'FAIL: redirected an existing fixture export' >&2; exit 1
 fi
+# Direct-symbol inspection cannot resolve reexports. Leave dyld in control.
+xcrun clang -dynamiclib "$here/native.c" -install_name @rpath/libNative.dylib -o "$work/libNative.dylib"
+xcrun clang -dynamiclib "$root/old-api.c" -Wl,-reexport_library,"$work/libNative.dylib" -install_name @rpath/libProbe.dylib -o "$work/reexport.dylib"
+mv "$work/reexport.dylib" "$work/libProbe.dylib"
+run_debugger "$work/libConflict.dylib:$work/libAliasShim.dylib" alias_redirect "$work/reexport.log" || { cat "$work/reexport.log" >&2; exit 1; }
+grep -q 'Preserving fixture import: reexports not analyzed' "$work/reexport.log" || { cat "$work/reexport.log" >&2; exit 1; }
+grep -q 'new: 19 legacy: 1' "$work/reexport.log" || { cat "$work/reexport.log" >&2; exit 1; }
+if grep -q 'Redirected owned fixture import to namespaced alias' "$work/reexport.log"; then
+    echo 'FAIL: redirected an unexamined reexport' >&2; exit 1
+fi
+# Even an unrelated reexport must not be interpreted as proof of absence.
+xcrun clang -dynamiclib "$root/old-api.c" -install_name @rpath/libUnrelated.dylib -o "$work/libUnrelated.dylib"
+xcrun clang -dynamiclib "$root/old-api.c" -Wl,-reexport_library,"$work/libUnrelated.dylib" -install_name @rpath/libProbe.dylib -o "$work/reexport-missing.dylib"
+mv "$work/reexport-missing.dylib" "$work/libProbe.dylib"
+run_debugger "$work/libAliasShim.dylib" alias_redirect "$work/reexport-missing.log" || true
+grep -q 'Preserving fixture import: reexports not analyzed' "$work/reexport-missing.log" || { cat "$work/reexport-missing.log" >&2; exit 1; }
+grep -q 'Symbol not found: _omnikit_new' "$work/reexport-missing.log" || { cat "$work/reexport-missing.log" >&2; exit 1; }
+if grep -q 'Redirected owned fixture import to namespaced alias' "$work/reexport-missing.log"; then
+    echo 'FAIL: redirected despite unexamined reexports' >&2; exit 1
+fi
 after=$(shasum -a 256 "$work/client" | cut -d ' ' -f1)
 [ "$before" = "$after" ] || { echo 'FAIL: fixture file changed' >&2; exit 1; }
-echo 'PASS: existing export stays native; missing export uses alias; collision and absent alias controls pass'
+echo 'PASS: direct and reexported APIs stay native; missing export uses alias; collision and absent alias controls pass'
