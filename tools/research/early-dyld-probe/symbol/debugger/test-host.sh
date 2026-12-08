@@ -39,7 +39,7 @@ run_debugger() {
     libraries=$1
     callback=$2
     log=$3
-    xcrun lldb -b -k 'thread backtrace' -k 'process kill' \
+    OMNIKIT_TEST_PROVIDER="$work/libProbe.dylib" xcrun lldb -b -k 'thread backtrace' -k 'process kill' \
         -o "settings set target.env-vars DYLD_INSERT_LIBRARIES=$libraries" \
         -o 'process launch --stop-at-entry' \
         -o 'breakpoint set -r restartWithDyldInCache -s dyld' -o continue \
@@ -56,6 +56,15 @@ grep -q 'new: 73 legacy: 1' "$work/alias.log" || { cat "$work/alias.log" >&2; ex
 grep -q 'exited with status = 0' "$work/alias.log" || { cat "$work/alias.log" >&2; exit 1; }
 run_debugger "$work/libConflict.dylib" alias_redirect "$work/no-alias.log" || true
 grep -q "symbol not found in flat namespace '_omnikit_compat_new'" "$work/no-alias.log" || { cat "$work/no-alias.log" >&2; exit 1; }
+# If the original provider exports the API, use it rather than the shim.
+xcrun clang -dynamiclib "$here/native.c" -install_name @rpath/libProbe.dylib -o "$work/native.dylib"
+mv "$work/native.dylib" "$work/libProbe.dylib"
+run_debugger "$work/libConflict.dylib:$work/libAliasShim.dylib" alias_redirect "$work/native.log" || { cat "$work/native.log" >&2; exit 1; }
+grep -q 'Using existing fixture export' "$work/native.log" || { cat "$work/native.log" >&2; exit 1; }
+grep -q 'new: 19 legacy: 1' "$work/native.log" || { cat "$work/native.log" >&2; exit 1; }
+if grep -q 'Redirected owned fixture import to namespaced alias' "$work/native.log"; then
+    echo 'FAIL: redirected an existing fixture export' >&2; exit 1
+fi
 after=$(shasum -a 256 "$work/client" | cut -d ' ' -f1)
 [ "$before" = "$after" ] || { echo 'FAIL: fixture file changed' >&2; exit 1; }
-echo 'PASS: named alias avoids the tested collision and fails when absent; existing import and fixture file are unchanged'
+echo 'PASS: existing export stays native; missing export uses alias; collision and absent alias controls pass'
