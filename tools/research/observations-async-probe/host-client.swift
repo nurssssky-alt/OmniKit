@@ -7,6 +7,18 @@ import Observation
         set { registrar.withMutation(of: self, keyPath: \.value) { storage = newValue } }
     }
 }
+@globalActor actor WorkerActor { static let shared = WorkerActor() }
+@WorkerActor final class Worker: Observable {
+    let registrar = ObservationRegistrar()
+    private var storage = 1
+    var value: Int {
+        get { registrar.access(self, keyPath: \.value); return storage }
+        set { registrar.withMutation(of: self, keyPath: \.value) { storage = newValue } }
+    }
+    func observations() -> Observations<Int, Never> { Observations { self.value } }
+    func update(_ value: Int) { self.value = value }
+    func updateTwice() { value = 100; value = 101 }
+}
 enum ProbeError: Error { case expected }
 @main struct Main {
     @MainActor static func main() async {
@@ -62,6 +74,17 @@ enum ProbeError: Error { case expected }
         let finished = await finiteIterator.next(isolation: MainActor.shared)
         let stillFinished = await finiteIterator.next(isolation: MainActor.shared)
         precondition(finished == nil && stillFinished == nil)
-        print("PASS: iterators, cancellation, errors and finish")
+        let worker = await Worker()
+        let workerSequence = await worker.observations()
+        var workerIterator = workerSequence.makeAsyncIterator()
+        let workerInitial = await workerIterator.next(isolation: MainActor.shared)
+        precondition(workerInitial == 1)
+        Task { await worker.update(77) }
+        let workerChanged = await workerIterator.next(isolation: MainActor.shared)
+        precondition(workerChanged == 77)
+        Task { await worker.updateTwice() }
+        let coalesced = await workerIterator.next(isolation: MainActor.shared)
+        precondition(coalesced == 101)
+        print("PASS: iterators, cancellation, errors, finish and actors")
     }
 }
