@@ -55,10 +55,10 @@ typedef struct {
 } MetadataResponse;
 
 extern MetadataResponse __attribute__((swiftcall))
-swift_getOpaqueTypeMetadata(uintptr_t, const void *const *, const void *, unsigned);
+swift_getOpaqueTypeMetadata(uintptr_t, const void *const *, const void *, uintptr_t);
 
 MetadataResponse __attribute__((swiftcall))
 swift_getOpaqueTypeMetadata2(uintptr_t request, const void *const *arguments,
-                             const void *descriptor, unsigned index) {
+                             const void *descriptor, uintptr_t index) {
     return swift_getOpaqueTypeMetadata(request, arguments, descriptor, index);
 }

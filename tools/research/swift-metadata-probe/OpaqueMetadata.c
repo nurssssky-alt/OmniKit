@@ -2,8 +2,8 @@
 #include <stdint.h>
 #include <stdio.h>
 typedef struct { const void *value; uintptr_t state; } MetadataResponse;
-extern MetadataResponse __attribute__((swiftcall)) swift_getOpaqueTypeMetadata(uintptr_t, const void *const *, const void *, unsigned);
-extern MetadataResponse __attribute__((swiftcall)) swift_getOpaqueTypeMetadata2(uintptr_t, const void *const *, const void *, unsigned);
+extern MetadataResponse __attribute__((swiftcall)) swift_getOpaqueTypeMetadata(uintptr_t, const void *const *, const void *, uintptr_t);
+extern MetadataResponse __attribute__((swiftcall)) swift_getOpaqueTypeMetadata2(uintptr_t, const void *const *, const void *, uintptr_t);
 extern const void *swift_conformsToProtocol(const void *, const void *);
 extern const void *swift_conformsToProtocol2(const void *, const void *);
 int main(void) {
