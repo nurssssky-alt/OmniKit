@@ -32,6 +32,30 @@ xcrun lldb -b -k 'thread backtrace' -k 'process kill' \
 grep -q 'Redirected owned fixture import to flat lookup' "$work/lldb.log" || { cat "$work/lldb.log" >&2; exit 1; }
 grep -q 'new: 73 legacy: 1' "$work/lldb.log" || { cat "$work/lldb.log" >&2; exit 1; }
 grep -q 'exited with status = 0' "$work/lldb.log" || { cat "$work/lldb.log" >&2; exit 1; }
+# A conflicting original symbol demonstrates why unrestricted flat lookup is unsafe.
+xcrun clang -dynamiclib "$here/conflict.c" -install_name @rpath/libConflict.dylib -o "$work/libConflict.dylib"
+xcrun clang -dynamiclib "$here/alias-shim.c" -install_name @rpath/libAliasShim.dylib -o "$work/libAliasShim.dylib"
+run_debugger() {
+    libraries=$1
+    callback=$2
+    log=$3
+    xcrun lldb -b -k 'thread backtrace' -k 'process kill' \
+        -o "settings set target.env-vars DYLD_INSERT_LIBRARIES=$libraries" \
+        -o 'process launch --stop-at-entry' \
+        -o 'breakpoint set -r restartWithDyldInCache -s dyld' -o continue \
+        -o 'breakpoint set --address $rcx' -o continue \
+        -o "command script import $here/$callback.py" \
+        -o 'breakpoint set -r resolveSymbol -s dyld' \
+        -o "breakpoint command add -F $callback.redirect 3" -o continue "$work/client" > "$log" 2>&1
+}
+run_debugger "$work/libConflict.dylib:$work/libFlatShim.dylib" flat_redirect "$work/conflict.log" || true
+grep -q 'new: 404 legacy: 1' "$work/conflict.log" || { cat "$work/conflict.log" >&2; exit 1; }
+run_debugger "$work/libConflict.dylib:$work/libAliasShim.dylib" alias_redirect "$work/alias.log" || { cat "$work/alias.log" >&2; exit 1; }
+grep -q 'Redirected owned fixture import to namespaced alias' "$work/alias.log" || { cat "$work/alias.log" >&2; exit 1; }
+grep -q 'new: 73 legacy: 1' "$work/alias.log" || { cat "$work/alias.log" >&2; exit 1; }
+grep -q 'exited with status = 0' "$work/alias.log" || { cat "$work/alias.log" >&2; exit 1; }
+run_debugger "$work/libConflict.dylib" alias_redirect "$work/no-alias.log" || true
+grep -q "symbol not found in flat namespace '_omnikit_compat_new'" "$work/no-alias.log" || { cat "$work/no-alias.log" >&2; exit 1; }
 after=$(shasum -a 256 "$work/client" | cut -d ' ' -f1)
 [ "$before" = "$after" ] || { echo 'FAIL: fixture file changed' >&2; exit 1; }
-echo 'PASS: injected shim alone fails; debugger redirects one import; existing import and fixture file are unchanged'
+echo 'PASS: named alias avoids the tested collision and fails when absent; existing import and fixture file are unchanged'
