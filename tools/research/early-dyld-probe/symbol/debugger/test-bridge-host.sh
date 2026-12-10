@@ -7,8 +7,13 @@ root=$(CDPATH= cd -- "$here/../../../../.." && pwd)
 fixture="$root/tools/research/static-array-probe"
 work=$(mktemp -d /tmp/omnikit-bridge-dyld.XXXXXX)
 trap 'rm -rf "$work"' EXIT
+case "${OMNIKIT_TEST_BRIDGE_TYPE:-string}" in
+    string) type_flag='' ;;
+    int) type_flag='-DINTEGER' ;;
+    *) echo 'Invalid bridge test type' >&2; exit 2 ;;
+esac
 xcrun clang -fobjc-arc -c "$fixture/dynamic-class-host.m" -o "$work/factory.o"
-xcrun swiftc -O -DPROBE_CLASS "$fixture/dynamic-class-host.swift" "$work/factory.o" -framework Foundation -o "$work/client"
+xcrun swiftc -O -DPROBE_CLASS $type_flag "$fixture/dynamic-class-host.swift" "$work/factory.o" -framework Foundation -o "$work/client"
 xcrun swiftc -emit-library -O "$fixture/materializing-bridge.swift" -module-name OmniBridge -Xlinker -install_name -Xlinker @rpath/libOmniBridge.dylib -o "$work/libOmniBridge.dylib"
 xcrun dyld_info -imports "$work/client" > "$work/client-imports"
 xcrun dyld_info -imports "$work/libOmniBridge.dylib" > "$work/shim-imports"
@@ -43,4 +48,4 @@ grep -q 'bridge-ok' "$work/lldb.log" || { cat "$work/lldb.log" >&2; exit 1; }
 grep -q 'exited with status = 0' "$work/lldb.log" || { cat "$work/lldb.log" >&2; exit 1; }
 after=$(shasum -a 256 "$work/client" | cut -d ' ' -f1)
 [ "$before" = "$after" ] || { echo 'FAIL: fixture file changed' >&2; exit 1; }
-echo 'PASS: Foundation bridge redirected in owned fixture; executable unchanged'
+printf 'PASS: Foundation bridge redirected for %s; executable unchanged\n' "${OMNIKIT_TEST_BRIDGE_TYPE:-string}"
