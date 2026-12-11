@@ -6,6 +6,7 @@ root=$(CDPATH= cd -- "$here/../../.." && pwd)
 work=$(mktemp -d "${TMPDIR:-/tmp}/omnikit-sync-lifetime.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 xcrun swiftc -O "$here/Lifetime.swift" -o "$work/client"
+xcrun swiftc -O "$here/ConcurrentClient.swift" -o "$work/concurrent"
 xcrun swiftc -module-name Synchronization -emit-library -enable-library-evolution \
     -enable-experimental-feature RawLayout -enable-experimental-feature StaticExclusiveOnly \
     "$root/Tweaks/Compatibility/Synchronization/Sources/Metadata.swift" \
@@ -20,3 +21,13 @@ grep -Fq "$(cd "$work" && pwd -P)/libswiftSynchronization.dylib" "$work/adapter.
     exit 1
 }
 echo 'PASS: native and adapter providers release the fixture object'
+"$work/concurrent" > "$work/concurrent-native.log" 2>&1
+DYLD_PRINT_LIBRARIES=1 DYLD_LIBRARY_PATH="$work" "$work/concurrent" > "$work/concurrent-adapter.log" 2>&1
+grep -q 'PASS: mutex concurrent counter 80000' "$work/concurrent-native.log"
+grep -q 'PASS: mutex concurrent counter 80000' "$work/concurrent-adapter.log"
+grep -Fq "$(cd "$work" && pwd -P)/libswiftSynchronization.dylib" "$work/concurrent-adapter.log" || {
+    cat "$work/concurrent-adapter.log" >&2
+    echo 'FAIL: concurrent client did not load adapter' >&2
+    exit 1
+}
+echo 'PASS: native and adapter providers pass the mutex concurrency fixture'
