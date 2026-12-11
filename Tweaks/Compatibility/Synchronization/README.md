@@ -1,0 +1,7 @@
+# Synchronization metadata compatibility
+
+This opt-in library exports the Swift metadata and type descriptors needed by the eight strong Synchronization imports recorded for Claude's main executable. The iOS 18 SDK marks the relevant `Mutex` and `Atomic` operations as client-emitted; this library supplies module-side type identities and layouts. It is built only with `OMNIKIT_EXPERIMENTAL_COMPAT_LIBRARIES=1` and is excluded from normal packages.
+
+The definitions follow the iOS 26.5 SDK's public `Synchronization.swiftinterface` for `_Cell`, `Atomic`, `Mutex`, `_MutexHandle`, `AtomicRepresentable` and atomic storage layouts. The adapted declarations are licensed under Apache 2.0 with the Swift Runtime Library Exception; see `LICENSE.txt`. This is a runtime metadata adapter, not a complete source-level replacement for the Synchronization module. It does not provide every back-deployed API, builtin type conformance, or the newer Swift metadata lookup needed to resolve `_Cell` symbolic references on iOS 16.
+
+`tools/research/synchronization-probe/test-names.sh` checks export coverage and install name against the recorded Claude imports. `test-layout-host.sh` compares selected layouts against the host runtime. Earlier iPadOS 16.7.16 owned-client probes exercised client-emitted Mutex and Atomic operations with the predecessor research fixture; those results do not prove this packaged dylib can satisfy Claude's import bindings or launch Claude. Do not select it for applications until provider binding and `_Cell` lookup are independently resolved.

@@ -16,7 +16,7 @@ done
 if ! strings "$work/experimental-prefs" | grep -q 'earlyLaunchEnabled'; then
     echo 'FAIL: experimental settings missing from experimental package'; exit 1
 fi
-if grep -Eq 'OmniKitEarlyLaunch|libswiftObservation|libswift_errno|libswift_signal|libswift_stdio|Swift-LICENSE' "$work/normal.txt"; then
+if grep -Eq 'OmniKitEarlyLaunch|libswiftObservation|libswiftSynchronization|libswift_errno|libswift_signal|libswift_stdio|Swift-LICENSE' "$work/normal.txt"; then
     echo 'FAIL: experimental files found in normal package'; exit 1
 fi
 for path in 'OmniKitEarlyLaunch.dylib' 'libswiftObservation.dylib' 'libswift_errno.dylib' 'libswift_signal.dylib' 'libswift_stdio.dylib' 'Swift-LICENSE.txt'; do
@@ -25,7 +25,7 @@ done
 if grep -q 'OmniKitEarlyLaunch' "$work/libraries.txt"; then
     echo 'FAIL: early launch hook found in libraries-only package'; exit 1
 fi
-for path in 'libswiftObservation.dylib' 'libswift_errno.dylib' 'libswift_signal.dylib' 'libswift_stdio.dylib' 'Swift-LICENSE.txt'; do
+for path in 'libswiftObservation.dylib' 'libswiftSynchronization.dylib' 'libswift_errno.dylib' 'libswift_signal.dylib' 'libswift_stdio.dylib' 'Swift-LICENSE.txt'; do
     grep -Fq "$path" "$work/libraries.txt" || { echo "FAIL: missing $path in libraries-only package"; exit 1; }
 done
 echo 'PASS: normal, experimental, and libraries-only package contents' 

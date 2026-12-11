@@ -3,6 +3,7 @@
 ## Project Structure & Module Organization
 
 - `Tweaks/Compatibility/` holds the Swift/Orion entry point and Objective-C bridge. Put each production compatibility fix in a separately named file in this area.
+- `Tweaks/Compatibility/Synchronization/` contains an opt-in Swift runtime metadata adapter. It is not a full Synchronization API backport and must stay out of normal packages until runtime coverage is verified.
 - `Tweaks/InstallFixes/AppStore/` contains the App Store request hook; `Tweaks/InstallFixes/Installer/` contains the minimum-OS installation hook.
 - `Tweaks/Settings/` contains the Preferences bundle and localized resources. `layout/`, `control`, `OmniKit.plist`, `Package.swift`, and the root `Makefile` configure the package.
 - `tools/research/` contains experiments, diagnostics, and their tests. `docs/research/` records evidence; experimental probes are not production compatibility fixes.
@@ -15,6 +16,7 @@ Install Theos, the configured iOS SDK, and Orion before building. Run commands f
 THEOS=/path/to/theos make package  # Build a rootless package in packages/
 THEOS=/path/to/theos make clean    # Remove Theos build output
 THEOS=/path/to/theos make spm      # Generate the SwiftPM configuration
+THEOS=/path/to/theos OMNIKIT_EXPERIMENTAL_COMPAT_LIBRARIES=1 make package  # Include experimental API libraries
 ```
 
 For Python tests, use an environment with the research tools' dependencies, including Frida:

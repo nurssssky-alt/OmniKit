@@ -25,4 +25,7 @@ after-stage::
 	mkdir -p "$(THEOS_STAGING_DIR)/Library/OmniKit/Licenses"
 	cp Tweaks/Compatibility/Observation/LICENSE.txt "$(THEOS_STAGING_DIR)/Library/OmniKit/Licenses/Swift-LICENSE.txt"
 endif
+ifeq ($(OMNIKIT_EXPERIMENTAL_COMPAT_LIBRARIES),1)
+SUBPROJECTS += Tweaks/Compatibility/Synchronization
+endif
 include $(THEOS_MAKE_PATH)/aggregate.mk

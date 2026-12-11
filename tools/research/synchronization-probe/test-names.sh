@@ -5,7 +5,8 @@ root=$(CDPATH= cd -- "$here/../../.." && pwd)
 out=${OUT:-/tmp/omnikit-sync-probe}
 sdk=${SDK:-$(xcrun --sdk iphoneos --show-sdk-path)}
 mkdir -p "$out"
-xcrun swiftc -target arm64-apple-ios15.0 -sdk "$sdk" -enable-experimental-feature RawLayout -enable-experimental-feature StaticExclusiveOnly -module-name Synchronization -emit-library -enable-library-evolution "$here/NamesOnly.swift" -o "$out/libswiftSynchronization.dylib"
+xcrun swiftc -target arm64-apple-ios15.0 -sdk "$sdk" -enable-experimental-feature RawLayout -enable-experimental-feature StaticExclusiveOnly -module-name Synchronization -emit-library -enable-library-evolution "$root/Tweaks/Compatibility/Synchronization/Sources/Metadata.swift" -Xlinker -install_name -Xlinker /usr/lib/swift/libswiftSynchronization.dylib -o "$out/libswiftSynchronization.dylib"
+xcrun otool -D "$out/libswiftSynchronization.dylib" | grep -qx '/usr/lib/swift/libswiftSynchronization.dylib'
 nm -gU "$out/libswiftSynchronization.dylib" > "$out/exports.txt"
 python3 - "$root/docs/research/claude-synchronization-imports.json" "$out/exports.txt" <<'PY'
 import json, sys
