@@ -2,16 +2,6 @@ name: Symbols ABI
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/symbols.yml'
-      - 'Tweaks/Compatibility/Symbols/**'
-      - 'tools/research/symbols-abi-probe/**'
-  pull_request:
-    paths:
-      - '.github/workflows/symbols.yml'
-      - 'Tweaks/Compatibility/Symbols/**'
-      - 'tools/research/symbols-abi-probe/**'
 
 permissions:
   contents: read
