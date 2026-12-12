@@ -22,3 +22,12 @@ THEOS=/path/to/theos make package
 The resulting package is placed in `packages/`. To prepare the optional Swift Package Manager manifest, run `THEOS=/path/to/theos make spm` first. Building a package does not install it on a device.
 
 Installing a newer app and launching it are separate problems. The current install fixes do not supply missing iOS APIs or guarantee that an app will launch.
+
+## Testing iOS 18 compatibility
+
+The [Symbols ABI workflow](https://github.com/nurssssky-alt/OmniKit/actions/workflows/symbols.yml) runs on request. Xcode compiles independent iOS 18 clients. Linux builds the arm64 test libraries with Swift 5.8 and the iOS 16.5 SDK. Use `clients_only` for client objects alone or `static_arrays` to include the experimental storage library in the test package.
+
+- [Symbols and SwiftUI](tools/research/symbols-abi-probe/README.md) cover effect value semantics and native iOS 16 transition fallbacks.
+- [Static array storage](tools/research/static-array-probe/README.md#explicitly-linked-arm64-clients) covers compiler-emitted literals and their typed Foundation bridge.
+
+The device tests extract libraries from the package and explicitly link owned clients. They do not install the package, alter App Store apps or enable the SpringBoard hook. Ordinary packages omit these libraries.

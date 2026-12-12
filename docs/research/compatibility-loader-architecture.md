@@ -1,6 +1,6 @@
 # Compatibility loader architecture
 
-Status: research decision, updated 2026-12-12. No production loader change is approved by this note. iPad6,4 on iPadOS 16.7.16 was accessed through the existing `ssh ipad` alias for read-only crash-log inspection and removal of temporary probe artifacts. No package was installed and no app or SpringBoard launch was attempted; the iPhone was not used.
+Research status on 2026-12-12. Tests used temporary command-line clients on iPad6,4 running iPadOS 16.7.16 through the existing `ssh ipad` alias. No package was installed. Neither Claude nor SpringBoard was launched. The iPhone was not used.
 
 ## What the evidence says
 
@@ -34,6 +34,10 @@ The Swift runtime source explains why an alias or empty stub is not enough. `__S
 7. **Verify a real launch separately from installation.** The gate is a normal home-screen launch that reaches a usable first screen, followed by core interactions, extensions, background/resume and repeated launches. Record app version, device OS, package hash and logs. A successful build, install or dyld bind is an intermediate result only.
 
 ## Current gate
+
+The [arm64 SDK tests](../../tools/research/symbols-abi-probe/README.md#independent-sdk-client) now verify three pieces in explicitly linked clients. The packaged Symbols image supplies all 28 observed names and 59 distinct Symbols imports across the SDK clients. SwiftUI 16 supplies the identity and opacity fallback values. A separate [static storage adapter](../../tools/research/static-array-probe/README.md#explicitly-linked-arm64-clients) supplies the array class metadata and the typed Foundation bridge. Its two layout controls confirm that the original SwiftCore superclass stays in use while link order selects the bridge.
+
+These clients choose their providers at link time. Claude's existing executable still names the system providers. The last observed failure for that executable remains the static storage import. The device tests did not change its bindings or establish that the other missing SwiftUI, UIKit, SwiftCore and Foundation imports are satisfied.
 
 The host bridge experiment is an isolated research control, not a production fix. The early-launch hook is experimental and disabled in normal packages. No code change should claim iOS 18 app compatibility until the binding mechanism and the first missing SwiftCore ABI slice pass owned arm64 device fixtures, and the target app then reaches its entry point without destabilizing SpringBoard.
 
