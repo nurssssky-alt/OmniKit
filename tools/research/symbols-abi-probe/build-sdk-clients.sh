@@ -5,20 +5,28 @@ here=$(cd "$(dirname "$0")" && pwd)
 out=${1:?Usage: build-sdk-clients.sh output-directory}
 mkdir -p "$out"
 sdk=$(xcrun --sdk iphoneos --show-sdk-path)
-case "$(xcrun --sdk iphoneos --show-sdk-version)" in
-    18.*) ;;
-    *) echo "Select Xcode with an iOS 18 SDK" >&2; exit 1 ;;
-esac
+sdk_version=$(xcrun --sdk iphoneos --show-sdk-version)
+if [ "$sdk_version" != 18.5 ]; then
+    echo "Select the iOS 18.5 SDK used by the provider checks" >&2
+    exit 1
+fi
 xcrun swiftc --version
-xcrun --sdk iphoneos --show-sdk-version
+echo "iOS SDK $sdk_version"
+check_build() {
+    xcrun vtool -show-build "$1" | tee "$1.platform"
+    awk -v minimum="$2" -v sdk="$sdk_version" '
+        $1=="platform" && $2=="IOS" {platform=1}
+        $1=="minos" && $2==minimum {target=1}
+        $1=="sdk" && $2==sdk {version=1}
+        END {exit !(platform && target && version)}
+    ' "$1.platform"
+}
 compile_client() {
     local source=$1 name=$2 minimum=$3
     shift 3
-    xcrun swiftc -sdk "$sdk" -target "arm64-apple-ios$minimum" -O -module-name "$name" \
+    xcrun --sdk iphoneos swiftc -sdk "$sdk" -target "arm64-apple-ios$minimum" -O -module-name "$name" \
         -emit-object "$source" "$@" -o "$out/$name.o"
-    xcrun vtool -show-build "$out/$name.o" > "$out/$name.platform"
-    grep -q 'platform IOS' "$out/$name.platform"
-    grep -Fq "minos $minimum" "$out/$name.platform"
+    check_build "$out/$name.o" "$minimum"
     xcrun nm -uj "$out/$name.o" | LC_ALL=C sort -u > "$out/$name.imports"
 }
 
@@ -34,8 +42,11 @@ for major in 16 17 18; do
     name=arrays$major
     if [ "$major" = 18 ]; then name=arrays; fi
     compile_client "$here/../static-array-probe/materializing-cases.swift" "$name" "$major.0"
-    xcrun swiftc -sdk "$sdk" -target "arm64-apple-ios$major.0" \
+    # The Swift driver invokes clang for the final link. Without SDKROOT it
+    # may select the host macOS SDK even when the object targets iOS.
+    SDKROOT="$sdk" xcrun --sdk iphoneos swiftc -sdk "$sdk" -target "arm64-apple-ios$major.0" \
         "$out/$name.o" -o "$out/$name.system"
+    check_build "$out/$name.system" "$major.0"
     xcrun nm -m -u "$out/$name.system" > "$out/$name.system-bindings"
     grep -E '(StaticArrayStorageCN|swift_getTypeByMangledNameInContext2?) .*libswiftCore' \
         "$out/$name.system-bindings"
@@ -80,7 +91,8 @@ if [ -n "$device" ]; then
     xcrun simctl bootstatus "$device" -b
     simulator_sdk=$(xcrun --sdk iphonesimulator --show-sdk-path)
     simulate() {
-        xcrun swiftc -O -target arm64-apple-ios18.0-simulator -sdk "$simulator_sdk" \
+        SDKROOT="$simulator_sdk" xcrun --sdk iphonesimulator swiftc -O \
+            -target arm64-apple-ios18.0-simulator -sdk "$simulator_sdk" \
             "$1" -o "$out/client-sim"
         xcrun simctl spawn "$device" "$out/client-sim"
     }
