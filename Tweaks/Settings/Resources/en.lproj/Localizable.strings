@@ -21,4 +21,4 @@
 "COMPATIBILITY_GROUP" = "App Compatibility";
 "COMPATIBILITY_ENABLE" = "Enable early loading";
 "COMPATIBILITY_APPS" = "App IDs";
-"COMPATIBILITY_FOOTER" = "Enter application bundle IDs separated by commas. Missing Swift errno, signal and stdio libraries will be supplied at launch. This does not guarantee that an app will launch. Restart SpringBoard after installing the tweak.";
+"COMPATIBILITY_FOOTER" = "Enter application bundle IDs separated by commas. Selected apps get missing Swift errno, signal and stdio runtimes. Claude also gets the optional Symbols, Observation and Synchronization adapters when packaged. This remains experimental; missing Swift runtime APIs can still stop launch. Restart SpringBoard after installing the tweak.";

@@ -2,6 +2,7 @@
 # Compares value semantics with the host framework and an owned device fixture.
 set -eu
 here=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
+root=$(CDPATH= cd -- "$here/../../.." && pwd)
 host=${1:-ipad}
 sdk=${SDK:-/Users/nurssssky/theos/sdks/iPhoneOS16.5.sdk}
 work=$(mktemp -d /tmp/omnikit-variable-color.XXXXXX)
@@ -12,7 +13,7 @@ xcrun swiftc "$here/variable-color-contract.swift" -o "$work/native"
 xcrun swiftc -target arm64-apple-ios15.0 -sdk "$sdk" -module-name Symbols \
     -emit-library -emit-module -emit-module-path "$work/Symbols.swiftmodule" -enable-library-evolution \
     -Xlinker -install_name -Xlinker /System/Library/Frameworks/Symbols.framework/Symbols \
-    "$here/Symbols.swift" -o "$work/libSymbols.dylib"
+    "$root/Tweaks/Compatibility/Symbols/Symbols.swift" -o "$work/libSymbols.dylib"
 xcrun swiftc -target arm64-apple-ios15.0 -sdk "$sdk" -I "$work" -L "$work" -lSymbols \
     "$here/variable-color-contract.swift" -o "$work/client"
 ldid -S "$work/libSymbols.dylib"

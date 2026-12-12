@@ -13,7 +13,10 @@
 @available(SwiftStdlib 5.9, *)
 public protocol Observable { }
 
-#if $Macros && hasAttribute(attached)
+// These declarations are compiler plugins used by clients at build time. The
+// runtime backport can be built with the iOS 16 Swift 5.8 toolchain without
+// them; Swift 5.9+ builds retain the public macro declarations.
+#if compiler(>=5.9) && $Macros && hasAttribute(attached)
 
 @available(SwiftStdlib 5.9, *)
 @attached(member, names: named(_$observationRegistrar), named(access), named(withMutation))

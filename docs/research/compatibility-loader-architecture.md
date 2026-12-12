@@ -1,6 +1,6 @@
 # Compatibility loader architecture
 
-Status: research decision, 2026-12-10. No production loader change is approved by this note. The iPad is disconnected for the current work session; no connected iPhone or other device is used.
+Status: research decision, updated 2026-12-12. No production loader change is approved by this note. iPad6,4 on iPadOS 16.7.16 was accessed through the existing `ssh ipad` alias for read-only crash-log inspection and removal of temporary probe artifacts. No package was installed and no app or SpringBoard launch was attempted; the iPhone was not used.
 
 ## What the evidence says
 
@@ -36,3 +36,5 @@ The Swift runtime source explains why an alias or empty stub is not enough. `__S
 ## Current gate
 
 The host bridge experiment is an isolated research control, not a production fix. The early-launch hook is experimental and disabled in normal packages. No code change should claim iOS 18 app compatibility until the binding mechanism and the first missing SwiftCore ABI slice pass owned arm64 device fixtures, and the target app then reaches its entry point without destabilizing SpringBoard.
+
+The 2026-12-12 iPad probe confirmed direct same-install-name provider substitution on an owned fixture, but a proxy that re-exported the extracted iOS 16 `libswiftCore` could not load: its shared-cache segment layout required a 2.45 GB virtual reservation. See the [Claude launch baseline](claude-launch-baseline-2026-12-05.md#live-chained-import-and-core-provider-probe-2026-12-12). The production gate is still unmet.

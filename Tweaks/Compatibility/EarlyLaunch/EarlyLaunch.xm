@@ -3,6 +3,7 @@
 #import "EarlyLaunchPolicy.h"
 #import "EarlyLaunchPreferences.h"
 #import "SwiftDarwinSelection.h"
+#import "ClaudeCompatibilitySelection.h"
 
 @interface OmniKitExecutionIdentity : NSObject
 - (BOOL)isEmbeddedApplication;
@@ -37,6 +38,8 @@
     NSString *identifier = identity.embeddedApplicationIdentifier;
     id selection = CFBridgingRelease(CFPreferencesCopyAppValue(CFSTR("earlyLaunchApplications"), domain));
     NSArray *automatic = OmniKitSwiftDarwinLibraries(selection, identifier, OmniKitSystemLibraryMissing);
+    NSArray *claudeAdapters = OmniKitClaudeCompatibilityLibraries(selection, identifier, OmniKitSystemLibraryMissing);
+    if (claudeAdapters.count) automatic = [automatic arrayByAddingObjectsFromArray:claudeAdapters];
     if (automatic.count) {
         NSMutableDictionary *combined = [applications isKindOfClass:NSDictionary.class] ? [applications mutableCopy] : [NSMutableDictionary dictionary];
         id configured = combined[identifier];

@@ -20,7 +20,7 @@ ifeq ($(OMNIKIT_EXPERIMENTAL_EARLY_LAUNCH),1)
 SUBPROJECTS += Tweaks/Compatibility/EarlyLaunch
 endif
 ifneq ($(filter 1,$(OMNIKIT_EXPERIMENTAL_EARLY_LAUNCH) $(OMNIKIT_EXPERIMENTAL_COMPAT_LIBRARIES)),)
-SUBPROJECTS += Tweaks/Compatibility/SwiftDarwin Tweaks/Compatibility/Observation
+SUBPROJECTS += Tweaks/Compatibility/SwiftDarwin Tweaks/Compatibility/Observation Tweaks/Compatibility/Symbols
 after-stage::
 	mkdir -p "$(THEOS_STAGING_DIR)/Library/OmniKit/Licenses"
 	cp Tweaks/Compatibility/Observation/LICENSE.txt "$(THEOS_STAGING_DIR)/Library/OmniKit/Licenses/Swift-LICENSE.txt"

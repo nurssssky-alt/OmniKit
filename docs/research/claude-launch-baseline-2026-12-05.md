@@ -35,3 +35,42 @@ The installed Claude build was spawned suspended with temporary, directly insert
 The installed Claude main executable was copied read-only and its SHA-256 matched the earlier inventory. An arm64 bind-name comparison against the Observation library extracted from experimental package `0.0.1-38+debug` found all nine strong imported names among its exports. Eight additional names, all reported as weak-only imports, were absent; they belong to the async `Observation.Observations` sequence and its iterator. The [coverage report](claude-observation-coverage-2026-12-08.json) records the exact names and both hashes. A weak import is not by itself a launch blocker, but this comparison does not establish whether Claude guards or invokes these APIs, or whether the existing exports have compatible ABI or behavior. It covers the main executable only, not nested images.
 
 The three Swift Darwin libraries from the same package passed `tests/swift-darwin/test-packaged-device.sh` on the iPad for its owned command-line fixture. The test re-signs only its own client copies, not Claude. This does not resolve Claude's `libswiftCore` binding failure or prove application launch.
+
+## Live chained-import and Core-provider probe, 2026-12-12
+
+Read-only parsing of the installed main executable's chained-fixup payload confirmed 10,883 import records (format 1, uncompressed names). Its direct `Symbols.framework/Symbols` ordinal has 16 strong imports; `libswiftObservation` has nine strong and eight weak-only imports; `libswiftSynchronization` has eight strong imports. The complete `Symbols` set is:
+
+```text
+_$s7Symbols19ReplaceSymbolEffectV05MagicB0VMa
+_$s7Symbols21AutomaticSymbolEffectVMa
+_$s7Symbols19ReplaceSymbolEffectVMa
+_$s7Symbols19SymbolEffectOptionsVMa
+_$s7Symbols19ReplaceSymbolEffectV05MagicB0VAA0cD0AAMc
+_$s7Symbols21AutomaticSymbolEffectVAA0cD0AAMc
+_$s7Symbols19ReplaceSymbolEffectVMn
+_$s7Symbols19ReplaceSymbolEffectVAA0cD0AAMc
+_$s7Symbols19ReplaceSymbolEffectV05wholeC0ACvg
+_$s7Symbols19ReplaceSymbolEffectV4upUpACvgZ
+_$s7Symbols19ReplaceSymbolEffectV5magic8fallbackAC05MagicB0VAC_tF
+_$s7Symbols19ReplaceSymbolEffectV5offUpACvgZ
+_$s7Symbols19ReplaceSymbolEffectV6downUpACvgZ
+_$s7Symbols19ReplaceSymbolEffectVACycfC
+_$s7Symbols19SymbolEffectOptionsV7defaultACvgZ
+_$s7Symbols21AutomaticSymbolEffectVACycfC
+```
+
+An owned arm64 command-line fixture established that a direct `DYLD_INSERT_LIBRARIES` image with install name `/usr/lib/swift/libswiftCore.dylib` can satisfy a missing strong import assigned to that provider ordinal. Without it, dyld reports `_$ss20__StaticArrayStorageCN` missing from the system Core; with it, the fixture resolves the marker. This proves provider substitution for the isolated fixture, not a compatible SwiftCore implementation.
+
+The system `libswiftCore` is only in the iPad's split dyld shared cache, not present as a filesystem dylib. A test proxy that re-exported a symlink therefore failed. The cache's actual Core was extracted read-only to a temporary host directory and confirmed as iOS 16.7 / Swift ABI 5.8.2 with 13,964 exported symbols. Re-exporting that extracted image by an alias path then failed in the disposable fixture: dyld could not reserve the extracted image's roughly 2.45 GB shared-cache address span (`vm_allocate(size=0x92E08000)`, result 3). The app, system library cache and installed tweak were not modified. The test artifacts were kept under `/var/jb/tmp` and removed after the probe.
+
+This narrows the next loader task: the compatibility provider must add newer SwiftCore exports while retaining the iOS 16 implementation through a loadable, compact image, or prove another provider-retargeting route. A same-name stub that replaces the entire SwiftCore image is not safe. The installed OmniKit package remains `0.0.1-34+debug`; its normal filter targets only Preferences and the experimental SpringBoard early-launch hook remains excluded. No Claude launch was attempted in this probe.
+
+## Symbols adapter implementation, 2026-12-12
+
+Added an opt-in `Tweaks/Compatibility/Symbols` module with the exact 16 strong Symbols names parsed from Claude's main executable. A local arm64/iOS 15-targeted build against the iPhoneOS 16.5 SDK exported all 16 names and recorded the expected `Symbols.framework/Symbols` install name. The EarlyLaunch selector can include the Symbols, Observation and Synchronization libraries for `com.anthropic.claude` only when Claude is explicitly listed and those system images are absent. Experimental builds include these adapters; normal packages still omit them. The first Linux build could not compile the Swift 6 Synchronization declarations and skipped that library; the Swift 5.8 metadata fallback and its limits are described in the follow-up section below. This is export and build progress only: no app launch, animation behavior or SwiftUI integration has been verified, and the SwiftCore `__StaticArrayStorage` binding remains a launch blocker.
+
+## Swift 5.8 Synchronization metadata fallback, 2026-12-12
+
+The Linux Theos host now builds an experimental Swift 5.8 fallback for the nominal `Mutex`, `_Cell`, `Atomic` and `AtomicRepresentable` metadata rather than omitting the Synchronization image. It models their stored-field layouts for copyable values and aliases the consuming decode requirement's observed Swift 6 symbol name to the Swift 5.8 owned-value thunk. A clean arm64/arm64e package build succeeded and static export comparison matched all eight strong Synchronization imports in Claude's main image. This fallback does not encode noncopyable constraints or establish correct lifetime, layout, lock, atomic, or runtime lookup behavior. It has not been installed or loaded into Claude. The recorded `libswiftCore` `__StaticArrayStorage` import remains unresolved.
+
+The iPad's temporary research artifacts under its jailbreak `/tmp` were removed on 2026-12-12 after the device logs were inspected. The installed OmniKit package was not changed, and no new Claude launch was attempted.
