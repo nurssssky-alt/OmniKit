@@ -24,6 +24,7 @@ compile_client() {
 compile_client "$here/effects.swift" effects
 compile_client "$here/transition.swift" transition
 compile_client "$here/../static-array-probe/materializing-cases.swift" arrays
+compile_client "$here/../static-array-probe/storage-stress.swift" stress
 export LC_ALL=C
 awk '/^_\$s7Symbols/ { print }' "$here/expected-symbols.txt" "$here/claude.txt" "$here/claude-widget.txt" \
     | sort -u > "$out/required.txt"
@@ -34,7 +35,10 @@ if [ -s "$out/missing.txt" ]; then
     exit 1
 fi
 grep -F '_$s7SwiftUI17ContentTransitionV12symbolEffect_' "$out/transition.imports"
-grep -F '_$ss20__StaticArrayStorageCN' "$out/arrays.imports"
+for client in arrays stress; do
+    grep -Fx '_$ss20__StaticArrayStorageCN' "$out/$client.imports"
+    grep -Fx '_$sSa10FoundationE19_bridgeToObjectiveCSo7NSArrayCyF' "$out/$client.imports"
+done
 
 # Record the same public behavior on Apple's native implementation.
 xcrun swiftc -O -target arm64-apple-macos15.0 "$here/effects.swift" -o "$out/native"
@@ -49,12 +53,18 @@ print(next((d["udid"] for runtime in sorted(devices, reverse=True)
             if d["name"].startswith("iPhone")), ""))
 ')
 if [ -n "$device" ]; then
-    xcrun swiftc -O -target arm64-apple-ios18.0-simulator -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" \
-        "$here/effects.swift" -o "$out/effects-sim"
     xcrun simctl bootstatus "$device" -b
-    xcrun simctl spawn "$device" "$out/effects-sim" > "$out/simulator.txt"
+    simulator_sdk=$(xcrun --sdk iphonesimulator --show-sdk-path)
+    simulate() {
+        xcrun swiftc -O -target arm64-apple-ios18.0-simulator -sdk "$simulator_sdk" \
+            "$1" -o "$out/client-sim"
+        xcrun simctl spawn "$device" "$out/client-sim"
+    }
+    simulate "$here/effects.swift" > "$out/simulator.txt"
     diff -u "$out/native.txt" "$out/simulator.txt"
     echo "PASS: native iOS 18 and macOS results agree"
+    simulate "$here/../static-array-probe/materializing-cases.swift"
+    simulate "$here/../static-array-probe/storage-stress.swift"
 else
     echo "No iOS 18 simulator available. Recorded the native macOS reference."
 fi
