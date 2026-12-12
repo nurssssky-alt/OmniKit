@@ -1,5 +1,9 @@
 # Claude launch baseline, 2026-12-05
 
+## Device crash report, 2026-12-09
+
+On 2026-12-12, a read-only inspection of the existing device crash report `Claude-2026-12-09-225815.ips` found that Claude `1.261204.19` (build `47469503860`) exited during launch on iPadOS 16.7.16 with `SIGABRT`, DYLD termination code 1, and `Library missing`. The reported missing image is `/System/Library/Frameworks/Symbols.framework/Symbols`; dyld did not find it on disk or in the shared cache. The report lists launchd as parent and says termination occurred at launch. It does not establish whether the user tapped the icon, whether an environment override was present, or what happens after that framework is supplied. The report was read in place and is not included in the repository.
+
 On iPadOS 16.7.16, Claude `1.261204.19` (build `47469503860`) had previously installed successfully. At 22:31:05, a `uiopen --bundleid` request caused SpringBoard to submit a launch request. RunningBoard reported termination of PID 17306 immediately afterward, and Launch Services reported `FBSOpenApplicationServiceErrorDomain` code 3 (`ProcessExited`). The available log did not identify a missing library or symbol. This was a programmatic launch, not an observed home-screen tap.
 
 A separate Frida spawn returned PID 17361, but attaching before resume failed with `NotSupportedError`, reporting a crash in dyld during suspended-process initialization with codes `0x6000000, 0x0`. This is evidence about that Frida launch route, not a crash report for the normal launch or identification of its missing dependency.
