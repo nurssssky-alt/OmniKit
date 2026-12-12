@@ -1,6 +1,9 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <string.h>
+#if defined(OMNIKIT_PACKAGED_METADATA)
+#include "packaged-providers.h"
+#endif
 
 extern const void * __attribute__((swiftcall))
 swift_getTypeByMangledNameInContext(const char *, size_t, const void *, const void *const *);
@@ -12,6 +15,11 @@ extern const void * __attribute__((swiftcall))
 swift_getTypeByMangledNameInContextInMetadataState2(size_t, const char *, size_t, const void *, const void *const *);
 
 int main(void) {
+#if defined(OMNIKIT_PACKAGED_METADATA)
+    if (!CHECK_RUNTIME_PAIR(swift_getTypeByMangledNameInContext) ||
+        !CHECK_RUNTIME_PAIR(swift_getTypeByMangledNameInContextInMetadataState)) return 1;
+    puts("PASS: both context lookups keep their native and packaged providers");
+#endif
     const char *names[] = {"Si", "SS", "Sb", "SaySiG", "SDySSSiG", "SiSg", "not-a-swift-type"};
     for (size_t i = 0; i < sizeof(names) / sizeof(names[0]); ++i) {
         const char *name = names[i];

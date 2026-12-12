@@ -1,0 +1,5 @@
+_swift_conformsToProtocol2
+_swift_getOpaqueTypeConformance2
+_swift_getOpaqueTypeMetadata2
+_swift_getTypeByMangledNameInContext2
+_swift_getTypeByMangledNameInContextInMetadataState2

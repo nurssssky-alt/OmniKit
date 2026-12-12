@@ -13,6 +13,12 @@ The manually dispatched Symbols ABI workflow builds the rootless compatibility l
 
 ## Independent SDK client
 
+The five SDK clients now link the separately packaged
+`libOmniKitSwiftMetadata.dylib`. The link check verifies that the new
+metadata lookup comes from that library and that the older entry points stay
+bound to system SwiftCore. Additional clients check the providers at runtime.
+This tests explicitly linked clients, and does not change existing app imports.
+
 The workflow compiles the effects, transition, array and combined clients with Xcode 16.4 against the unmodified iOS 18.5 SDK. It requires all 28 recorded Symbols imports in the effects object and records native results on macOS and, when available, the iOS 18 simulator. Set `clients_only` to skip packaging when testing a local build. Use artifacts from the same reviewed commit.
 
 Use Linux with Theos, the iOS 16.5 SDK, Clang, LLD, LLVM tools, dpkg and ldid. Build the libraries-only package or download it from the workflow. Run from the project root with the test iPad accessible via `ssh ipad`.

@@ -27,6 +27,9 @@ after-stage::
 endif
 ifeq ($(OMNIKIT_EXPERIMENTAL_COMPAT_LIBRARIES),1)
 SUBPROJECTS += Tweaks/Compatibility/Synchronization Tweaks/Compatibility/SwiftUI
+ifneq ($(OMNIKIT_EXPERIMENTAL_EARLY_LAUNCH),1)
+SUBPROJECTS += Tweaks/Compatibility/SwiftCore/Metadata
+endif
 endif
 ifeq ($(OMNIKIT_EXPERIMENTAL_STATIC_ARRAYS),1)
 ifneq ($(OMNIKIT_EXPERIMENTAL_COMPAT_LIBRARIES),1)

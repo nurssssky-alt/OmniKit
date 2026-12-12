@@ -20,8 +20,8 @@ tablet() { ssh -T "${ssh_options[@]}" ipad "$@"; }
 mobile() { tablet "/var/jb/usr/bin/su mobile -c 'cd $remote && $1'"; }
 # su on the test tablet sometimes exits zero after its child aborts.
 run_checked() {
-    mobile "$1 && echo OMNIKIT_CLIENT_EXITED" > "$work/result"
-    if [[ $(tail -n1 "$work/result") != OMNIKIT_CLIENT_EXITED ]]; then
+    if ! mobile "$1 && echo OMNIKIT_CLIENT_EXITED" > "$work/result" 2>&1 ||
+       [[ $(tail -n1 "$work/result") != OMNIKIT_CLIENT_EXITED ]]; then
         cat "$work/result" >&2
         echo "Client failed: $1" >&2
         return 1
@@ -56,6 +56,12 @@ if ! grep -Fq 'Library not loaded: /System/Library/Frameworks/Symbols.framework/
     exit 1
 fi
 echo 'PASS: missing Symbols stops the control before main'
+run_checked ./context-lookup | tee "$work/context"
+grep -Fxq 'PASS: both context lookups keep their native and packaged providers' "$work/context"
+grep -Fxq 'PASS: primitive, concrete generic, optional and invalid metadata lookups match' "$work/context"
+run_checked ./opaque-lookup | tee "$work/opaque"
+grep -Fxq 'PASS: opaque and protocol lookups keep their native and packaged providers' "$work/opaque"
+grep -Fxq 'PASS: opaque metadata and state match' "$work/opaque"
 run_checked "DYLD_FRAMEWORK_PATH=$remote ./effects" > "$work/observed"
 diff -u "$clients/native.txt" "$work/observed"
 grep -Fxq 'PASS: effects client' "$work/observed"
@@ -69,6 +75,7 @@ if (( ${#options[@]} )); then
     run_checked ./arrays | tee "$work/ordinary"
     grep -Fxq 'PASS: String Int object empty and copy-on-write bridge cases' "$work/ordinary"
     run_checked ./stress | tee "$work/stressed"
+    grep -Fxq 'PASS: native conditional and unconditional NSArray bridges' "$work/stressed"
     grep -Fxq 'PASS: concurrent reads, copies, slices, round trips and object lifetime' "$work/stressed"
     run_checked "DYLD_FRAMEWORK_PATH=$remote ./combined" | tee "$work/integrated"
     grep -Fxq 'PASS: static array, Symbols and SwiftUI together' "$work/integrated"

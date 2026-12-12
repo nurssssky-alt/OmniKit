@@ -23,24 +23,31 @@ dpkg-deb -x "$1" "$work/package"
 libs="$work/package/var/jb/Library/OmniKit"
 symbols="$libs/libOmniKitSymbols.dylib"
 ui="$libs/libOmniKitSwiftUI.dylib"
-clang -target arm64-apple-ios16.0 -isysroot "$sdk" -c "$here/../swift-metadata-probe/adapter.c" -o "$work/metadata.o"
+metadata="$libs/libOmniKitSwiftMetadata.dylib"
+metadata_exports="$here/../../../Tweaks/Compatibility/SwiftCore/Metadata/exports.txt"
+sed 's/2$//' "$metadata_exports" > "$work/native-lookups"
+llvm-nm -m -u "$metadata" > "$work/metadata.bindings"
+awk '/\(undefined\) external .* \(from libswiftCore\)/ {print $3}' \
+    "$work/metadata.bindings" | sort > "$work/metadata-imports"
+diff -u "$work/native-lookups" "$work/metadata-imports"
 
 check_platform() {
+    local minimum=${2:-18.0}
     llvm-objdump --macho --arch=arm64 --private-headers "$1" > "$work/platform"
     if ! grep -Eq '^ +platform ios$' "$work/platform" ||
-       ! grep -Eq '^ +minos 18\.0$' "$work/platform" ||
+       ! awk -v target="$minimum" '$1=="minos" && $2==target {found=1} END {exit !found}' "$work/platform" ||
        ! grep -Eq '^ +sdk 18\.5$' "$work/platform"; then
-        echo "Expected arm64 iOS 18.0 built with SDK 18.5: $1" >&2
+        echo "Expected arm64 iOS $minimum built with SDK 18.5: $1" >&2
         exit 1
     fi
 }
 
 link_client() {
-    local name=$1
-    shift
+    local name=$1 minimum=$2
+    shift 2
     local object="$clients/$name.o"
     local markers=()
-    check_platform "$object"
+    check_platform "$object" "$minimum"
     llvm-nm -uj "$object" | sort -u > "$work/imports"
     diff -u "$clients/$name.imports" "$work/imports"
     # Optional autolink markers from newer SDK overlays may remain weak.
@@ -49,13 +56,25 @@ link_client() {
     while read -r marker; do
         markers+=(-U "$marker")
     done < <(awk '/\(undefined\) weak external __swift_FORCE_LOAD_/{print $4}' "$work/$name.undefined")
-    ld64.lld -arch arm64 -platform_version ios 18.0 18.5 -syslibroot "$sdk" \
-        -L"$sdk/usr/lib/swift" -ignore_auto_link "$@" -lswiftCore -lswiftDarwin -lSystem -lobjc \
+    # Keep available runtime functions in the system library. Only the absent
+    # metadata entry points should need the separately packaged dependency.
+    ld64.lld -arch arm64 -platform_version ios "$minimum" 18.5 -syslibroot "$sdk" \
+        -L"$sdk/usr/lib/swift" -ignore_auto_link "$@" -lswiftCore "$metadata" -lswiftDarwin -lSystem -lobjc \
         -framework Foundation -lswiftFoundation -rpath @executable_path "${markers[@]}" \
-        "$object" "$work/metadata.o" -o "$work/$name"
+        "$object" -o "$work/$name"
     ldid -S "$work/$name"
-    check_platform "$work/$name"
+    check_platform "$work/$name" "$minimum"
     llvm-nm -m -u "$work/$name" > "$work/$name.bindings"
+    grep -Fxq '_swift_getTypeByMangledNameInContext2' "$work/imports"
+    comm -12 "$metadata_exports" "$work/imports" > "$work/required-metadata"
+    awk '/\(undefined\) external .* \(from libOmniKitSwiftMetadata\)/ {print $3}' \
+        "$work/$name.bindings" | sort > "$work/client-metadata"
+    diff -u "$work/required-metadata" "$work/client-metadata"
+    llvm-nm -jU "$work/$name" | sort -u > "$work/defined"
+    if grep -Fxf "$metadata_exports" "$work/defined"; then
+        echo "$name contains a test-only runtime definition" >&2
+        exit 1
+    fi
     awk '/\(dynamically looked up\)/ && !/weak external __swift_FORCE_LOAD_/ {
         print "Unexpected dynamic lookup:", $0
         failed = 1
@@ -66,8 +85,8 @@ link_client() {
     diff -u "$work/symbol-refs" "$work/symbol-bindings"
 }
 
-link_client effects "$symbols"
-link_client transition "$symbols" "$ui" -framework SwiftUI
+link_client effects 18.0 "$symbols"
+link_client transition 18.0 "$symbols" "$ui" -framework SwiftUI
 awk '/^_\$s7Symbols/ { print }' "$here/expected-symbols.txt" "$here/claude.txt" "$here/claude-widget.txt" \
     | sort -u > "$work/required"
 awk '/\(undefined\) external .* \(from Symbols\)/ {print $3}' "$work/effects.bindings" | sort -u > "$work/bound"
@@ -90,7 +109,7 @@ link_layout() {
     ldid -S "$work/$name"
 }
 
-binaries=("$work/effects" "$work/transition" "$ui")
+binaries=("$work/effects" "$work/transition" "$ui" "$metadata")
 if (( ${#options[@]} )); then
     storage="$libs/libOmniKitStaticArrays.dylib"
     clang -Wall -Wextra -Werror -target arm64-apple-ios16.0 -isysroot "$sdk" \
@@ -100,9 +119,9 @@ if (( ${#options[@]} )); then
     link_layout storage-layout "$storage"
     binaries+=("$storage" "$work/control-layout" "$work/storage-layout")
     for client in arrays stress; do
-        link_client "$client" "$storage" -lswiftDispatch -lswiftObjectiveC -lswiftCoreFoundation
+        link_client "$client" 18.0 "$storage" -lswiftDispatch -lswiftObjectiveC -lswiftCoreFoundation
     done
-    link_client combined "$storage" "$symbols" "$ui" -framework SwiftUI
+    link_client combined 18.0 "$storage" "$symbols" "$ui" -framework SwiftUI
     grep -q 'ContentTransitionV12symbolEffect_.*(from libOmniKitSwiftUI)' "$work/combined.bindings"
     for client in arrays stress combined; do
         llvm-objdump --macho --reloc "$clients/$client.o" > "$work/relocations"
@@ -123,4 +142,5 @@ mkdir -- "$destination"
 mkdir "$destination/Symbols.framework"
 cp "$symbols" "$destination/Symbols.framework/Symbols"
 cp "${binaries[@]}" "$destination/"
+bash "$here/../swift-metadata-probe/link-packaged.sh" "$metadata" "$destination"
 echo 'PASS: arm64 SDK clients linked with the expected providers'

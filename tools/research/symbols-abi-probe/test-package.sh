@@ -63,6 +63,17 @@ for client in sora claude claude-widget; do
     fi
 done
 if [ "$#" -eq 2 ]; then
+    extract_library libOmniKitSwiftMetadata.dylib
+    metadata="$work/libOmniKitSwiftMetadata.dylib"
+    objdump --macho --arch=arm64 --dylib-id "$metadata" > "$work/metadata-id"
+    grep -Fxq '@rpath/libOmniKitSwiftMetadata.dylib' "$work/metadata-id"
+    objdump --macho --arch=arm64 --exports-trie "$metadata" > "$work/metadata-trie"
+    awk '/^0x/ {print $2}' "$work/metadata-trie" | sort > "$work/metadata-exports"
+    diff -u "$here/../../../Tweaks/Compatibility/SwiftCore/Metadata/exports.txt" "$work/metadata-exports"
+    objdump --macho --arch=arm64 --dylibs-used "$metadata" > "$work/metadata-deps"
+    grep -Eq '^[[:space:]]+/usr/lib/swift/libswiftCore\.dylib ' "$work/metadata-deps"
+    echo 'PASS: separate metadata library exports five lookups and depends on system Core'
+
     extract_library libOmniKitSwiftUI.dylib
     objdump --macho --arch=arm64 --dylib-id "$work/libOmniKitSwiftUI.dylib" > "$work/ui-id"
     grep -Fxq '@rpath/libOmniKitSwiftUI.dylib' "$work/ui-id"
