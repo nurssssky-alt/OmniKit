@@ -34,6 +34,7 @@ jobs:
           if-no-files-found: error
           path: |
             ${{ runner.temp }}/clients/*.o
+            ${{ runner.temp }}/clients/*.system
             ${{ runner.temp }}/clients/*.imports
             ${{ runner.temp }}/clients/*.platform
             ${{ runner.temp }}/clients/native.txt

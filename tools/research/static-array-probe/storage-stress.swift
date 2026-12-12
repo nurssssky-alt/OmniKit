@@ -52,6 +52,23 @@ func checkCopies() {
 }
 
 @inline(never)
+func checkReverseBridges() {
+    let original = names()
+    let snapshot = original as NSArray
+    var converted: [String]?
+    precondition([String]._conditionallyBridgeFromObjectiveC(snapshot, result: &converted))
+    precondition(converted == original)
+    precondition([String]._unconditionallyBridgeFromObjectiveC(snapshot) == original)
+    precondition([String]._unconditionallyBridgeFromObjectiveC(nil).isEmpty)
+
+    // The failed conversion must clear a previously populated result.
+    let mixed = NSArray(objects: "valid" as NSString, NSNumber(value: 42))
+    precondition(![String]._conditionallyBridgeFromObjectiveC(mixed, result: &converted))
+    precondition(converted == nil)
+    print("PASS: native conditional and unconditional NSArray bridges")
+}
+
+@inline(never)
 func checkObjectLifetime() {
     weak var tracked: NSObject?
     autoreleasepool {
@@ -71,5 +88,6 @@ func checkObjectLifetime() {
 
 checkConcurrentReads()
 checkCopies()
+checkReverseBridges()
 checkObjectLifetime()
 print("PASS: concurrent reads, copies, slices, round trips and object lifetime")

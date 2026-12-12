@@ -12,22 +12,42 @@ esac
 xcrun swiftc --version
 xcrun --sdk iphoneos --show-sdk-version
 compile_client() {
-    local source=$1 name=$2
-    shift 2
-    xcrun swiftc -sdk "$sdk" -target arm64-apple-ios18.0 -O -module-name "$name" \
+    local source=$1 name=$2 minimum=$3
+    shift 3
+    xcrun swiftc -sdk "$sdk" -target "arm64-apple-ios$minimum" -O -module-name "$name" \
         -emit-object "$source" "$@" -o "$out/$name.o"
     xcrun vtool -show-build "$out/$name.o" > "$out/$name.platform"
     grep -q 'platform IOS' "$out/$name.platform"
-    grep -q 'minos 18.0' "$out/$name.platform"
+    grep -Fq "minos $minimum" "$out/$name.platform"
     xcrun nm -uj "$out/$name.o" | LC_ALL=C sort -u > "$out/$name.imports"
 }
 
-compile_client "$here/effects.swift" effects
-compile_client "$here/transition.swift" transition
-compile_client "$here/../static-array-probe/materializing-cases.swift" arrays
-compile_client "$here/../static-array-probe/storage-stress.swift" stress
-compile_client "$here/variable-color-contract.swift" combined -DCOMBINED
+compile_client "$here/effects.swift" effects 18.0
+compile_client "$here/transition.swift" transition 18.0
+compile_client "$here/../static-array-probe/storage-stress.swift" stress 18.0
+compile_client "$here/variable-color-contract.swift" combined 18.0 -DCOMBINED
 export LC_ALL=C
+
+# Preserve the actual Apple-linked controls alongside the objects used on Linux.
+# Keep the 18.0 object identical between the system and compatibility links.
+for major in 16 17 18; do
+    name=arrays$major
+    if [ "$major" = 18 ]; then name=arrays; fi
+    compile_client "$here/../static-array-probe/materializing-cases.swift" "$name" "$major.0"
+    xcrun swiftc -sdk "$sdk" -target "arm64-apple-ios$major.0" \
+        "$out/$name.o" -o "$out/$name.system"
+    xcrun nm -m -u "$out/$name.system" > "$out/$name.system-bindings"
+    grep -E '(StaticArrayStorageCN|swift_getTypeByMangledNameInContext2?) .*libswiftCore' \
+        "$out/$name.system-bindings"
+done
+grep -Fx '_swift_getTypeByMangledNameInContext' "$out/arrays16.imports"
+grep -Fx '_swift_getTypeByMangledNameInContext2' "$out/arrays17.imports"
+if grep -Fq '_$ss20__StaticArrayStorageCN' "$out/arrays16.imports" "$out/arrays17.imports"; then
+    echo 'Unexpected static array metadata before iOS 18' >&2
+    exit 1
+fi
+grep -F '_$sSa10FoundationE34_conditionallyBridgeFromObjectiveC_' "$out/stress.imports"
+grep -F '_$sSa10FoundationE36_unconditionallyBridgeFromObjectiveC' "$out/stress.imports"
 awk '/^_\$s7Symbols/ { print }' "$here/expected-symbols.txt" "$here/claude.txt" "$here/claude-widget.txt" \
     | sort -u > "$out/required.txt"
 comm -23 "$out/required.txt" "$out/effects.imports" > "$out/missing.txt"
