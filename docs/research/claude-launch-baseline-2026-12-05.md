@@ -16,6 +16,13 @@ The extended array client passed conditional and unconditional Foundation
 bridge checks. These results do not prove compatibility for arbitrary values
 or redirect existing application imports.
 
+The same array source was compiled and linked by Xcode using the iOS 18.5
+SDK with three deployment targets. After signing temporary copies of these
+owned clients for the test device, the iOS 16 target passed. The iOS 17 and
+18 targets both exited in dyld with
+`swift_getTypeByMangledNameInContext2` missing from system SwiftCore. The
+test does not establish the order of all other missing symbols.
+
 A subsequent `uiopen --bundleid` request for Claude 1.261204.19 produced a
 new foreground crash report with DYLD code 1 and missing Symbols.framework.
 The installed OmniKit version was `0.0.1-34+debug`. This was a programmatic
