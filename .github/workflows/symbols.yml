@@ -1,0 +1,28 @@
+name: Symbols ABI
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/symbols.yml'
+      - 'Tweaks/Compatibility/Symbols/**'
+      - 'tools/research/symbols-abi-probe/**'
+  pull_request:
+    paths:
+      - '.github/workflows/symbols.yml'
+      - 'Tweaks/Compatibility/Symbols/**'
+      - 'tools/research/symbols-abi-probe/**'
+
+permissions:
+  contents: read
+
+jobs:
+  check-exports:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build arm64 iOS adapter and verify exports
+        run: |
+          xcodebuild -version
+          SDK="$(xcrun --sdk iphoneos --show-sdk-path)" sh tools/research/symbols-abi-probe/test-build.sh
