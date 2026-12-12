@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
-here=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
-root=$(CDPATH= cd -- "$here/../../.." && pwd)
+here=$(CDPATH='' cd -- "$(dirname "$0")" && pwd)
+root=$(CDPATH='' cd -- "$here/../../.." && pwd)
 work=$(mktemp -d)
 trap 'rm -r "$work"' EXIT
 

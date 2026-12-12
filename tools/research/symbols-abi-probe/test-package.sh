@@ -7,7 +7,7 @@ if [ "${1:-}" = --static-arrays ]; then
 fi
 [ "$#" -ge 1 ] && [ "$#" -le 2 ] || { echo "Usage: $0 [--static-arrays] package.deb [sdk-clients-directory]" >&2; exit 2; }
 
-here=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
+here=$(CDPATH='' cd -- "$(dirname "$0")" && pwd)
 export LC_ALL=C
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT

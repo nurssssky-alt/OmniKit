@@ -56,7 +56,7 @@ jobs:
       - name: Set up Theos, Swift 5.8 and the iOS 16.5 SDK
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y --no-install-recommends fakeroot libplist-utils libncurses6 libtinfo6 libxml2 llvm lld
+          sudo apt-get install -y --no-install-recommends fakeroot libplist-utils libncurses6 libtinfo6 libxml2 clang-18 llvm-18 lld-18
           export THEOS="$RUNNER_TEMP/theos"
           printf 'THEOS=%s\n' "$THEOS" >> "$GITHUB_ENV"
           git init "$THEOS"
@@ -87,15 +87,17 @@ jobs:
           "$driver/swiftc" --version
       - name: Build the experimental compatibility libraries package
         run: |
-          make -j2 package OMNIKIT_EXPERIMENTAL_COMPAT_LIBRARIES=1 \
+          make -j2 package ARCHS=arm64 OMNIKIT_EXPERIMENTAL_COMPAT_LIBRARIES=1 \
             OMNIKIT_EXPERIMENTAL_STATIC_ARRAYS="$STATIC_ARRAYS" \
             _THEOS_TARGET_SWIFT_RESOURCE_DIR="$THEOS/toolchain/linux/iphone/lib/swift"
-      - name: Verify compatibility exports in the package
+      - name: Verify exports and link the arm64 SDK clients
         run: |
+          export PATH="/usr/lib/llvm-18/bin:$PATH:$THEOS/toolchain/linux/iphone/bin"
           options=()
           if [[ $STATIC_ARRAYS == 1 ]]; then options+=(--static-arrays); fi
           package=$(cat .theos/last_package)
-          sh tools/research/symbols-abi-probe/test-package.sh "${options[@]}" "$package" "$RUNNER_TEMP/clients"
+          bash tools/research/symbols-abi-probe/link-sdk-clients.sh "${options[@]}" \
+            "$package" "$RUNNER_TEMP/clients" "$RUNNER_TEMP/linked"
           sha256sum "$package"
       - uses: actions/upload-artifact@v4
         with:
