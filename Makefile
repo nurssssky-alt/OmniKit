@@ -26,6 +26,6 @@ after-stage::
 	cp Tweaks/Compatibility/Observation/LICENSE.txt "$(THEOS_STAGING_DIR)/Library/OmniKit/Licenses/Swift-LICENSE.txt"
 endif
 ifeq ($(OMNIKIT_EXPERIMENTAL_COMPAT_LIBRARIES),1)
-SUBPROJECTS += Tweaks/Compatibility/Synchronization
+SUBPROJECTS += Tweaks/Compatibility/Synchronization Tweaks/Compatibility/SwiftUI
 endif
 include $(THEOS_MAKE_PATH)/aggregate.mk

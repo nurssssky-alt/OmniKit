@@ -34,6 +34,7 @@ jobs:
             ${{ runner.temp }}/clients/simulator.txt
   check-exports:
     if: ${{ !inputs.clients_only }}
+    needs: sdk-clients
     runs-on: macos-15
     timeout-minutes: 30
     env:
@@ -41,6 +42,10 @@ jobs:
       SDK_REVISION: 0222fd5413cf4b9af096f37b4621afa2688572f7
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: sdk-clients
+          path: ${{ runner.temp }}/clients
       - name: Set up Theos and the iOS 16.5 SDK
         run: |
           xcodebuild -version
@@ -62,6 +67,6 @@ jobs:
       - name: Build the experimental compatibility libraries package
         run: gmake -j2 package OMNIKIT_EXPERIMENTAL_COMPAT_LIBRARIES=1
       - name: Verify Symbols exports in the package
-        run: sh tools/research/symbols-abi-probe/test-package.sh "$(cat .theos/last_package)"
-      - name: Compare native and adapter variable color behavior
+        run: sh tools/research/symbols-abi-probe/test-package.sh "$(cat .theos/last_package)" "$RUNNER_TEMP/clients"
+      - name: Compare native and adapter effect behavior
         run: sh tools/research/symbols-abi-probe/test-variable-color-host.sh
