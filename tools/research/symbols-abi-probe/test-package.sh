@@ -68,6 +68,9 @@ if [ "$#" -eq 2 ]; then
     grep -Fxq '@rpath/libOmniKitSwiftUI.dylib' "$work/ui-id"
     objdump --macho --arch=arm64 --exports-trie "$work/libOmniKitSwiftUI.dylib" > "$work/ui-trie"
     awk '/^_\$s7Symbols/ {print}' "$2/effects.imports" "$2/transition.imports" > "$work/sdk"
+    if [ "$arrays" = 1 ]; then
+        awk '/^_\$s7Symbols/ {print}' "$2/combined.imports" >> "$work/sdk"
+    fi
     sort -u "$work/sdk" > "$work/sdk-symbols"
     test -s "$work/sdk-symbols"
     comm -23 "$work/sdk-symbols" "$work/exports" > "$work/missing"
@@ -90,7 +93,7 @@ if [ "$arrays" = 1 ]; then
     awk '/^0x/ { print $2 }' "$work/storage-trie" | sort > "$work/storage-exports"
     diff -u "$here/../../../Tweaks/Compatibility/SwiftCore/exports.txt" "$work/storage-exports"
     if [ "$#" -eq 2 ]; then
-        for client in arrays stress; do
+        for client in arrays stress combined; do
             comm -23 "$work/storage-exports" "$2/$client.imports" > "$work/missing"
             if [ -s "$work/missing" ]; then
                 echo "Missing expected imports from $client" >&2

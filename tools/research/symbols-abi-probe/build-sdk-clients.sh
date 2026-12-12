@@ -13,8 +13,9 @@ xcrun swiftc --version
 xcrun --sdk iphoneos --show-sdk-version
 compile_client() {
     local source=$1 name=$2
+    shift 2
     xcrun swiftc -sdk "$sdk" -target arm64-apple-ios18.0 -O -module-name "$name" \
-        -emit-object "$source" -o "$out/$name.o"
+        -emit-object "$source" "$@" -o "$out/$name.o"
     xcrun vtool -show-build "$out/$name.o" > "$out/$name.platform"
     grep -q 'platform IOS' "$out/$name.platform"
     grep -q 'minos 18.0' "$out/$name.platform"
@@ -25,6 +26,7 @@ compile_client "$here/effects.swift" effects
 compile_client "$here/transition.swift" transition
 compile_client "$here/../static-array-probe/materializing-cases.swift" arrays
 compile_client "$here/../static-array-probe/storage-stress.swift" stress
+compile_client "$here/variable-color-contract.swift" combined -DCOMBINED
 export LC_ALL=C
 awk '/^_\$s7Symbols/ { print }' "$here/expected-symbols.txt" "$here/claude.txt" "$here/claude-widget.txt" \
     | sort -u > "$out/required.txt"
@@ -35,10 +37,12 @@ if [ -s "$out/missing.txt" ]; then
     exit 1
 fi
 grep -F '_$s7SwiftUI17ContentTransitionV12symbolEffect_' "$out/transition.imports"
-for client in arrays stress; do
+for client in arrays stress combined; do
     grep -Fx '_$ss20__StaticArrayStorageCN' "$out/$client.imports"
     grep -Fx '_$sSa10FoundationE19_bridgeToObjectiveCSo7NSArrayCyF' "$out/$client.imports"
 done
+grep -F '_$s7SwiftUI17ContentTransitionV12symbolEffect_' "$out/combined.imports"
+grep -F '_$s7Symbols25VariableColorSymbolEffect' "$out/combined.imports"
 
 # Record the same public behavior on Apple's native implementation.
 xcrun swiftc -O -target arm64-apple-macos15.0 "$here/effects.swift" -o "$out/native"

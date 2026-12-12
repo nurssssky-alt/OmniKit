@@ -1,4 +1,8 @@
 import Symbols
+#if COMBINED
+import Foundation
+import SwiftUI
+#endif
 
 let base = VariableColorSymbolEffect.variableColor
 let iterations = [base, base.iterative, base.cumulative]
@@ -21,3 +25,30 @@ for left in values {
     }
 }
 print("PASS: variable color value semantics")
+
+#if COMBINED
+// Drive all three adapters from a single optimized SDK client.
+@inline(never)
+func names() -> [String] {
+    ["automatic", "replace", "magic"]
+}
+
+@inline(never)
+func transition(_ name: String) -> ContentTransition {
+    let options = SymbolEffectOptions.repeat(.continuous).speed(2)
+    switch name {
+    case "automatic": return .symbolEffect(AutomaticSymbolEffect.automatic, options: options)
+    case "replace": return .symbolEffect(ReplaceSymbolEffect.upUp.wholeSymbol, options: options)
+    case "magic": return .symbolEffect(ReplaceSymbolEffect.replace.magic(fallback: .downUp), options: options)
+    default: fatalError("Unknown name")
+    }
+}
+
+let labels = names() as NSArray
+precondition(labels.count == 3)
+for index in 0..<labels.count {
+    let result = transition(labels[index] as! String)
+    precondition(result == (index == 0 ? .identity : .opacity))
+}
+print("PASS: static array, Symbols and SwiftUI together")
+#endif

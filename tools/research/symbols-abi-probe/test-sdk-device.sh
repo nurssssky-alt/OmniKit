@@ -98,6 +98,10 @@ if (( ${#options[@]} )); then
     extra_files+=("$storage" "$work/control-layout" "$work/storage-layout")
     for client in arrays stress; do
         link_client "$client" "$storage" -lswiftDispatch -lswiftObjectiveC -lswiftCoreFoundation
+    done
+    link_client combined "$storage" "$symbols" "$ui" -framework SwiftUI
+    grep -q 'ContentTransitionV12symbolEffect_.*(from libOmniKitSwiftUI)' "$work/combined.bindings"
+    for client in arrays stress combined; do
         awk '/\(undefined\) external .* \(from libOmniKitStaticArrays\)/ {print $3}' \
             "$work/$client.bindings" | sort -u > "$work/array-bindings"
         diff -u "$here/../../../Tweaks/Compatibility/SwiftCore/exports.txt" "$work/array-bindings"
@@ -139,4 +143,6 @@ if (( ${#options[@]} )); then
     grep -Fxq 'PASS: String Int object empty and copy-on-write bridge cases' "$work/ordinary"
     run_checked ./stress | tee "$work/stressed"
     grep -Fxq 'PASS: concurrent reads, copies, slices, round trips and object lifetime' "$work/stressed"
+    run_checked "DYLD_FRAMEWORK_PATH=$remote ./combined" | tee "$work/integrated"
+    grep -Fxq 'PASS: static array, Symbols and SwiftUI together' "$work/integrated"
 fi

@@ -7,6 +7,10 @@ on:
         description: Build only the SDK reference clients for local package tests
         type: boolean
         default: false
+      static_arrays:
+        description: Include the arm64 static storage experiment for explicitly linked clients
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -42,6 +46,7 @@ jobs:
     env:
       THEOS_REVISION: 8167f59de02fd32cf45b16bfcb1330dfa5c9974c
       SDK_REVISION: 0222fd5413cf4b9af096f37b4621afa2688572f7
+      STATIC_ARRAYS: ${{ inputs.static_arrays && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -83,9 +88,15 @@ jobs:
       - name: Build the experimental compatibility libraries package
         run: |
           make -j2 package OMNIKIT_EXPERIMENTAL_COMPAT_LIBRARIES=1 \
+            OMNIKIT_EXPERIMENTAL_STATIC_ARRAYS="$STATIC_ARRAYS" \
             _THEOS_TARGET_SWIFT_RESOURCE_DIR="$THEOS/toolchain/linux/iphone/lib/swift"
-      - name: Verify Symbols exports in the package
-        run: sh tools/research/symbols-abi-probe/test-package.sh "$(cat .theos/last_package)" "$RUNNER_TEMP/clients"
+      - name: Verify compatibility exports in the package
+        run: |
+          options=()
+          if [[ $STATIC_ARRAYS == 1 ]]; then options+=(--static-arrays); fi
+          package=$(cat .theos/last_package)
+          sh tools/research/symbols-abi-probe/test-package.sh "${options[@]}" "$package" "$RUNNER_TEMP/clients"
+          sha256sum "$package"
       - uses: actions/upload-artifact@v4
         with:
           name: compatibility-libraries
