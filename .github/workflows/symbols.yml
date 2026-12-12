@@ -26,3 +26,5 @@ jobs:
         run: |
           xcodebuild -version
           SDK="$(xcrun --sdk iphoneos --show-sdk-path)" sh tools/research/symbols-abi-probe/test-build.sh
+      - name: Compare native and adapter variable color behavior
+        run: sh tools/research/symbols-abi-probe/test-variable-color-host.sh
