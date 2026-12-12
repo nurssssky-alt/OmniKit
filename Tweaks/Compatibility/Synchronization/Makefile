@@ -5,7 +5,9 @@ libswiftSynchronization_INSTALL_PATH = /Library/OmniKit
 libswiftSynchronization_LDFLAGS = -Wl,-install_name,/usr/lib/swift/libswiftSynchronization.dylib
 
 OMNIKIT_SWIFT_VERSION_MAJOR := $(shell $(TARGET_SWIFTC) --version 2>/dev/null | sed -nE '1s/.*version ([0-9]+)\..*/\1/p')
-ifneq ($(shell test "$(OMNIKIT_SWIFT_VERSION_MAJOR)" -ge 6 2>/dev/null && echo yes),)
+OMNIKIT_IOS_SDK_VERSION_MAJOR := $(firstword $(subst ., ,$(_THEOS_TARGET_SDK_VERSION)))
+# BitwiseCopyable and Int128 require the newer Swift standard library in the SDK.
+ifneq ($(shell test "$(OMNIKIT_SWIFT_VERSION_MAJOR)" -ge 6 2>/dev/null && test "$(OMNIKIT_IOS_SDK_VERSION_MAJOR)" -ge 18 2>/dev/null && echo yes),)
 libswiftSynchronization_FILES = Sources/Metadata.swift
 libswiftSynchronization_SWIFTFLAGS = -module-name Synchronization -enable-library-evolution -enable-experimental-feature RawLayout -enable-experimental-feature StaticExclusiveOnly
 else
