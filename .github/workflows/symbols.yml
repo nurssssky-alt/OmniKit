@@ -2,12 +2,37 @@ name: Symbols ABI
 
 on:
   workflow_dispatch:
+    inputs:
+      clients_only:
+        description: Build only the SDK reference clients for local package tests
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
+  sdk-clients:
+    runs-on: macos-15
+    timeout-minutes: 10
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile arm64 clients against Apple's iOS 18 SDK
+        run: bash tools/research/symbols-abi-probe/build-sdk-clients.sh "$RUNNER_TEMP/clients"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdk-clients
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/clients/*.o
+            ${{ runner.temp }}/clients/*.imports
+            ${{ runner.temp }}/clients/*.platform
+            ${{ runner.temp }}/clients/native.txt
   check-exports:
+    if: ${{ !inputs.clients_only }}
     runs-on: macos-15
     timeout-minutes: 30
     env:
