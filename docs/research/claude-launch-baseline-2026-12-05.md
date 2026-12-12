@@ -1,5 +1,26 @@
 # Claude launch baseline, 2026-12-05
 
+## Packaged metadata control, 2026-12-12
+
+The arm64 libraries-only package `0.0.1-19+debug` with SHA-256
+`bf1eacb6a9974b232337de819e2d63529371f49b31379d6780c898e6988a8bf7`
+was extracted to a temporary directory for owned client tests on iPad6,4
+running iPadOS 16.7.16. No package was installed. Five SDK clients passed
+after linking the separate metadata library instead of embedding the
+research helper in their executables. Additional tests checked all five
+new entry points against the older runtime providers and compared selected
+metadata and conformance results. These controls cover only the explicitly
+linked clients and tested inputs.
+
+The extended array client passed conditional and unconditional Foundation
+bridge checks. These results do not prove compatibility for arbitrary values
+or redirect existing application imports.
+
+A subsequent `uiopen --bundleid` request for Claude 1.261204.19 produced a
+new foreground crash report with DYLD code 1 and missing Symbols.framework.
+The installed OmniKit version was `0.0.1-34+debug`. This was a programmatic
+launch and did not verify a home-screen tap. SpringBoard retained PID 36655.
+
 ## Device crash report, 2026-12-09
 
 On 2026-12-12, a read-only inspection of the existing device crash report `Claude-2026-12-09-225815.ips` found that Claude `1.261204.19` (build `47469503860`) exited during launch on iPadOS 16.7.16 with `SIGABRT`, DYLD termination code 1, and `Library missing`. The reported missing image is `/System/Library/Frameworks/Symbols.framework/Symbols`; dyld did not find it on disk or in the shared cache. The report lists launchd as parent and says termination occurred at launch. It does not establish whether the user tapped the icon, whether an environment override was present, or what happens after that framework is supplied. The report was read in place and is not included in the repository.
