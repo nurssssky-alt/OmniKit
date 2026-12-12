@@ -28,4 +28,14 @@ endif
 ifeq ($(OMNIKIT_EXPERIMENTAL_COMPAT_LIBRARIES),1)
 SUBPROJECTS += Tweaks/Compatibility/Synchronization Tweaks/Compatibility/SwiftUI
 endif
+ifeq ($(OMNIKIT_EXPERIMENTAL_STATIC_ARRAYS),1)
+ifneq ($(OMNIKIT_EXPERIMENTAL_COMPAT_LIBRARIES),1)
+$(error Static arrays require OMNIKIT_EXPERIMENTAL_COMPAT_LIBRARIES=1)
+endif
+ifeq ($(OMNIKIT_EXPERIMENTAL_EARLY_LAUNCH),1)
+$(error Static arrays are limited to explicitly linked test clients)
+endif
+after-stage::
+	THEOS="$(THEOS)" bash Tweaks/Compatibility/SwiftCore/build-static-arrays.sh "$(THEOS_STAGING_DIR)/Library/OmniKit"
+endif
 include $(THEOS_MAKE_PATH)/aggregate.mk

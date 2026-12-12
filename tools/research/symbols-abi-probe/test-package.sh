@@ -1,6 +1,11 @@
 #!/bin/sh
 set -eu
-[ "$#" -ge 1 ] && [ "$#" -le 2 ] || { echo "Usage: $0 package.deb [sdk-clients-directory]" >&2; exit 2; }
+arrays=0
+if [ "${1:-}" = --static-arrays ]; then
+    arrays=1
+    shift
+fi
+[ "$#" -ge 1 ] && [ "$#" -le 2 ] || { echo "Usage: $0 [--static-arrays] package.deb [sdk-clients-directory]" >&2; exit 2; }
 
 here=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
 export LC_ALL=C
@@ -75,5 +80,25 @@ if [ "$#" -eq 2 ]; then
     awk '$2 ~ /^_\$s7SwiftUI/ {print $2}' "$work/ui-trie" > "$work/ui-exports"
     diff -u "$work/transition" "$work/ui-exports"
     echo 'PASS: SwiftUI adapter exports the SDK transition entry point'
+fi
+if [ "$arrays" = 1 ]; then
+    extract_library libOmniKitStaticArrays.dylib
+    storage="$work/libOmniKitStaticArrays.dylib"
+    objdump --macho --arch=arm64 --dylib-id "$storage" > "$work/storage-id"
+    grep -Fxq '@rpath/libOmniKitStaticArrays.dylib' "$work/storage-id"
+    objdump --macho --arch=arm64 --exports-trie "$storage" > "$work/storage-trie"
+    awk '/^0x/ { print $2 }' "$work/storage-trie" | sort > "$work/storage-exports"
+    diff -u "$here/../../../Tweaks/Compatibility/SwiftCore/exports.txt" "$work/storage-exports"
+    if [ "$#" -eq 2 ]; then
+        for client in arrays stress; do
+            comm -23 "$work/storage-exports" "$2/$client.imports" > "$work/missing"
+            if [ -s "$work/missing" ]; then
+                echo "Missing expected imports from $client" >&2
+                cat "$work/missing" >&2
+                exit 1
+            fi
+        done
+    fi
+    echo 'PASS: static array library exports only the metadata and the Array bridge'
 fi
 exit "$failed"

@@ -7,6 +7,9 @@ for name in normal experimental libraries; do
     case "$name" in normal) package=$1 ;; experimental) package=$2 ;; libraries) package=$3 ;; esac
     dpkg-deb --fsys-tarfile "$package" > "$work/$name.tar"
     tar -tf "$work/$name.tar" > "$work/$name.txt"
+    if grep -Fq 'libOmniKitStaticArrays' "$work/$name.txt"; then
+        echo "FAIL: static arrays found in $name without explicit opt-in"; exit 1
+    fi
     prefs=$(grep -E '^(\./)?var/jb/Library/PreferenceBundles/OmniKitPrefs.bundle/OmniKitPrefs$' "$work/$name.txt")
     tar -xOf "$work/$name.tar" "$prefs" > "$work/$name-prefs"
 done
