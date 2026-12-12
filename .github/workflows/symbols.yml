@@ -31,6 +31,7 @@ jobs:
             ${{ runner.temp }}/clients/*.imports
             ${{ runner.temp }}/clients/*.platform
             ${{ runner.temp }}/clients/native.txt
+            ${{ runner.temp }}/clients/simulator.txt
   check-exports:
     if: ${{ !inputs.clients_only }}
     runs-on: macos-15

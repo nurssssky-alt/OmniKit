@@ -8,6 +8,11 @@ func configuration(_ effect: any SymbolEffect) -> SymbolEffectConfiguration {
 }
 
 @inline(never)
+func boxed(_ value: ReplaceSymbolEffect?) -> Any {
+    value as Any
+}
+
+@inline(never)
 func compare<E: SymbolEffect>(_ label: String, _ left: E, _ right: E) {
     let a = configuration(left)
     let b = configuration(right)
@@ -22,6 +27,7 @@ let base = ReplaceSymbolEffect.replace
 let down = ReplaceSymbolEffect.downUp
 let up = ReplaceSymbolEffect.upUp
 let off = ReplaceSymbolEffect.offUp
+precondition(boxed(down) as? ReplaceSymbolEffect == down)
 compare("default/down", base, down)
 compare("default/up", base, up)
 compare("default/off", base, off)

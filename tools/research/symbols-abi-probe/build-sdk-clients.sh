@@ -24,10 +24,37 @@ compile_client() {
 compile_client "$here/effects.swift" effects
 compile_client "$here/transition.swift" transition
 compile_client "$here/../static-array-probe/materializing-cases.swift" arrays
-grep -F '_$s7Symbols19ReplaceSymbolEffectV5magic8fallback' "$out/effects.imports"
+export LC_ALL=C
+awk '/^_\$s7Symbols/ { print }' "$here/expected-symbols.txt" "$here/claude.txt" "$here/claude-widget.txt" \
+    | sort -u > "$out/required.txt"
+comm -23 "$out/required.txt" "$out/effects.imports" > "$out/missing.txt"
+if [ -s "$out/missing.txt" ]; then
+    echo "Expected imports missing from the SDK client" >&2
+    cat "$out/missing.txt" >&2
+    exit 1
+fi
 grep -F '_$s7SwiftUI17ContentTransitionV12symbolEffect_' "$out/transition.imports"
 grep -F '_$ss20__StaticArrayStorageCN' "$out/arrays.imports"
 
 # Record the same public behavior on Apple's native implementation.
 xcrun swiftc -O -target arm64-apple-macos15.0 "$here/effects.swift" -o "$out/native"
 "$out/native" | tee "$out/native.txt"
+
+# Use an installed iOS 18 simulator when available on the runner.
+device=$(xcrun simctl list devices available --json | python3 -c '
+import json, sys
+devices = json.load(sys.stdin)["devices"]
+print(next((d["udid"] for runtime in sorted(devices, reverse=True)
+            if ".iOS-18-" in runtime for d in devices[runtime]
+            if d["name"].startswith("iPhone")), ""))
+')
+if [ -n "$device" ]; then
+    xcrun swiftc -O -target arm64-apple-ios18.0-simulator -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" \
+        "$here/effects.swift" -o "$out/effects-sim"
+    xcrun simctl bootstatus "$device" -b
+    xcrun simctl spawn "$device" "$out/effects-sim" > "$out/simulator.txt"
+    diff -u "$out/native.txt" "$out/simulator.txt"
+    echo "PASS: native iOS 18 and macOS results agree"
+else
+    echo "No iOS 18 simulator available. Recorded the native macOS reference."
+fi

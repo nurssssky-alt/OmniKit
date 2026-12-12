@@ -2,7 +2,11 @@
 // rendering remains the responsibility of an OS framework that iPadOS 16 lacks.
 
 public struct SymbolEffectConfiguration: Hashable, Sendable {
-    fileprivate var kind: UInt8 = 0
+    fileprivate enum Kind: Hashable, Sendable {
+        case unspecified, variableColor, replace, magicReplace, automatic, wiggle
+    }
+
+    fileprivate var kind: Kind = .unspecified
     fileprivate var iteration: UInt8 = 0
     fileprivate var direction: UInt8 = 0
     fileprivate var inactiveLayers: UInt8 = 0
@@ -13,6 +17,8 @@ public struct SymbolEffectConfiguration: Hashable, Sendable {
 public protocol SymbolEffect: Hashable, Sendable {
     var configuration: SymbolEffectConfiguration { get }
 }
+
+@_marker public protocol ContentTransitionSymbolEffect {}
 
 public struct VariableColorSymbolEffect: SymbolEffect {
     private var iteration: UInt8 = 0
@@ -30,7 +36,7 @@ public struct VariableColorSymbolEffect: SymbolEffect {
 
     public var configuration: SymbolEffectConfiguration {
         var result = SymbolEffectConfiguration()
-        result.kind = 1
+        result.kind = .variableColor
         result.iteration = iteration
         result.direction = direction
         result.inactiveLayers = inactiveLayers
@@ -40,10 +46,14 @@ public struct VariableColorSymbolEffect: SymbolEffect {
 
 public struct WiggleSymbolEffect: SymbolEffect {
     @usableFromInline internal init() {}
-    public var configuration: SymbolEffectConfiguration { .init() }
+    public var configuration: SymbolEffectConfiguration {
+        var result = SymbolEffectConfiguration()
+        result.kind = .wiggle
+        return result
+    }
 }
 
-public struct ReplaceSymbolEffect: SymbolEffect {
+public struct ReplaceSymbolEffect: SymbolEffect, ContentTransitionSymbolEffect {
     private var variant: UInt8 = 0
     private var scope: UInt8 = 0
 
@@ -61,7 +71,7 @@ public struct ReplaceSymbolEffect: SymbolEffect {
 
     public var configuration: SymbolEffectConfiguration {
         var result = SymbolEffectConfiguration()
-        result.kind = 2
+        result.kind = .replace
         result.iteration = variant
         result.direction = scope
         return result
@@ -76,7 +86,7 @@ public struct ReplaceSymbolEffect: SymbolEffect {
         self.scope = scope
     }
 
-    public struct MagicReplace: SymbolEffect {
+    public struct MagicReplace: SymbolEffect, ContentTransitionSymbolEffect {
         private var fallback: ReplaceSymbolEffect
 
         @usableFromInline internal init(fallback: ReplaceSymbolEffect) {
@@ -85,15 +95,19 @@ public struct ReplaceSymbolEffect: SymbolEffect {
 
         public var configuration: SymbolEffectConfiguration {
             var result = fallback.configuration
-            result.kind = 3
+            result.kind = .magicReplace
             return result
         }
     }
 }
 
-public struct AutomaticSymbolEffect: SymbolEffect {
+public struct AutomaticSymbolEffect: SymbolEffect, ContentTransitionSymbolEffect {
     @usableFromInline internal init() {}
-    public var configuration: SymbolEffectConfiguration { .init() }
+    public var configuration: SymbolEffectConfiguration {
+        var result = SymbolEffectConfiguration()
+        result.kind = .automatic
+        return result
+    }
 }
 
 public struct SymbolEffectOptions: Hashable, Sendable {
@@ -103,14 +117,26 @@ public struct SymbolEffectOptions: Hashable, Sendable {
     }
 
     private var speedValue: Double = 1
+    private var repeatsContinuously = false
 
     @usableFromInline internal init() {}
 
     public static var `default`: Self { .init() }
-    public static func speed(_ speed: Double) -> Self { Self(speedValue: speed) }
-    public static func `repeat`(_ behavior: RepeatBehavior) -> Self { .init() }
+    public static func speed(_ speed: Double) -> Self { Self.default.speed(speed) }
+    public static func `repeat`(_ behavior: RepeatBehavior) -> Self { Self.default.repeat(behavior) }
 
-    private init(speedValue: Double) { self.speedValue = speedValue }
+    public func speed(_ speed: Double) -> Self {
+        var result = self
+        result.speedValue = speed
+        return result
+    }
+
+    public func `repeat`(_ behavior: RepeatBehavior) -> Self {
+        // Continuous is the only repeat behavior in the supported import set.
+        var result = self
+        result.repeatsContinuously = true
+        return result
+    }
 }
 
 public extension SymbolEffect where Self == VariableColorSymbolEffect {
