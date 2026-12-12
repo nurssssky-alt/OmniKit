@@ -1,0 +1,20 @@
+# Claude 1.261204.19 (47469503860), arm64
+# Image: Claude
+# UUID: fb40deb4-5f3b-3288-b73d-6167289cf9f6
+# Strong imports from Symbols.framework/Symbols
+_$s7Symbols19ReplaceSymbolEffectV05MagicB0VAA0cD0AAMc
+_$s7Symbols19ReplaceSymbolEffectV05MagicB0VMa
+_$s7Symbols19ReplaceSymbolEffectV05wholeC0ACvg
+_$s7Symbols19ReplaceSymbolEffectV4upUpACvgZ
+_$s7Symbols19ReplaceSymbolEffectV5magic8fallbackAC05MagicB0VAC_tF
+_$s7Symbols19ReplaceSymbolEffectV5offUpACvgZ
+_$s7Symbols19ReplaceSymbolEffectV6downUpACvgZ
+_$s7Symbols19ReplaceSymbolEffectVAA0cD0AAMc
+_$s7Symbols19ReplaceSymbolEffectVACycfC
+_$s7Symbols19ReplaceSymbolEffectVMa
+_$s7Symbols19ReplaceSymbolEffectVMn
+_$s7Symbols19SymbolEffectOptionsV7defaultACvgZ
+_$s7Symbols19SymbolEffectOptionsVMa
+_$s7Symbols21AutomaticSymbolEffectVAA0cD0AAMc
+_$s7Symbols21AutomaticSymbolEffectVACycfC
+_$s7Symbols21AutomaticSymbolEffectVMa

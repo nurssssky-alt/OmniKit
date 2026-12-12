@@ -9,12 +9,32 @@ permissions:
 jobs:
   check-exports:
     runs-on: macos-15
-    timeout-minutes: 10
+    timeout-minutes: 30
+    env:
+      THEOS: ${{ runner.temp }}/theos
+      THEOS_REVISION: 8167f59de02fd32cf45b16bfcb1330dfa5c9974c
+      SDK_REVISION: 0222fd5413cf4b9af096f37b4621afa2688572f7
     steps:
       - uses: actions/checkout@v4
-      - name: Build arm64 iOS adapter and verify exports
+      - name: Set up Theos and the iOS 16.5 SDK
         run: |
           xcodebuild -version
-          SDK="$(xcrun --sdk iphoneos --show-sdk-path)" sh tools/research/symbols-abi-probe/test-build.sh
+          brew install dpkg ldid make xz
+          git init "$THEOS"
+          git -C "$THEOS" fetch --depth=1 https://github.com/theos/theos.git "$THEOS_REVISION"
+          git -C "$THEOS" checkout --detach FETCH_HEAD
+          git -C "$THEOS" submodule update --init --recursive --depth=1
+
+          sdk_repo="$RUNNER_TEMP/theos-sdks"
+          git init "$sdk_repo"
+          git -C "$sdk_repo" remote add origin https://github.com/theos/sdks.git
+          git -C "$sdk_repo" sparse-checkout set iPhoneOS16.5.sdk
+          git -C "$sdk_repo" fetch --depth=1 --filter=blob:none origin "$SDK_REVISION"
+          git -C "$sdk_repo" checkout --detach FETCH_HEAD
+          mv "$sdk_repo/iPhoneOS16.5.sdk" "$THEOS/sdks/"
+      - name: Build the experimental compatibility libraries package
+        run: gmake -j2 package OMNIKIT_EXPERIMENTAL_COMPAT_LIBRARIES=1
+      - name: Verify Symbols exports in the package
+        run: sh tools/research/symbols-abi-probe/test-package.sh "$(cat .theos/last_package)"
       - name: Compare native and adapter variable color behavior
         run: sh tools/research/symbols-abi-probe/test-variable-color-host.sh
