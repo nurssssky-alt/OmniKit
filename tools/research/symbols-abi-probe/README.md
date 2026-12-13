@@ -72,3 +72,25 @@ main with missing Symbols. The client linked to
 identical to `native.txt` without setting loader variables. These are
 command-line clients launched as mobile. This checks build-time linkage
 only and leaves existing applications and installed packages unchanged.
+
+### Repeat a device run without rebuilding
+
+Keep the output directory from `link-sdk-clients.sh` including
+`clients.sha256`. For a stage generated with static arrays, run
+
+```sh
+bash tools/research/symbols-abi-probe/test-sdk-device.sh --prebuilt --static-arrays "$stage" "$work/sdk-clients"
+```
+
+Omit `--static-arrays` for the two-client stage. This mode only needs
+`native.txt` from the SDK clients directory. It copies the owned clients
+and dependencies, checks hashes before transfer, then compares device
+hashes before, between and after the two launches. It never links or signs.
+Each client must report missing system Symbols on the first launch.
+The second uses the existing process-local framework search setting.
+
+On 2026-12-13, iPad6,4 (16.7.16) passed twice with the same frozen
+effects, transition and combined executables from the SDK objects and
+package above. The two-client stage also passed. This covers command-line
+clients that honor the launch setting and already have the other required
+adapters. It does not establish support for Home Screen launches.

@@ -183,4 +183,10 @@ mkdir -p "$destination/local/Symbols.framework"
 cp "$local_symbols" "$destination/local/Symbols.framework/Symbols"
 cp "${binaries[@]}" "$destination/"
 bash "$here/../swift-metadata-probe/link-packaged.sh" "$metadata" "$destination"
+(
+    cd "$destination"
+    clients_to_hash=(effects transition)
+    if [[ -f combined ]]; then clients_to_hash+=(combined); fi
+    sha256sum "${clients_to_hash[@]}" > clients.sha256
+)
 echo 'PASS: arm64 SDK clients linked with the expected providers'
