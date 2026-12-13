@@ -43,6 +43,8 @@ The existing history uses a concise, imperative commit subject, for example `Ini
 ## Pi workers
 
 - When authorized, assign independent reviews with `pi_delegate`. Give each new session a distinct name, repository cwd, goal, scoped prompt and explicit read-only or file ownership instructions. Start with up to four independent workers. Keep orchestration and integration with the lead.
-- Track async runs by runId with `pi_status`. Inspect session metadata with `pi_session_snapshot`. Repeat essential context on follow-up because a session name alone did not reliably restore prior messages. Use `pi_kill` for unwanted running jobs.
+- Keep one named session per worker and one active run per session. Poll each runId with `pi_status` until terminal. A timeout only ends the poll. Use `pi_kill` for unwanted running jobs.
+- For follow-ups, check `pi_session_snapshot` for the expected cwd and idle status. Reuse the exact `session` in `pi_delegate`, send the next prompt and repeat constraints on every call. The server supplies Pi's saved session ID. Track the new runId separately.
+- Verify continuity by asking for a prior task detail without repeating it. A message counter alone cannot prove recall. If the registry or history is lost, explicitly restore the verified task summary and report the break. Avoid forking when continuing the same chat.
 - Keep secrets, authentication, device access and publishing with the lead. Share only sanitized excerpts. Avoid overlapping edits and isolate concurrent builds.
 - Ask for concise findings with source locations and reproducible checks. Verify each claim against the checkout and actual test output before merging. Treat provider and model labels as metadata only.
