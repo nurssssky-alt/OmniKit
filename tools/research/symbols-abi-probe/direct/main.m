@@ -7,7 +7,27 @@ extern bool OmniKitIsEnabled(void);
 extern int32_t OmniKitDirectCheck(void);
 
 // Coverage this client exercises through OmniKitDirectCheck().
-// See variable-color-contract.swift and transition.swift in this directory.
+// See Contract.swift for the in-process assertions.
+#ifdef OD_SDK_CLIENTS
+extern int ODarrays(int, char **);
+extern int ODstress(int, char **);
+
+static int32_t ODCheckClients(void)
+{
+    static dispatch_once_t once;
+    static int32_t result;
+    dispatch_once(&once, ^{
+        char name[] = "OmniDirect";
+        char *args[] = {name, NULL};
+        if (ODarrays(1, args) != 0) {
+            result = -101;
+        } else if (ODstress(1, args) != 0) {
+            result = -102;
+        }
+    });
+    return result;
+}
+#endif
 static NSString * const ODSymbolsCoverage = @"Symbols: 27 variable-color combinations";
 static NSString * const ODSwiftUICoverage = @"SwiftUI: 3 transitions (automatic, replace, magic)";
 static NSString * const ODDirectResultFileName = @"OmniDirect-result.txt";
@@ -88,11 +108,19 @@ static BOOL ODWriteResult(NSString *text, NSError **error)
 
     BOOL enabled = OmniKitIsEnabled();
     int32_t code = enabled ? OmniKitDirectCheck() : -1;
+#ifdef OD_SDK_CLIENTS
+    if (code == 0) {
+        code = ODCheckClients();
+    }
+#endif
     BOOL checkOK = enabled && code == 0;
 
     NSString *fileText;
     if (checkOK) {
         fileText = [NSString stringWithFormat:@"PASS pid=%d", getpid()];
+#ifdef OD_SDK_CLIENTS
+        fileText = [fileText stringByAppendingString:@" clients=arrays,stress"];
+#endif
     } else if (!enabled) {
         fileText = [NSString stringWithFormat:@"FAIL code=%d", -1];
     } else {
