@@ -1,56 +1,39 @@
-# Symbols ABI Probe
+# Symbols ABI Probe home runner
 
-Minimal iOS runner that spawns one bundled client (`effects`) against the
-system `Symbols.framework` and compares its stdout with a frozen reference.
-The runner loads the bundled adapter while the original system dependency
-remains in place.
+Home Screen runner for five bundled clients.
 
-## build.sh
-
-```
-bash build.sh <stage> <native.txt> <.app>
-```
-
-- `stage` holds `effects`, `clients.sha256`, `Symbols.framework/Symbols` and
-  `libOmniKitSwiftMetadata.dylib`.
-- `native.txt` is the expected stdout and must contain `PASS: effects client`.
-- `.app` is the output path and must not exist yet since the script creates it.
-
-Requires `THEOS` (or `SDK`) for `iPhoneOS16.5.sdk`, `clang` with `-fuse-ld=lld`,
-`ldid`, ImageMagick and `sha256sum`. The script first checks that `effects`
-matches the hash recorded in `clients.sha256`, then assembles the bundle and
-signs the binary. It only produces files locally and installs nothing.
-
-## check.sh
+The runner starts `effects`, `transition`, `arrays`, `stress` and `combined` in
+this order. Each spawn adds only `DYLD_FRAMEWORK_PATH=<bundle>`. Every client
+runs even after a failure, with no timeout. All five must exit zero. `effects`
+output must equal `native.txt` byte for byte (807 bytes). `transition`, `arrays`
+and `combined` need one exact PASS line each, `stress` two. Only then it reports
 
 ```
-bash check.sh <stage> <native.txt> <.app>
+PASS · effects transition arrays stress combined
 ```
 
-Offline verification without a launch. It re-checks the client hash,
-byte-compares `effects`, `Symbols.framework/Symbols`,
-`libOmniKitSwiftMetadata.dylib` and `native.txt`, confirms both binaries are
-executable and asserts that `effects` links the system
-`Symbols.framework/Symbols`.
+49 bytes, no trailing newline.
 
-## verify_result.py
+## Inputs
 
-Run `python verify_result.py` before and after inspecting the result file. The
-first call preserves the modification time and copies the file, the second
-compares both copies. The result is 25 bytes long and has no trailing newline,
-so tools that append a newline will break the comparison.
+```
+bash build.sh <stage> <native.txt> <output.app>
+bash check.sh <stage> <native.txt> <output.app>
+```
 
-## Limits
+`stage` must be a full frozen `--static-arrays` stage from
+`link-sdk-clients.sh --static-arrays` with all five clients, three adapters,
+`Symbols.framework/Symbols` and `clients.sha256`. `build.sh` requires a
+nonexistent `output.app`, builds and signs `OmniSymbols`, then runs `check.sh`.
+`check.sh` requires an existing bundle and verifies only the positive Symbols
+links in `effects`, `transition` and `combined`. `arrays` and `stress` link no
+Symbols.
 
-- One hard-coded client and reference, no external input and no options beyond
-  the three paths.
-- Every activation starts the client again unless a run is already in progress.
-- The only pass criterion is exact stdout equality with `native.txt`. A launch
-  failure, a non-zero exit or any byte difference is reported as a failure
-  string rather than a partial result.
-- The environment is limited to `DYLD_FRAMEWORK_PATH=<bundle>`.
-- Verified on iPad6,4 with iPadOS 16.7.16 (CI run 48991536736, prebuilt
-  `effects` SHA256
-  `4131e518af21475857d77b0136734b89a93ea34eac65f26757dbc97ab20cf552`).
-  Three launches, via bundle id plus manual icon tap, all report PASS · 807
-  bytes matched.
+`python verify_result.py BEFORE AFTER` requires a newer mtime and an exact
+49-byte match.
+
+## Evidence
+
+2026-12-13, iPad6,4 iPadOS 16.7.16, CI 48991536736, prebuilt stage. Two fresh
+bundle-ID launches passed, five binaries byte-identical. Icon confirmed page 1
+slot 20. Manual tap tested only on the previous version. No other device claims.

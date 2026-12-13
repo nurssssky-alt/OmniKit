@@ -5,11 +5,15 @@ Verifies that the given local result file strictly advanced (st_mtime_ns
 strictly increasing) between the two copies and that the after copy contains
 exactly the expected UTF-8 bytes. Exits nonzero on stale, missing or mismatch.
 No device access; purely local file checks.
+
+The expected line covers the five fixed bundled SDK clients, in this order:
+effects, transition, arrays, stress, combined.
 """
 import sys
 from pathlib import Path
 
-EXPECTED = b"PASS \xc2\xb7 807 bytes matched"
+CLIENTS = ("effects", "transition", "arrays", "stress", "combined")
+EXPECTED = ("PASS \u00b7 " + " ".join(CLIENTS)).encode("utf-8")
 
 
 def verify(before: Path, after: Path) -> None:
@@ -25,9 +29,10 @@ def verify(before: Path, after: Path) -> None:
             f"after mtime_ns={a_stat.st_mtime_ns}"
         )
 
-    if a.read_bytes() != EXPECTED:
+    data = a.read_bytes()
+    if data != EXPECTED:
         raise ValueError(
-            f"content mismatch: got {len(a.read_bytes())} bytes, "
+            f"content mismatch: got {len(data)} bytes, "
             f"expected {len(EXPECTED)}"
         )
 
