@@ -2,7 +2,11 @@ THEOS_PACKAGE_SCHEME = rootless
 ARCHS = arm64
 
 
+ifneq ($(filter 1,$(OMNIKIT_DIRECT_TEST)),)
+TARGET := iphone:clang:16.5:16.0
+else
 TARGET := iphone:clang:16.5:15.0
+endif
 
 
 include $(THEOS)/makefiles/common.mk
@@ -12,6 +16,12 @@ TWEAK_NAME = OmniKit
 OmniKit_FILES = $(shell find Tweaks/Compatibility/OmniKit -name '*.swift') $(shell find Tweaks/Compatibility/OmniKitC -name '*.m' -o -name '*.c' -o -name '*.mm' -o -name '*.cpp')
 OmniKit_SWIFTFLAGS = -ITweaks/Compatibility/OmniKitC/include
 OmniKit_CFLAGS = -fobjc-arc -ITweaks/Compatibility/OmniKitC/include
+
+ifeq ($(OMNIKIT_DIRECT_TEST),1)
+OmniKit_FILES += Tweaks/Compatibility/Symbols/Symbols.swift Tweaks/Compatibility/SwiftUI/SymbolContentTransition.swift tools/research/symbols-abi-probe/direct/Contract.swift
+OmniKit_SWIFTFLAGS += -D OMNIKIT_DIRECT_TEST
+OmniKit_FRAMEWORKS = SwiftUI
+endif
 
 include $(THEOS_MAKE_PATH)/tweak.mk
 

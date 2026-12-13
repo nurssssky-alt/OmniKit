@@ -1,5 +1,7 @@
 import SwiftUI
+#if !OMNIKIT_DIRECT_TEST
 import Symbols
+#endif
 
 // For clients explicitly linked with this iOS 16 adapter. Keep the system
 // ContentTransition type and its value witnesses for the caller's result.
