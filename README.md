@@ -2,6 +2,15 @@
 
 OmniKit is a rootless jailbreak project for investigating newer iOS app compatibility on older systems.
 
+## Navigation
+
+- [AGENTS.md](AGENTS.md) mandatory rules
+- [tests/repository/check_layout.py](tests/repository/check_layout.py) layout check
+- [tests/](tests/) repository tests
+- [Research index](docs/research/README.md)
+- [Direct app](tools/research/symbols-abi-probe/direct/README.md)
+- [Five-client runner](tools/research/symbols-abi-probe/home/README.md)
+
 ## Project layout
 
 - `Tweaks/Compatibility/` contains the compatibility tweak entry point and its C bridge. Add each production compatibility fix as a separate, clearly named file here. There are currently no production Symbols, Observation or Foundation compatibility implementations.

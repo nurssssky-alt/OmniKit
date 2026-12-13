@@ -1,1 +1,1 @@
-int omnikit_new(void) { return 73; }
+../shim.c
