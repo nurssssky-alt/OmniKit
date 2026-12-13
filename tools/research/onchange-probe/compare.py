@@ -13,8 +13,19 @@ def events(trace, implementation):
         raise ValueError('Wrong implementation, incomplete trace or unknown schema')
     result = []
     for case in trace['scenarios']:
+        previous = 0
         for step in case['steps']:
-            pairs = [(event['old'], event['new']) for event in step['observations']]
+            render = step['renderGenerations']
+            if step['frames'] < 1 or (render <= previous and step['step'] != 'removed-settled'):
+                raise ValueError(f"Missing render: {case['scenario']} {step['step']}")
+            if step['step'] in ('ignored-field', 'tracked-field') and step['equalityComparisons'] < 1:
+                raise ValueError('Custom equality was not exercised')
+            pairs = []
+            for event in step['observations']:
+                if not previous < event['render'] <= render:
+                    raise ValueError('Callback outside the current render interval')
+                pairs.append((event['old'], event['new']))
+            previous = render
             result.append((case['scenario'], case['initial'], case['observedKind'],
                            step['step'], pairs, step.get('weakObjectAlive')))
     return result
