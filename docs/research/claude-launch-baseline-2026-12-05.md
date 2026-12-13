@@ -8,6 +8,16 @@ two reports at the same second. Both recorded DYLD code 1 for the missing
 Symbols framework. This run did not reach SwiftCore binding or test the
 adapter inside Claude. No package was installed.
 
+At 16:51:05 on the device, a repeat launch reproduced the same error.
+The installed package `0.0.1-34+debug` listed only OmniKit, OmniKitStore
+and OmniKitInstaller dylibs. Its main filter selected Preferences.
+The package path for libOmniKitSymbols was absent on disk. The crash
+report listed the system framework and Cryptex paths and reported no
+matching image in the dyld cache. The artifact from run 48991536736
+contains `var/jb/Library/OmniKit/libOmniKitSymbols.dylib`. That location
+was outside the paths reported for this launch. Installing the artifact
+alone has no demonstrated effect on the app's recorded dependency.
+
 ## Packaged metadata control, 2026-12-12
 
 The arm64 libraries-only package `0.0.1-19+debug` with SHA-256
