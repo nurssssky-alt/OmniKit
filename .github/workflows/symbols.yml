@@ -3,6 +3,10 @@ name: Symbols ABI
 on:
   workflow_dispatch:
     inputs:
+      onchange_only:
+        description: Run only the SwiftUI onChange simulator probe
+        type: boolean
+        default: false
       clients_only:
         description: Build only the SDK reference clients for local package tests
         type: boolean
@@ -16,7 +20,22 @@ permissions:
   contents: read
 
 jobs:
+  onchange-reference:
+    if: inputs.onchange_only
+    runs-on: macos-15
+    timeout-minutes: 12
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tools/research/onchange-probe/simulator.sh "$RUNNER_TEMP/onchange"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: onchange-reference
+          path: ${{ runner.temp }}/onchange
+          if-no-files-found: error
   sdk-clients:
+    if: ${{ !inputs.onchange_only }}
     runs-on: macos-15
     timeout-minutes: 10
     env:
