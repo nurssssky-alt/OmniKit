@@ -56,3 +56,19 @@ The [first reference run](https://github.com/nurssssky-alt/OmniKit/actions/runs/
 The [Linux package](https://github.com/nurssssky-alt/OmniKit/actions/runs/48982559157) passed the effects and transition checks on the iPad. The [static arrays build](https://github.com/nurssssky-alt/OmniKit/actions/runs/48983405442) passed all five clients using package `0.0.1-1+debug` (SHA-256 `1726920cc26042934e9b858f851734560a28fde6550e7afbd21f316ffaf29c8e`). The combined client exercised 27 variable-color combinations, static strings and three SwiftUI transitions in one process.
 
 All five SDK clients also completed ten times each with local packages `0.0.1-16+debug` and `0.0.1-17+debug`. The latter was a clean `ARCHS=arm64` build (SHA-256 `3ba98b02b33a06fed546e526c8e377e4feb0a16bf7f2bdd49bf5c267312ca203`). Clean the libraries-only target before changing architectures, since Theos can reuse unrelated multi-architecture libraries from earlier builds. The SpringBoard PID was unchanged before and after each series. No SpringBoard hook was enabled.
+
+### Local Symbols dependency on iPadOS 16.7.16 (2026-12-13)
+
+Use cctools `install_name_tool` and `ldid` on PATH with system LLD 23.1.5.
+The link script builds two arm64 executables from the same iOS 18
+`effects.o`, compares their undefined bindings and checks both strong
+load commands. Only the private adapter copy gets a local install name.
+
+Both standard and `--static-arrays` device runs passed on iPad6,4 with
+[run 48991536736](https://github.com/nurssssky-alt/OmniKit/actions/runs/48991536736)
+package `0.0.1-1+debug`. The absolute system dependency failed before
+main with missing Symbols. The client linked to
+`@rpath/local/Symbols.framework/Symbols` exited successfully with output
+identical to `native.txt` without setting loader variables. These are
+command-line clients launched as mobile. This checks build-time linkage
+only and leaves existing applications and installed packages unchanged.

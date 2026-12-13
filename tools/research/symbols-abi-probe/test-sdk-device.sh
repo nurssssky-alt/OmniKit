@@ -56,6 +56,10 @@ if ! grep -Fq 'Library not loaded: /System/Library/Frameworks/Symbols.framework/
     exit 1
 fi
 echo 'PASS: missing Symbols stops the control before main'
+run_checked ./effects.local > "$work/local-output"
+diff -u "$clients/native.txt" "$work/local-output"
+grep -Fxq 'PASS: effects client' "$work/local-output"
+echo 'PASS: locally linked Symbols matches the native reference without a loader override'
 run_checked ./context-lookup | tee "$work/context"
 grep -Fxq 'PASS: both context lookups keep their native and packaged providers' "$work/context"
 grep -Fxq 'PASS: primitive, concrete generic, optional and invalid metadata lookups match' "$work/context"

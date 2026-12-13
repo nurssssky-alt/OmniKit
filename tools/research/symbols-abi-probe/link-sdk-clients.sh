@@ -45,11 +45,11 @@ check_platform() {
 link_client() {
     local name=$1 minimum=$2
     shift 2
-    local object="$clients/$name.o"
+    local object="$clients/${name%.local}.o"
     local markers=()
     check_platform "$object" "$minimum"
     llvm-nm -uj "$object" | sort -u > "$work/imports"
-    diff -u "$clients/$name.imports" "$work/imports"
+    diff -u "${object%.o}.imports" "$work/imports"
     # Optional autolink markers from newer SDK overlays may remain weak.
     # Require the linker to resolve all actual calls and metadata.
     llvm-nm -m -u "$object" > "$work/$name.undefined"
@@ -86,6 +86,23 @@ link_client() {
 }
 
 link_client effects 18.0 "$symbols"
+# Link the same SDK object against a private copy of the owned adapter.
+# Preserve the absolute dependency in the control and the package itself.
+local_symbols="$work/Symbols"
+cp "$symbols" "$local_symbols"
+install_name_tool -id @rpath/local/Symbols.framework/Symbols "$local_symbols"
+ldid -S "$local_symbols"
+link_client effects.local 18.0 "$local_symbols"
+diff -u "$work/effects.bindings" "$work/effects.local.bindings"
+check_symbols_load() {
+    llvm-objdump --macho --private-headers "$1" | awk '
+        $1 == "cmd" { cmd = $2 }
+        $1 == "name" && /Symbols.framework\/Symbols/ { print cmd, $2 }
+    ' > "$work/load"
+    echo "LC_LOAD_DYLIB $2" | diff -u - "$work/load"
+}
+check_symbols_load "$work/effects" /System/Library/Frameworks/Symbols.framework/Symbols
+check_symbols_load "$work/effects.local" @rpath/local/Symbols.framework/Symbols
 link_client transition 18.0 "$symbols" "$ui" -framework SwiftUI
 awk '/^_\$s7Symbols/ { print }' "$here/expected-symbols.txt" "$here/claude.txt" "$here/claude-widget.txt" \
     | sort -u > "$work/required"
@@ -109,7 +126,7 @@ link_layout() {
     ldid -S "$work/$name"
 }
 
-binaries=("$work/effects" "$work/transition" "$ui" "$metadata")
+binaries=("$work/effects" "$work/effects.local" "$work/transition" "$ui" "$metadata")
 if (( ${#options[@]} )); then
     storage="$libs/libOmniKitStaticArrays.dylib"
     # Compare Apple's original binaries with clients linked from the same objects.
@@ -162,6 +179,8 @@ fi
 mkdir -- "$destination"
 mkdir "$destination/Symbols.framework"
 cp "$symbols" "$destination/Symbols.framework/Symbols"
+mkdir -p "$destination/local/Symbols.framework"
+cp "$local_symbols" "$destination/local/Symbols.framework/Symbols"
 cp "${binaries[@]}" "$destination/"
 bash "$here/../swift-metadata-probe/link-packaged.sh" "$metadata" "$destination"
 echo 'PASS: arm64 SDK clients linked with the expected providers'
