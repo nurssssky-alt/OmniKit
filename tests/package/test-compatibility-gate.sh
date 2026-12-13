@@ -7,6 +7,12 @@ for name in normal experimental libraries; do
     case "$name" in normal) package=$1 ;; experimental) package=$2 ;; libraries) package=$3 ;; esac
     dpkg-deb --fsys-tarfile "$package" > "$work/$name.tar"
     tar -tf "$work/$name.tar" > "$work/$name.txt"
+    if [ "$name" = libraries ]; then
+        grep -Eq '^(\./)?var/jb/Library/OmniKit/libOmniKitSwiftMetadata\.dylib$' "$work/$name.txt" ||
+            { echo 'FAIL: missing metadata library'; exit 1; }
+    elif grep -Fq 'libOmniKitSwiftMetadata' "$work/$name.txt"; then
+        echo "FAIL: unexpected metadata library in $name"; exit 1
+    fi
     if grep -Fq 'libOmniKitStaticArrays' "$work/$name.txt"; then
         echo "FAIL: static arrays found in $name without explicit opt-in"; exit 1
     fi

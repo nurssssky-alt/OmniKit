@@ -39,3 +39,10 @@ Python tests use `unittest` and the `test_*.py` naming pattern. Add focused regr
 ## Commit & Pull Request Guidelines
 
 The existing history uses a concise, imperative commit subject, for example `Initial OmniKit compatibility and App Store fixes`. Describe the problem, implementation, and validation in pull requests; link relevant issues and include screenshots for visible Settings changes. Do not commit generated packages, local Vesper state, credentials, or device logs containing account data.
+
+## Pi workers
+
+- When authorized, assign independent reviews with `pi_delegate`. Give each new session a distinct name, repository cwd, goal, scoped prompt and explicit read-only or file ownership instructions. Start with up to four independent workers. Keep orchestration and integration with the lead.
+- Track async runs by runId with `pi_status`. Inspect session metadata with `pi_session_snapshot`. Repeat essential context on follow-up because a session name alone did not reliably restore prior messages. Use `pi_kill` for unwanted running jobs.
+- Keep secrets, authentication, device access and publishing with the lead. Share only sanitized excerpts. Avoid overlapping edits and isolate concurrent builds.
+- Ask for concise findings with source locations and reproducible checks. Verify each claim against the checkout and actual test output before merging. Treat provider and model labels as metadata only.

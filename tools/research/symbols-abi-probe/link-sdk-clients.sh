@@ -112,6 +112,24 @@ link_layout() {
 binaries=("$work/effects" "$work/transition" "$ui" "$metadata")
 if (( ${#options[@]} )); then
     storage="$libs/libOmniKitStaticArrays.dylib"
+    # Compare Apple's original binaries with clients linked from the same objects.
+    for version in 16 17 18; do
+        name=arrays$version
+        if [[ $version == 18 ]]; then name=arrays; fi
+        check_platform "$clients/$name.system" "$version.0"
+        llvm-nm -m -u "$clients/$name.system" > "$work/system-bindings"
+        lookup=_swift_getTypeByMangledNameInContext2
+        if [[ $version == 16 ]]; then lookup=_swift_getTypeByMangledNameInContext; fi
+        grep -Fq "external $lookup (from libswiftCore)" "$work/system-bindings"
+        if [[ $version == 18 ]]; then
+            grep -Fq 'external _$ss20__StaticArrayStorageCN (from libswiftCore)' "$work/system-bindings"
+        fi
+        cp "$clients/$name.system" "$work/$name.system"
+        ldid -S "$work/$name.system"
+        binaries+=("$work/$name.system")
+    done
+    link_client arrays17 17.0 -lswiftDispatch -lswiftObjectiveC -lswiftCoreFoundation
+    binaries+=("$work/arrays17")
     clang -Wall -Wextra -Werror -target arm64-apple-ios16.0 -isysroot "$sdk" \
         -c "$here/../static-array-probe/storage-layout.c" -o "$work/layout.o"
     # Both processes load both libraries. Only their link order differs.
@@ -122,6 +140,9 @@ if (( ${#options[@]} )); then
         link_client "$client" 18.0 "$storage" -lswiftDispatch -lswiftObjectiveC -lswiftCoreFoundation
     done
     link_client combined 18.0 "$storage" "$symbols" "$ui" -framework SwiftUI
+    for method in 34_conditionallyBridgeFromObjectiveC 36_unconditionallyBridgeFromObjectiveC; do
+        grep -Eq "FoundationE${method}.*\\(from Foundation\\)" "$work/stress.bindings"
+    done
     grep -q 'ContentTransitionV12symbolEffect_.*(from libOmniKitSwiftUI)' "$work/combined.bindings"
     for client in arrays stress combined; do
         llvm-objdump --macho --reloc "$clients/$client.o" > "$work/relocations"

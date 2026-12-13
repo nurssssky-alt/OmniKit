@@ -69,10 +69,24 @@ echo 'PASS: packaged Symbols matches the native reference'
 run_checked "DYLD_FRAMEWORK_PATH=$remote ./transition" | tee "$work/transitions"
 grep -Fxq 'PASS: native SwiftUI identity and opacity for automatic, replace and magic' "$work/transitions"
 if (( ${#options[@]} )); then
+    run_checked ./arrays16.system > "$work/native-array"
+    grep -Fxq 'PASS: String Int object empty and copy-on-write bridge cases' "$work/native-array"
+    for control in arrays17.system arrays.system; do
+        mobile "./$control" > "$work/native-error" 2>&1 || true
+        if ! grep -Fq 'Symbol not found: _swift_getTypeByMangledNameInContext2' "$work/native-error" ||
+           grep -Fq 'PASS:' "$work/native-error"; then
+            cat "$work/native-error" >&2
+            exit 1
+        fi
+    done
+    run_checked ./arrays17 > "$work/compat17"
+    diff -u "$work/native-array" "$work/compat17"
+    echo 'PASS: iOS 17 metadata adapter matches native iOS 16 array behavior'
     run_checked './control-layout Foundation'
     run_checked './storage-layout libOmniKitStaticArrays.dylib'
     echo 'PASS: link order selects the bridge while libswiftCore supplies the base class'
     run_checked ./arrays | tee "$work/ordinary"
+    diff -u "$work/native-array" "$work/ordinary"
     grep -Fxq 'PASS: String Int object empty and copy-on-write bridge cases' "$work/ordinary"
     run_checked ./stress | tee "$work/stressed"
     grep -Fxq 'PASS: native conditional and unconditional NSArray bridges' "$work/stressed"

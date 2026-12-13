@@ -33,7 +33,19 @@ For static arrays, select `static_arrays` in the manual workflow and add `--stat
 
 To verify a build without SSH, run `link-sdk-clients.sh` with the same arguments and a new output directory as the last argument. The script checks iOS 18.0 deployment, SDK 18.5, the actual imports of each object, providers in the linked executable and the literal storage relocations. It stages only the owned executables and their required adapters.
 
-The script links owned objects as iOS 18 executables, checks their providers, and runs them as mobile in a temporary directory. It links the existing arm64 metadata probe and permits only optional Swift overlay markers to remain weak. The negative control requires the missing Symbols error before entry. The positive test exposes only the packaged Symbols framework to this process. The transition client explicitly links the separate SwiftUI adapter, while identity and opacity still come from the system. Rendering, unrelated SwiftUI calls and deployment into installed apps are outside this test.
+The script links owned objects as iOS 18 executables, checks their providers, and runs them as mobile in a temporary directory. It links the packaged arm64 metadata library and permits only optional Swift overlay markers to remain weak. The negative control requires the missing Symbols error before entry. The positive test exposes only the packaged Symbols framework to this process. The transition client explicitly links the separate SwiftUI adapter, while identity and opacity still come from the system. Rendering, unrelated SwiftUI calls and deployment into installed apps are outside this test.
+
+## Deployment comparison, 2026-12-13
+
+With static arrays enabled, use artifacts containing the three Apple-linked
+controls and their matching objects. The test signs temporary copies of the
+owned controls. On iPad6,4 running 16.7.16, [run 48991536736](https://github.com/nurssssky-alt/OmniKit/actions/runs/48991536736)
+provided package 0.0.1-1+debug with SHA-256
+`d5fbe851d82dbbab8be830f92b72446c31d6e5e4716b465e569752e88d1f7f7f`.
+The native iOS 16 target passed. Both later targets failed on the missing
+Context2 lookup. Linking their objects with the packaged adapters produced
+the same array test output as the iOS 16 control. The reverse bridge imports
+in the stress test resolved to Foundation. The package was extracted only.
 
 ## Device evidence, 2026-12-12
 

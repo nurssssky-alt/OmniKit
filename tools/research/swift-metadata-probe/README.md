@@ -1,6 +1,6 @@
 # Swift metadata probe
 
-This experiment forwards `swift_getTypeByMangledNameInContext2` to the older runtime entry point on arm64. Swift's [runtime definitions](https://github.com/swiftlang/swift/blob/main/include/swift/Runtime/RuntimeFunctions.def) list matching argument shapes. Its newer entry points use signed descriptors, so the experiment explicitly rejects arm64e. It is not packaged into OmniKit.
+This experiment forwards `swift_getTypeByMangledNameInContext2` to the older runtime entry point on arm64. Swift's [runtime definitions](https://github.com/swiftlang/swift/blob/main/include/swift/Runtime/RuntimeFunctions.def) list matching argument shapes. Its newer entry points use signed descriptors, so the experiment explicitly rejects arm64e. The standalone probe stays outside the package. The [shared implementation](../../../Tweaks/Compatibility/SwiftCore/Metadata/) ships in the opt-in libraries build with early launch disabled.
 
 Build with `make -C tools/research/swift-metadata-probe`. Copy the two resulting files from `/tmp/omnikit-swift-metadata-probe` to a rootless temporary device directory and run `client` as mobile with that directory in `DYLD_LIBRARY_PATH`.
 

@@ -1,5 +1,13 @@
 # Claude launch baseline, 2026-12-05
 
+## Foreground launch, 2026-12-13
+
+After the [owned deployment controls](../../tools/research/symbols-abi-probe/README.md#deployment-comparison-2026-12-13)
+passed, one programmatic launch request for Claude 1.261204.19 produced
+two reports at the same second. Both recorded DYLD code 1 for the missing
+Symbols framework. This run did not reach SwiftCore binding or test the
+adapter inside Claude. No package was installed.
+
 ## Packaged metadata control, 2026-12-12
 
 The arm64 libraries-only package `0.0.1-19+debug` with SHA-256
