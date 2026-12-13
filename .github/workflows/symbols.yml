@@ -28,8 +28,14 @@ jobs:
       DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
     steps:
       - uses: actions/checkout@v4
-      - run: bash tools/research/onchange-probe/simulator.sh "$RUNNER_TEMP/onchange"
+      - working-directory: tools/research/onchange-probe
+        run: |
+          out="$RUNNER_TEMP/onchange"
+          bash simulator.sh "$out/native" native
+          bash simulator.sh "$out/fallback" fallback
+          python3 compare.py "$out/native/trace.json" "$out/fallback/trace.json"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: onchange-reference
           path: ${{ runner.temp }}/onchange

@@ -463,7 +463,7 @@ final class ProbeRunner: ObservableObject {
         let document = TraceDocument(
             schemaVersion: TraceSchema.version,
             matrixVersion: TraceSchema.matrixVersion,
-            reference: "onChange(of:initial:)",
+            reference: probeImplementation,
             host: TraceHost(
                 osVersion: ProcessInfo.processInfo.operatingSystemVersionString,
                 sdk: Bundle.main.infoDictionary?["DTSDKName"] as? String
@@ -513,13 +513,21 @@ extension View {
         initial: Bool,
         deliver: @escaping (Value, Value) -> Void
     ) -> some View {
+        #if OD_FALLBACK
+        modifier(TwoValueOnChange(value: value, initial: initial, action: deliver))
+        #else
         onChange(of: value, initial: initial) { old, new in
             deliver(old, new)
         }
+        #endif
     }
 }
 
-// MARK: - Reference views and entry point
+#if OD_FALLBACK
+private let probeImplementation = "OmniKit.TwoValueOnChange"
+#else
+private let probeImplementation = "onChange(of:initial:)"
+#endif
 
 /// One row: a real mounted view whose observed content carries the seam.
 struct ScenarioRow: View {
@@ -579,7 +587,7 @@ struct ReferenceRootView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 10) {
-                Text("OmniKit onChange reference")
+                Text(probeImplementation)
                     .font(.headline)
                 ForEach(runner.probes) { probe in
                     ScenarioRow(probe: probe)

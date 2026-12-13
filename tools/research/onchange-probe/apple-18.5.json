@@ -1,0 +1,317 @@
+{
+    "completed": true,
+    "host": {
+        "osVersion": "Version 18.5 (Build 22F77)"
+    },
+    "matrixVersion": 1,
+    "reference": "onChange(of:initial:)",
+    "scenarios": [
+        {
+            "initial": false,
+            "observedKind": "int",
+            "scenario": "countingOff",
+            "steps": [
+                {
+                    "equalityComparisons": 0,
+                    "frames": 3,
+                    "observations": [],
+                    "renderGenerations": 1,
+                    "step": "appear"
+                },
+                {
+                    "equalityComparisons": 0,
+                    "frames": 3,
+                    "observations": [
+                        {
+                            "new": "int(1)",
+                            "old": "int(0)",
+                            "render": 2
+                        }
+                    ],
+                    "renderGenerations": 2,
+                    "step": "zero-to-one"
+                },
+                {
+                    "equalityComparisons": 0,
+                    "frames": 3,
+                    "observations": [],
+                    "renderGenerations": 3,
+                    "step": "one-to-one"
+                }
+            ],
+            "weakObjectTracked": false
+        },
+        {
+            "initial": true,
+            "observedKind": "int",
+            "scenario": "countingOn",
+            "steps": [
+                {
+                    "equalityComparisons": 0,
+                    "frames": 3,
+                    "observations": [
+                        {
+                            "new": "int(0)",
+                            "old": "int(0)",
+                            "render": 1
+                        }
+                    ],
+                    "renderGenerations": 1,
+                    "step": "appear"
+                },
+                {
+                    "equalityComparisons": 0,
+                    "frames": 3,
+                    "observations": [
+                        {
+                            "new": "int(1)",
+                            "old": "int(0)",
+                            "render": 2
+                        }
+                    ],
+                    "renderGenerations": 2,
+                    "step": "zero-to-one"
+                },
+                {
+                    "equalityComparisons": 0,
+                    "frames": 3,
+                    "observations": [],
+                    "renderGenerations": 3,
+                    "step": "one-to-one"
+                }
+            ],
+            "weakObjectTracked": false
+        },
+        {
+            "initial": false,
+            "observedKind": "int",
+            "scenario": "coalescedChanges",
+            "steps": [
+                {
+                    "equalityComparisons": 0,
+                    "frames": 3,
+                    "observations": [],
+                    "renderGenerations": 1,
+                    "step": "appear"
+                },
+                {
+                    "equalityComparisons": 0,
+                    "frames": 3,
+                    "observations": [
+                        {
+                            "new": "int(3)",
+                            "old": "int(0)",
+                            "render": 2
+                        }
+                    ],
+                    "renderGenerations": 2,
+                    "step": "coalesced"
+                }
+            ],
+            "weakObjectTracked": false
+        },
+        {
+            "initial": true,
+            "observedKind": "optionalInt",
+            "scenario": "optionalValue",
+            "steps": [
+                {
+                    "equalityComparisons": 0,
+                    "frames": 3,
+                    "observations": [
+                        {
+                            "new": "optionalInt(nil)",
+                            "old": "optionalInt(nil)",
+                            "render": 1
+                        }
+                    ],
+                    "renderGenerations": 1,
+                    "step": "appear"
+                },
+                {
+                    "equalityComparisons": 0,
+                    "frames": 3,
+                    "observations": [
+                        {
+                            "new": "optionalInt(5)",
+                            "old": "optionalInt(nil)",
+                            "render": 2
+                        }
+                    ],
+                    "renderGenerations": 2,
+                    "step": "nil-to-five"
+                },
+                {
+                    "equalityComparisons": 0,
+                    "frames": 3,
+                    "observations": [
+                        {
+                            "new": "optionalInt(nil)",
+                            "old": "optionalInt(5)",
+                            "render": 3
+                        }
+                    ],
+                    "renderGenerations": 3,
+                    "step": "five-to-nil"
+                }
+            ],
+            "weakObjectTracked": false
+        },
+        {
+            "initial": false,
+            "observedKind": "custom",
+            "scenario": "customEquatable",
+            "steps": [
+                {
+                    "equalityComparisons": 0,
+                    "frames": 3,
+                    "observations": [],
+                    "renderGenerations": 1,
+                    "step": "appear"
+                },
+                {
+                    "equalityComparisons": 1,
+                    "frames": 3,
+                    "observations": [],
+                    "renderGenerations": 2,
+                    "step": "ignored-field"
+                },
+                {
+                    "equalityComparisons": 1,
+                    "frames": 3,
+                    "observations": [
+                        {
+                            "new": "custom(tracked: 2, ignored: 1)",
+                            "old": "custom(tracked: 0, ignored: 1)",
+                            "render": 3
+                        }
+                    ],
+                    "renderGenerations": 3,
+                    "step": "tracked-field"
+                }
+            ],
+            "weakObjectTracked": false
+        },
+        {
+            "initial": true,
+            "observedKind": "int",
+            "scenario": "stableIdentity",
+            "steps": [
+                {
+                    "equalityComparisons": 0,
+                    "frames": 3,
+                    "observations": [
+                        {
+                            "new": "int(0)",
+                            "old": "int(0)",
+                            "render": 1
+                        }
+                    ],
+                    "renderGenerations": 1,
+                    "step": "appear"
+                },
+                {
+                    "equalityComparisons": 0,
+                    "frames": 3,
+                    "observations": [],
+                    "renderGenerations": 2,
+                    "step": "recompute"
+                },
+                {
+                    "equalityComparisons": 0,
+                    "frames": 3,
+                    "observations": [
+                        {
+                            "new": "int(0)",
+                            "old": "int(0)",
+                            "render": 3
+                        }
+                    ],
+                    "renderGenerations": 3,
+                    "step": "new-identity"
+                },
+                {
+                    "equalityComparisons": 0,
+                    "frames": 3,
+                    "observations": [
+                        {
+                            "new": "int(1)",
+                            "old": "int(0)",
+                            "render": 4
+                        }
+                    ],
+                    "renderGenerations": 4,
+                    "step": "value-after-new-identity"
+                }
+            ],
+            "weakObjectTracked": false
+        },
+        {
+            "initial": true,
+            "observedKind": "int",
+            "scenario": "removal",
+            "steps": [
+                {
+                    "equalityComparisons": 0,
+                    "frames": 3,
+                    "observations": [
+                        {
+                            "new": "int(0)",
+                            "old": "int(0)",
+                            "render": 1
+                        }
+                    ],
+                    "renderGenerations": 1,
+                    "step": "appear",
+                    "weakObjectAlive": true
+                },
+                {
+                    "equalityComparisons": 0,
+                    "frames": 3,
+                    "observations": [],
+                    "renderGenerations": 2,
+                    "step": "remove",
+                    "weakObjectAlive": false
+                },
+                {
+                    "equalityComparisons": 0,
+                    "frames": 3,
+                    "observations": [],
+                    "renderGenerations": 2,
+                    "step": "removed-settled",
+                    "weakObjectAlive": false
+                },
+                {
+                    "equalityComparisons": 0,
+                    "frames": 3,
+                    "observations": [
+                        {
+                            "new": "int(0)",
+                            "old": "int(0)",
+                            "render": 3
+                        }
+                    ],
+                    "renderGenerations": 3,
+                    "step": "reinsert",
+                    "weakObjectAlive": true
+                },
+                {
+                    "equalityComparisons": 0,
+                    "frames": 3,
+                    "observations": [
+                        {
+                            "new": "int(1)",
+                            "old": "int(0)",
+                            "render": 4
+                        }
+                    ],
+                    "renderGenerations": 4,
+                    "step": "value-after-reinsert",
+                    "weakObjectAlive": true
+                }
+            ],
+            "weakObjectTracked": true
+        }
+    ],
+    "schemaVersion": 1
+}
