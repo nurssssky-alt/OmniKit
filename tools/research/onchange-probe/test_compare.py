@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 from copy import deepcopy
 
-from compare import compare, FALLBACK
+from compare import compare, FALLBACK, PROVIDER
 
 
 class ComparisonTests(unittest.TestCase):
@@ -38,3 +38,39 @@ class ComparisonTests(unittest.TestCase):
                 parent[path[-1]] = replacement
                 with self.assertRaises(ValueError):
                     compare(native, trace)
+
+    def test_render_offset_evidence(self):
+        native = json.loads(Path(__file__).with_name('apple-18.5.json').read_text())
+        fallback = dict(native, reference=FALLBACK)
+        provider = deepcopy(dict(native, reference=PROVIDER))
+
+        def provider_with(changes):
+            trace = deepcopy(provider)
+            for path, value in changes:
+                parent = trace
+                for key in path[:-1]:
+                    parent = parent[key]
+                parent[path[-1]] = value
+            return trace
+
+        # One observation delivered one render pass later within its step. The
+        # step is widened so the callback stays inside the interval, and the
+        # pairs are unchanged: only the render offset (1 -> 2) can catch it.
+        with self.subTest(case='observation one pass later, still inside interval'):
+            with self.assertRaises(ValueError):
+                compare(native, fallback, provider_with([
+                    (('scenarios', 2, 'steps', 1, 'observations', 0, 'render'), 3),
+                    (('scenarios', 2, 'steps', 1, 'renderGenerations'), 3),
+                ]))
+
+        # A step's renderGenerations widened so its callback lands in a later
+        # render pass: the ordered offsets shift (1 -> 3) with identical pairs.
+        with self.subTest(case='renderGenerations change shifts offsets'):
+            with self.assertRaises(ValueError):
+                compare(native, fallback, provider_with([
+                    (('scenarios', 3, 'steps', 2, 'renderGenerations'), 5),
+                    (('scenarios', 3, 'steps', 2, 'observations', 0, 'render'), 5),
+                ]))
+
+        # Control: an unmodified provider trace still matches the baseline.
+        compare(native, fallback, provider)

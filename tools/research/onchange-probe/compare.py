@@ -21,13 +21,19 @@ def events(trace, implementation):
             if step['step'] in ('ignored-field', 'tracked-field') and step['equalityComparisons'] < 1:
                 raise ValueError('Custom equality was not exercised')
             pairs = []
+            offsets = []
             for event in step['observations']:
                 if not previous < event['render'] <= render:
                     raise ValueError('Callback outside the current render interval')
                 pairs.append((event['old'], event['new']))
+                # Render pass of each delivery relative to the previous step's
+                # renderGeneration: a provider passing every (old, new) pair in
+                # the wrong pass must still diverge. Baselines deliver on the
+                # first body evaluation of the step, so each offset is 1.
+                offsets.append(event['render'] - previous)
             previous = render
             result.append((case['scenario'], case['initial'], case['observedKind'],
-                           step['step'], pairs, step.get('weakObjectAlive')))
+                           step['step'], pairs, offsets, step.get('weakObjectAlive')))
     return result
 
 
