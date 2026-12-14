@@ -14,7 +14,7 @@ import argparse
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[3]
 RESEARCH = ROOT / "docs" / "research"
 
 # Only modules with an explicit export list can be matched by name. Symbols,

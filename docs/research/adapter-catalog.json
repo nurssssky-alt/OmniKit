@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-07",
+  "generated": "2026-12-14",
   "target_device": {
     "model": "iPad6,4",
     "os": "iPadOS 16.7.16",
@@ -8,6 +8,63 @@
   },
   "scope": "Research evidence and release gates; not a runtime activation manifest. included_in_omnikit_deb describes the normal package; experimental inclusion is recorded separately.",
   "adapters": [
+    {
+      "id": "foundation-urlcomponents-encoding-invalid-characters",
+      "source_install_name": "/System/Library/Frameworks/Foundation.framework/Foundation",
+      "replacement_kind": "not implemented",
+      "target_os_profile": "iPadOS 16.7.16",
+      "architecture": "arm64",
+      "sora_import_observed_as_missing": true,
+      "ios_18_reference_behavior_verified": false,
+      "normal_app_launch_verified": false,
+      "evidence": [
+        "docs/research/sora-runtime-compatibility.md",
+        "tools/research/foundation-url-probe"
+      ]
+    },
+    {
+      "id": "observation-swift-5-9-probe",
+      "source_install_name": "/usr/lib/swift/libswiftObservation.dylib",
+      "replacement_kind": "experimental source backport with pthread bridge",
+      "target_os_profile": "iPadOS 16.7.16",
+      "architecture": "arm64",
+      "exports_observed_in_sora": 9,
+      "behavioral_probe_passed": true,
+      "swift_abi_equivalence_verified": false,
+      "swiftui_integration_verified": false,
+      "direct_missing_install_name_preload": true,
+      "normal_app_launch_verified": false,
+      "included_in_omnikit_deb": false,
+      "evidence": [
+        "tools/research/observation-probe",
+        "tools/research/observation-probe/test-module-device.sh"
+      ],
+      "public_corpus_absolute_dependency": {
+        "builds_checked": 7,
+        "required_by": [
+          "com.liuliuya.PiliNative"
+        ],
+        "evidence": "docs/research/public-ios16-paths/lilite.json",
+        "level": "load command and path absence; no runtime binding"
+      },
+      "new_sdk_client_control": {
+        "sdk": "iPhoneOS 26.5",
+        "target": "arm64 iOS 17.0",
+        "device": "iPadOS 16.7.16",
+        "positive": "tracking and mutation passed with experimental dylib via DYLD_LIBRARY_PATH",
+        "negative": "dyld reported missing libswiftObservation without library path",
+        "scope": "one independently built client; not complete ABI or SwiftUI integration",
+        "evidence": "tools/research/observation-probe/test-sdk-client-device.sh"
+      },
+      "included_in_experimental_deb": true,
+      "xonora_coverage": {
+        "build": "1.0.8 (1)",
+        "main_image_import_names": 8,
+        "missing_export_names": 0,
+        "evidence": "docs/research/xonora-observation-coverage-2026-12-07.json",
+        "scope": "symbol-name comparison only"
+      }
+    },
     {
       "id": "swift-darwin-errno",
       "source_install_name": "/usr/lib/swift/libswift_errno.dylib",
@@ -76,47 +133,70 @@
       "included_in_experimental_deb": true
     },
     {
-      "id": "observation-swift-5-9-probe",
-      "source_install_name": "/usr/lib/swift/libswiftObservation.dylib",
-      "replacement_kind": "experimental source backport with pthread bridge",
+      "id": "swiftcore-metadata",
+      "source_install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "replacement_kind": "forwarders to older runtime entry points",
       "target_os_profile": "iPadOS 16.7.16",
       "architecture": "arm64",
-      "exports_observed_in_sora": 9,
+      "exports": [
+        "_swift_conformsToProtocol2",
+        "_swift_getOpaqueTypeConformance2",
+        "_swift_getOpaqueTypeMetadata2",
+        "_swift_getTypeByMangledNameInContext2",
+        "_swift_getTypeByMangledNameInContextInMetadataState2"
+      ],
       "behavioral_probe_passed": true,
       "swift_abi_equivalence_verified": false,
-      "swiftui_integration_verified": false,
-      "direct_missing_install_name_preload": true,
-      "normal_app_launch_verified": false,
+      "native_import_redirection": false,
       "included_in_omnikit_deb": false,
-      "evidence": [
-        "tools/research/observation-probe",
-        "tools/research/observation-probe/test-module-device.sh"
+      "dir": "Tweaks/Compatibility/SwiftCore/Metadata"
+    },
+    {
+      "id": "swiftcore-static-arrays",
+      "source_install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "replacement_kind": "materializing static array storage and Foundation bridge",
+      "target_os_profile": "iPadOS 16.7.16",
+      "architecture": "arm64",
+      "behavioral_probe_passed": true,
+      "swift_abi_equivalence_verified": false,
+      "native_import_redirection": false,
+      "included_in_omnikit_deb": false,
+      "dir": "Tweaks/Compatibility/SwiftCore",
+      "notes": "Element values, counts, copies, slices, reverse bridges and release checked in OmniDirect; AnyObject slow path still rejects-by-type incorrectly in the research prototype."
+    },
+    {
+      "id": "swiftui-two-value-onchange",
+      "source_install_name": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "replacement_kind": "app-level and separately linked modifier",
+      "target_os_profile": "iPadOS 16.7.16",
+      "architecture": "arm64",
+      "behavioral_probe_passed": true,
+      "apple_reference": "simulator 18.5 build 22F77",
+      "device_runs": [
+        "55065",
+        "55089",
+        "55105"
       ],
-      "public_corpus_absolute_dependency": {
-        "builds_checked": 7,
-        "required_by": [
-          "com.liuliuya.PiliNative"
-        ],
-        "evidence": "docs/research/public-ios16-paths/lilite.json",
-        "level": "load command and path absence; no runtime binding"
-      },
-      "new_sdk_client_control": {
-        "sdk": "iPhoneOS 26.5",
-        "target": "arm64 iOS 17.0",
-        "device": "iPadOS 16.7.16",
-        "positive": "tracking and mutation passed with experimental dylib via DYLD_LIBRARY_PATH",
-        "negative": "dyld reported missing libswiftObservation without library path",
-        "scope": "one independently built client; not complete ABI or SwiftUI integration",
-        "evidence": "tools/research/observation-probe/test-sdk-client-device.sh"
-      },
-      "included_in_experimental_deb": true,
-      "xonora_coverage": {
-        "build": "1.0.8 (1)",
-        "main_image_import_names": 8,
-        "missing_export_names": 0,
-        "evidence": "docs/research/xonora-observation-coverage-2026-12-07.json",
-        "scope": "symbol-name comparison only"
-      }
+      "swift_abi_equivalence_verified": false,
+      "native_import_redirection": false,
+      "included_in_omnikit_deb": false,
+      "dir": "tools/research/onchange-probe",
+      "notes": "23 steps, 14 callbacks and render offsets match the frozen reference; cannot satisfy apps bound to SwiftUI onChange and its opaque descriptor."
+    },
+    {
+      "id": "symbols-claude-main",
+      "source_install_name": "/System/Library/Frameworks/Symbols.framework/Symbols",
+      "replacement_kind": "packaged adapter with observed Swift types",
+      "target_os_profile": "iPadOS 16.7.16",
+      "architecture": "arm64",
+      "exports_observed_in_claude": 16,
+      "exports_observed_in_widget": 21,
+      "behavioral_probe_passed": true,
+      "swift_abi_equivalence_verified": false,
+      "app_launch_verified": false,
+      "included_in_omnikit_deb": false,
+      "dir": "Tweaks/Compatibility/Symbols",
+      "notes": "Value semantics checked for 27 VariableColor combinations and three transitions in OmniDirect; no on-device animation."
     },
     {
       "id": "symbols-sora-subset",
@@ -162,18 +242,16 @@
       }
     },
     {
-      "id": "foundation-urlcomponents-encoding-invalid-characters",
-      "source_install_name": "/System/Library/Frameworks/Foundation.framework/Foundation",
-      "replacement_kind": "not implemented",
+      "id": "synchronization-metadata",
+      "source_install_name": "/usr/lib/swift/libswiftSynchronization.dylib",
+      "replacement_kind": "metadata and layout adapter (Swift 6 and Swift 5.8 builds)",
       "target_os_profile": "iPadOS 16.7.16",
       "architecture": "arm64",
-      "sora_import_observed_as_missing": true,
-      "ios_18_reference_behavior_verified": false,
-      "normal_app_launch_verified": false,
-      "evidence": [
-        "docs/research/sora-runtime-compatibility.md",
-        "tools/research/foundation-url-probe"
-      ]
+      "exports_observed_in_claude": 8,
+      "behavioral_probe_passed": true,
+      "swift_abi_equivalence_verified": false,
+      "included_in_omnikit_deb": false,
+      "dir": "Tweaks/Compatibility/Synchronization"
     }
   ],
   "profiles": [
