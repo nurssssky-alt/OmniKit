@@ -87,7 +87,7 @@ jobs:
             ${{ runner.temp }}/clients/native.txt
             ${{ runner.temp }}/clients/simulator.txt
   check-exports:
-    if: ${{ !inputs.clients_only }}
+    if: ${{ !inputs.clients_only && !inputs.deployment_matrix && !inputs.onchange_only }}
     needs: sdk-clients
     runs-on: ubuntu-24.04
     timeout-minutes: 30
