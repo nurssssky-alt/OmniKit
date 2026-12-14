@@ -7,6 +7,15 @@ from compare import compare, FALLBACK
 
 
 class ComparisonTests(unittest.TestCase):
+    def test_separate_provider(self):
+        native = json.loads(Path(__file__).with_name('apple-18.5.json').read_text())
+        fallback = dict(native, reference=FALLBACK)
+        provider = dict(native, reference='ProbeProvider.probeChange')
+        compare(native, fallback, provider)
+        for invalid in (fallback, native, dict(provider, completed=False)):
+            with self.assertRaises(ValueError):
+                compare(native, fallback, invalid)
+
     def test_trace_contract(self):
         native = json.loads(Path(__file__).with_name('apple-18.5.json').read_text())
         control = dict(native, reference=FALLBACK)

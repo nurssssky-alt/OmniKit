@@ -34,6 +34,8 @@ jobs:
           bash simulator.sh "$out/native" native
           bash simulator.sh "$out/fallback" fallback
           python3 compare.py "$out/native/trace.json" "$out/fallback/trace.json"
+          bash simulator.sh "$out/provider" provider
+          python3 compare.py "$out/native/trace.json" "$out/fallback/trace.json" "$out/provider/trace.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

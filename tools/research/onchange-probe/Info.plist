@@ -1,0 +1,11 @@
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>ChangeProbe</string>
+<key>CFBundleIdentifier</key><string>com.nurssssky.omnikit.changeprobe.fallback</string>
+<key>CFBundleName</key><string>ChangeProbe</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleShortVersionString</key><string>1.0</string>
+<key>MinimumOSVersion</key><string>16.0</string>
+<key>UIDeviceFamily</key><array><integer>2</integer></array>
+<key>UILaunchScreen</key><dict/>
+</dict></plist>

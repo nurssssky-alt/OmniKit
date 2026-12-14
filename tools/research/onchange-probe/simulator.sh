@@ -11,6 +11,10 @@ case "$mode" in
         minimum=16.0
         flags=(-D OD_FALLBACK "$here/TwoValueOnChange.swift")
         ;;
+    provider)
+        minimum=16.0
+        flags=(-D OD_PROVIDER)
+        ;;
     *) exit 2 ;;
 esac
 mkdir -p "$out"
@@ -20,7 +24,24 @@ mkdir "$app"
 id=com.nurssssky.omnikit.changeprobe.$mode
 sdk=$(xcrun --sdk iphonesimulator --show-sdk-path)
 [[ $(xcrun --sdk iphonesimulator --show-sdk-version) == 18.5 ]]
+if [[ $mode == provider ]]; then
+    mkdir "$app/Frameworks"
+    lib="$app/Frameworks/libProbeProvider.dylib"
+    xcrun swiftc -sdk "$sdk" -target "$(uname -m)-apple-ios$minimum-simulator" \
+        -parse-as-library -enable-library-evolution -emit-library -emit-module \
+        -module-name ProbeProvider -emit-module-path "$work/ProbeProvider.swiftmodule" \
+        -Xlinker -install_name -Xlinker @rpath/libProbeProvider.dylib \
+        "$here/Provider.swift" "$here/TwoValueOnChange.swift" -o "$lib"
+    codesign -f -s - "$lib"
+    flags+=(-I "$work" "$lib" -Xlinker -rpath -Xlinker @executable_path/Frameworks)
+fi
 xcrun swiftc -parse-as-library -sdk "$sdk" -target "$(uname -m)-apple-ios$minimum-simulator" ${flags[@]+"${flags[@]}"} "$here/Reference.swift" -o "$app/ChangeProbe"
+if [[ $mode == provider ]]; then
+    xcrun nm -um "$app/ChangeProbe" > "$out/imports.txt"
+    grep -E 'probeChange.*F \(from libProbeProvider\)$' "$out/imports.txt"
+    grep -E 'probeChange.*FQOMQ \(from libProbeProvider\)$' "$out/imports.txt"
+    if grep -E '8onChange|9onReceive|TwoValueOnChange' "$out/imports.txt"; then exit 1; fi
+fi
 cat > "$app/Info.plist" <<EOF
 <plist version="1.0"><dict>
 <key>CFBundleExecutable</key><string>ChangeProbe</string>

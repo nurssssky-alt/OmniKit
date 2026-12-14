@@ -16,6 +16,9 @@ import Foundation
 import os
 import QuartzCore
 import SwiftUI
+#if OD_PROVIDER
+import ProbeProvider
+#endif
 
 // MARK: - Trace document
 
@@ -513,7 +516,9 @@ extension View {
         initial: Bool,
         deliver: @escaping (Value, Value) -> Void
     ) -> some View {
-        #if OD_FALLBACK
+        #if OD_PROVIDER
+        probeChange(of: value, initial: initial, deliver)
+        #elseif OD_FALLBACK
         modifier(TwoValueOnChange(value: value, initial: initial, action: deliver))
         #else
         onChange(of: value, initial: initial) { old, new in
@@ -523,7 +528,9 @@ extension View {
     }
 }
 
-#if OD_FALLBACK
+#if OD_PROVIDER
+private let probeImplementation = "ProbeProvider.probeChange"
+#elseif OD_FALLBACK
 private let probeImplementation = "OmniKit.TwoValueOnChange"
 #else
 private let probeImplementation = "onChange(of:initial:)"

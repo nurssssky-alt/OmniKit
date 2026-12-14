@@ -31,9 +31,15 @@ def events(trace, implementation):
     return result
 
 
-def compare(native, fallback):
+PROVIDER = 'ProbeProvider.probeChange'
+
+
+def compare(native, fallback, provider=None):
     baseline = events(json.loads(Path(__file__).with_name('apple-18.5.json').read_text()), NATIVE)
-    for trace, name in [(native, NATIVE), (fallback, FALLBACK)]:
+    traces = [(native, NATIVE), (fallback, FALLBACK)]
+    if provider is not None:
+        traces.append((provider, PROVIDER))
+    for trace, name in traces:
         actual = events(trace, name)
         if len(actual) != 23 or len(actual) != len(baseline):
             raise ValueError(f'{name}: incomplete matrix ({len(actual)} steps)')
@@ -43,5 +49,8 @@ def compare(native, fallback):
 
 
 if __name__ == '__main__':
-    compare(*(json.loads(Path(path).read_text()) for path in sys.argv[1:]))
+    traces = [json.loads(Path(path).read_text()) for path in sys.argv[1:]]
+    if any(not isinstance(trace, dict) for trace in traces):
+        raise ValueError('Expected JSON trace objects')
+    compare(*traces)
     print('PASS: 23 steps matched Apple callback pairs and weak lifetime')

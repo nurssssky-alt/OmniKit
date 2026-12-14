@@ -1,0 +1,25 @@
+# Separate-module opaque types on iPadOS 16.7.16
+
+On iPad6,4 the Swift 5.8 / iPhoneOS16.5.sdk arm64 controls targeted iOS 16.0. These were temporary command-line clients run as mobile, not an update to ChangeProbe or OmniKit. Local and remote SHA-256 values matched before execution. Temporary device directories were removed.
+
+- `tools/research/swift-metadata-probe/OpaqueClient.swift` linked against a separately compiled library-evolution `OpaqueProvider.swift`. Both `-Onone` and `-O` printed `PASS: opaque conformance`. In addition to protocol dispatch, preconditions checked the concrete metadata of ProbeValue, equal identity for two array values and distinct identity for String. `test-opaque-client-host.sh` is a Linux control, not a device runner.
+- `tools/research/onchange-probe/check-opaque.sh` compiled a separate SwiftUI client and provider using the actual TwoValueOnChange modifier. Set OPAQUE_OUT to a new absolute directory to retain the two objects. The script alone tests imports and definitions, not execution. A negative control filtering FQOMQ out of provider symbols was rejected.
+- For the device run, linked Provider.o as `@executable_path/libProbeProvider.dylib` and Client.o against it. With LLD and disabled autolinking, include the Swift overlays named in both objects' `__swift_FORCE_LOAD_$_swift*` references, plus SwiftUI, Combine, Foundation, swiftFoundation, swiftCore, swift_Concurrency, System and objc. Omitting the overlays failed at link time. `llvm-nm -um` attributed probeChange and its FQOMQ descriptor to libProbeProvider and swift_getOpaqueTypeConformance to libswiftCore. Output: `PASS: probeChange opaque metadata identity`. The two Int values yielded identical return metadata; String yielded different metadata.
+
+Reproduction on Linux (Swift 5.8, iPhoneOS16.5.sdk): set SWIFTC, SWIFT_RESOURCE_DIR and SDKROOT for the cross-toolchain, then run `NM=llvm-nm LD64_LLD=ld64.lld OPAQUE_OUT="$(mktemp -d)/out" bash tools/research/onchange-probe/check-opaque.sh`. The script saves unsigned binaries and bindings. After the same local test signing, the rebuild matched both device inputs byte for byte:
+
+- ProbeClient: `9db01eafadebc3a7a391c4dcfc96c72edf837dc6903e0082119f218adf72da66`
+- libProbeProvider.dylib: `373fb0ef49d199d5d72041fde7a7afed33108e6f355ffaede3d74dfdb152a672`
+This is the system iOS 16 runtime with our own provider. It does not exercise swift_getOpaqueTypeConformance2, establish Apple's onChange descriptor compatibility, or render the views. The event tests in ChangeProbe are separate evidence.
+## Explicit initial argument control
+
+Repeat the Linux command above with `OD_INITIAL=1` and a new output directory. The original control hard-coded `initial: true` and omitted the Bool parameter. The second version takes `of:initial:_:` and passes the flag through. The mangled suffix after the method name matches both the two-value function and its opaque descriptor in `docs/research/claude-ios16-imports-2026-12-06.json`. The full symbols differ: the extension belongs to ProbeProvider and the method is named probeChange. This is a signature comparison, not a binary replacement.
+
+The linked test printed `PASS: probeChange opaque metadata identity` on the same iPad as mobile. Int with true and Int with false had equal metadata; String with true differed. No callback delivery is inferred from this non-rendering check. Verified signed SHA-256 before execution: `ProbeClient` `54de5f9b6fbd75379d111b13f488626c0fc49f85e88c7e618d6145eadd7636ac`, `libProbeProvider.dylib` `42567cc17a7cf72fccaa322d6f7d1be31abf6023def850d8adf6a8f2b41ceeb8`. Removed both temporary files and their directory.
+## Full app with embedded provider
+
+On 2026-12-14, built with OD_INITIAL=1 as above. The full UIKit-hosted SwiftUI app imports both probeChange and its FQOMQ descriptor from `@rpath/libProbeProvider.dylib` using `@executable_path/Frameworks`. The command-line control still uses its own sibling library. Signed and installed the app using xtool with the existing ChangeProbe fallback ID on iPad6,4 (16.7.16, 20H392). This replaced only the test app. No new simulator result is claimed.
+
+System launches: 55065 after installation, then 55089 and 55105 after terminating the preceding ChangeProbe process. The latter two writes advanced trace mtime to 1797256285 and 1797256293. All three local `packages/onchange-provider-device/<pid>.json` files are byte-identical (SHA-256 `3884e545705bd29b0d06bf6470bdbcee78d31993d6c645f7bb0f79cfb667adc9`). PID is external evidence, not a JSON field. `compare.py` compared each `ProbeProvider.probeChange` trace with `apple-18.5.json` and the previous inline `manual.json`: 23 steps, 14 ordered callbacks per run and matching weak lifetime samples. SpringBoard PID stayed 36655; no ChangeProbe crash reports found.
+
+Installed SHA-256: ChangeProbe `4cad5fce26f56d1f02fed486335565ca6902de79a4216f85a584df3218223977`, embedded library `d76f7601973098a7280d83202af1068e91977db7eece9d79cc43d2aea0495c1c`. This tests explicit linkage in our own app, not automatic resolution of existing SwiftUI imports.
