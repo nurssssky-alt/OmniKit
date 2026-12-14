@@ -15,6 +15,10 @@ on:
         description: Include the arm64 static storage experiment for explicitly linked clients
         type: boolean
         default: false
+      deployment_matrix:
+        description: Compile the deployment-target matrix (iOS 16/17/18, -Onone/-O) with Xcode Swift
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -42,8 +46,24 @@ jobs:
           name: onchange-reference
           path: ${{ runner.temp }}/onchange
           if-no-files-found: error
+  deployment-matrix:
+    if: inputs.deployment_matrix
+    runs-on: macos-15
+    timeout-minutes: 10
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile deployment matrix
+        run: bash tools/research/deployment-matrix/swift6-matrix.sh "$RUNNER_TEMP/matrix"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deployment-matrix
+          retention-days: 7
+          if-no-files-found: error
+          path: ${{ runner.temp }}/matrix
   sdk-clients:
-    if: ${{ !inputs.onchange_only }}
+    if: ${{ !inputs.onchange_only && !inputs.deployment_matrix }}
     runs-on: macos-15
     timeout-minutes: 10
     env:
