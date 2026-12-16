@@ -14,11 +14,13 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(self.document["application"]["build"], "47469503860")
 
     def test_every_requirement_has_known_stage(self):
-        stages = {"implemented", "binding_target", "unclassified", "missing_image", "missing_strong"}
+        stages = {"implemented", "binding_target", "unclassified", "missing_image", "missing_strong", "research_candidate"}
         for entry in self.document["requirements"]:
             self.assertIn(entry["stage"], stages, entry)
             self.assertIn(entry["requirement"], {"strong", "weak"}, entry)
             self.assertEqual(entry["stage"] == "implemented", bool(entry["adapters"]), entry)
+            if entry["stage"] == "research_candidate":
+                self.assertTrue(entry.get("candidate"), entry)
 
     def test_missing_images_are_recorded_once(self):
         paths = [image["path"] for image in self.document["missing_images"]]

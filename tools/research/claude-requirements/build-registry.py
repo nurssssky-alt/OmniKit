@@ -25,6 +25,18 @@ ADAPTERS = {
     "SwiftCore.StaticArrays": "Tweaks/Compatibility/SwiftCore/exports.txt",
 }
 
+# Research candidates that already implement a required symbol in a probe
+# directory (not packaged). Mapping is by mangled-symbol prefix or exact name.
+RESEARCH_CANDIDATES = {
+    "array-specialization-probe": (
+        "tools/research/array-specialization-probe/README.md",
+        ("_ArrayBuffer", "ContiguousArray", "_makeUniqueAndReserveCapacityIfNotUnique",
+         "_createNewBuffer", "_appendElementAssumeUniqueAndCapacity", "_consumeAndCreateNew",
+         "_copyContents", "_getElementSlowPath", "_reserveCapacityAssumingUniqueBuffer",
+         "_endMutation", "reserveCapacity"),
+    ),
+}
+
 # Packaged install names for absent images.
 IMAGE_ADAPTERS = {
     "/System/Library/Frameworks/Symbols.framework/Symbols": "libOmniKitSymbols.dylib",
@@ -75,6 +87,21 @@ def main():
         for kind, key in (("strong", "unresolved_strong"), ("weak", "unresolved_weak_only")):
             for symbol in report.get(key, []):
                 owners = owner(symbol, exports)
+                candidate = None
+                for name, (_readme, marks) in RESEARCH_CANDIDATES.items():
+                    if any(m in symbol for m in marks):
+                        candidate = name
+                        break
+                if candidate and not owners:
+                    requirements.append({
+                        "library": library,
+                        "symbol": symbol,
+                        "requirement": kind,
+                        "stage": "research_candidate",
+                        "candidate": candidate,
+                        "adapters": [],
+                    })
+                    continue
                 exact = symbol.lstrip("_")
                 stage = "binding_target" if any(
                     exact in names for names in exports.values()) and not owners else (

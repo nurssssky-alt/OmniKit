@@ -7423,70 +7423,80 @@
       "library": "libswiftCore",
       "symbol": "$sSa16_createNewBuffer14bufferIsUnique15minimumCapacity13growForAppendySb_SiSbtFyXl_Ts5",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "research_candidate",
+      "candidate": "array-specialization-probe",
       "adapters": []
     },
     {
       "library": "libswiftCore",
       "symbol": "$sSa37_appendElementAssumeUniqueAndCapacity_03newB0ySi_xntFyXl_Ts5",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "research_candidate",
+      "candidate": "array-specialization-probe",
       "adapters": []
     },
     {
       "library": "libswiftCore",
       "symbol": "$ss12_ArrayBufferV13_copyContents12initializings16IndexingIteratorVyAByxGG_SitSryxG_tFyXl_Ts5",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "research_candidate",
+      "candidate": "array-specialization-probe",
       "adapters": []
     },
     {
       "library": "libswiftCore",
       "symbol": "$ss12_ArrayBufferV19_getElementSlowPathyyXlSiFyXl_Ts5",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "research_candidate",
+      "candidate": "array-specialization-probe",
       "adapters": []
     },
     {
       "library": "libswiftCore",
       "symbol": "$ss12_ArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtFyXl_Ts5",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "research_candidate",
+      "candidate": "array-specialization-probe",
       "adapters": []
     },
     {
       "library": "libswiftCore",
       "symbol": "$ss15ContiguousArrayV034_makeUniqueAndReserveCapacityIfNotD0yyFyXl_Ts5",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "research_candidate",
+      "candidate": "array-specialization-probe",
       "adapters": []
     },
     {
       "library": "libswiftCore",
       "symbol": "$ss15ContiguousArrayV12_endMutationyyFyXl_Ts5",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "research_candidate",
+      "candidate": "array-specialization-probe",
       "adapters": []
     },
     {
       "library": "libswiftCore",
       "symbol": "$ss15ContiguousArrayV15reserveCapacityyySiFyXl_Ts5",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "research_candidate",
+      "candidate": "array-specialization-probe",
       "adapters": []
     },
     {
       "library": "libswiftCore",
       "symbol": "$ss15ContiguousArrayV36_reserveCapacityAssumingUniqueBuffer8oldCountySi_tFyXl_Ts5",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "research_candidate",
+      "candidate": "array-specialization-probe",
       "adapters": []
     },
     {
       "library": "libswiftCore",
       "symbol": "$ss15ContiguousArrayV37_appendElementAssumeUniqueAndCapacity_03newD0ySi_xntFyXl_Ts5",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "research_candidate",
+      "candidate": "array-specialization-probe",
       "adapters": []
     },
     {
@@ -7502,7 +7512,8 @@
       "library": "libswiftCore",
       "symbol": "$ss22_ContiguousArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtFyXl_Ts5",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "research_candidate",
+      "candidate": "array-specialization-probe",
       "adapters": []
     },
     {
@@ -7704,7 +7715,8 @@
     "SwiftUI:weak:unclassified": 174,
     "UIKit:strong:unclassified": 186,
     "UIKit:weak:unclassified": 28,
-    "libswiftCore:strong:unclassified": 30,
+    "libswiftCore:strong:unclassified": 19,
+    "libswiftCore:strong:research_candidate": 11,
     "libswiftCore:strong:implemented": 6,
     "libswiftCore:weak:unclassified": 4,
     "missing_images": 9
