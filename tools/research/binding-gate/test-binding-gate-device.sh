@@ -6,14 +6,15 @@
 # Variants share one client object compiled from client.c:
 #   A  client-system   bound to /usr/lib/swift/libswiftCore.dylib  (control)
 #   B  client-explicit linked with the adapter as its provider       (control)
-#   C  client-system   + DYLD_INSERT_LIBRARIES of the adapter named
-#                      /usr/lib/swift/libswiftCore.dylib            (route 1)
-#   D  client-system   + adapter on DYLD_LIBRARY_PATH                (route 2)
-#   E  client-explicit linked against a wrong-name provider          (negative)
+#   C  client-system   + DYLD_INSERT_LIBRARIES of the provider.
+#   D  client-system   + provider directory on DYLD_LIBRARY_PATH.
+#   E  client-explicit linked against a wrong provider whose exports are
+#      deliberately wrong; it must fail the lookup comparison (negative).
+#   G  client-system   + both override variables at once.
 #
 # A must fail with the missing symbol on a system that lacks it; B must pass;
-# E is the wrong-provider control. C and D are the only results that say
-# anything about the binding problem, and they are reported, not asserted.
+# E must fail. C, D and G report whether a loader override can redirect a
+# dependency that already names /usr/lib/swift/libswiftCore.dylib.
 #
 # Usage: test-binding-gate-device.sh [ssh-host]      (default: ipad)
 set -eu
@@ -34,8 +35,8 @@ newstub="$here/sdk-stub/usr/lib/swift/libswiftCore.tbd"
 sysstub="$sdk/usr/lib/swift/libswiftCore.tbd"
 
 # A must fail with the missing symbol on a system that lacks it; B must pass;
-# E is the wrong-provider control. C and D are the only results that say
-# anything about the binding problem, and they are reported, not asserted.
+# E must fail. C, D and G report whether a loader override can redirect a
+# dependency that already names /usr/lib/swift/libswiftCore.dylib.
 #
 # Usage: test-binding-gate-device.sh [ssh-host]      (default: ipad)
 set -eu
@@ -77,13 +78,17 @@ compile "$here/adapter.c" "$out/adapter.o"
 compile "$here/client.c" "$out/client.o"
 
 link "$out/adapter.o" "$sysstub" -dylib -install_name @rpath/libOmniKitCore.dylib -o "$out/libOmniKitCore.dylib"
-link "$out/adapter.o" "$sysstub" -dylib -install_name @rpath/libWrongProvider.dylib -o "$out/libWrongProvider.dylib"
+compile "$here/wrong.c" "$out/wrong.o"
+link "$out/wrong.o" -dylib -install_name @rpath/libWrongProvider.dylib -o "$out/libWrongProvider.dylib"
 
 # A: the client names only libswiftCore, exactly like a third-party binary.
 link "$out/client.o" "$newstub" "$sysstub" -o "$out/client-system"
-# B/E: the client names a provider library as a dependency.
-link "$out/client.o" "$out/libOmniKitCore.dylib" "$newstub" "$sysstub" -o "$out/client-explicit"
-link "$out/client.o" "$out/libWrongProvider.dylib" "$newstub" "$sysstub" -o "$out/client-wrong"
+# B/E: the client names a provider library as a dependency, found through an
+# LC_RPATH equal to its own directory (the same layout as an app's Frameworks).
+link "$out/client.o" "$out/libOmniKitCore.dylib" "$newstub" "$sysstub" \
+    -rpath @executable_path -o "$out/client-explicit"
+link "$out/client.o" "$out/libWrongProvider.dylib" "$newstub" "$sysstub" \
+    -rpath @executable_path -o "$out/client-wrong"
 
 # The system-bound control must really name libswiftCore for the new symbol.
 ${OBJDUMP:-llvm-objdump} --macho --lazy-bind "$out/client-system" 2>/dev/null |
@@ -100,21 +105,27 @@ scp -O "$out/client-system" "$out/client-explicit" "$out/client-wrong" \
     "$out/libOmniKitCore.dylib" "$out/libWrongProvider.dylib" "$host:$remote/"
 ssh "$host" "chmod 755 $remote/*" 
 
-ssh "$host" "PROBE_DIR=$remote /var/jb/bin/sh -s" <<'REMOTE'
+cat > "$out/remote.sh" <<'REMOTE'
 set -u
 run() {
-    label=$1
-    shift
-    output=$("$@" 2>&1)
-    status=$?
-    first=$(printf '%s' "$output" | head -1)
+    label="$1"
+    command="$2"
+    output=$(/var/jb/usr/bin/su mobile -c "$command; echo __RC__=\$?" 2>&1)
+    status=$(printf '%s\n' "$output" | sed -n 's/^__RC__=//p' | tail -1)
+    first=$(printf '%s\n' "$output" | grep -v '^__RC__=' | head -1)
     echo "$label: exit=$status $first"
 }
-as_mobile() { /var/jb/usr/bin/su mobile -c "$1"; }
 
-run A-control      as_mobile "$PROBE_DIR/client-system"
-run B-explicit     as_mobile "$PROBE_DIR/client-explicit"
-run E-wrong        as_mobile "$PROBE_DIR/client-wrong"
-run C-insert-named as_mobile "DYLD_INSERT_LIBRARIES=$PROBE_DIR/libOmniKitCore.dylib $PROBE_DIR/client-system"
-run D-library-path as_mobile "DYLD_LIBRARY_PATH=$PROBE_DIR $PROBE_DIR/client-system"
+# A: the client names only libswiftCore and must fail on iOS 16.
+# B: the same source names our provider; it must pass.
+# E: the same source names a wrong provider with a sentinel; it must fail.
+# C/D/G: can a runtime override redirect a dependency that names libswiftCore?
+run A-control      "$PROBE_DIR/client-system"
+run B-explicit     "$PROBE_DIR/client-explicit"
+run E-wrong        "$PROBE_DIR/client-wrong"
+run C-insert-named "DYLD_INSERT_LIBRARIES=$PROBE_DIR/libOmniKitCore.dylib $PROBE_DIR/client-system"
+run D-library-path "DYLD_LIBRARY_PATH=$PROBE_DIR $PROBE_DIR/client-system"
+run G-both-paths   "DYLD_LIBRARY_PATH=$PROBE_DIR DYLD_INSERT_LIBRARIES=$PROBE_DIR/libOmniKitCore.dylib $PROBE_DIR/client-system"
 REMOTE
+scp -O "$out/remote.sh" "$host:$remote/remote.sh"
+ssh "$host" "PROBE_DIR=$remote /var/jb/bin/sh $remote/remote.sh"
