@@ -13,16 +13,18 @@ only tracks progress. Update it in the same commit as the work it records.
   delivering the right pairs in the wrong render pass is rejected.
 - [x] `packages/onchange-*` traces re-checked against the frozen Apple
   baseline with the stricter comparator.
-- [ ] Adapter catalog refreshed against current module contents.
-- [ ] Reader-facing index updated with the current device results.
+- [x] Adapter catalog refreshed against current module contents (`docs/research/adapter-catalog.json`, commit 61f4f91).
+- [x] Reader-facing index updated with the current device results.
 
 ## 1. Claude incompatibility map
 
 - [x] Bundle inventory, import survey and path survey exist under
   `docs/research/claude-*`, recorded for build `47469503860`.
-- [ ] One consolidated machine-readable registry: image, library, symbol,
-  required/weak, iOS 16 availability, OmniKit owner, evidence stage.
-- [ ] Registry distinguishes `missing image`, `missing strong symbol`,
+- [x] One consolidated machine-readable registry (`docs/research/claude-requirements.json`,
+  built by `tools/research/claude-requirements/build-registry.py`, tested by
+  `test_registry.py`): image, required/weak, iOS 16 availability, OmniKit
+  owner, evidence stage.
+- [x] Registry distinguishes `missing image`, `missing strong symbol`,
   `binding target` and `behavior` failures.
 
 ## 2. iOS 16/17/18 comparison
@@ -31,17 +33,23 @@ only tracks progress. Update it in the same commit as the work it records.
   18 stopped on `swift_getTypeByMangledNameInContext2`.
 - [x] `swift_getTypeByMangledNameInContext` → `...InContext2` at 16→17 and
   `__StaticArrayStorage` / `__swiftImmortalRefCount` at 17→18 recorded.
-- [ ] Optimized vs `-Onone` comparison for the same client.
+- [x] Optimized vs `-Onone` comparison for the same client under Swift 5.8: identical imports (`tools/research/deployment-matrix/`). Xcode Swift matrix job still never ran (macOS runners cancelled without steps).
 
 ## 3. Binding architecture (P0 gate)
 
 - [x] Provider selection must be proven on owned fixtures; equals
   `tools/research/swift-metadata-probe/test-system-bind-device.sh`, which
   fails with a system-bound import even with the adapter inserted.
-- [ ] `OmniLink` fixture matrix A–E (system-only, failing, explicit, selected,
-  wrong-provider).
-- [ ] Decision record: supported route for an already-linked third-party app
-  or an explicit platform limitation.
+- [x] `OmniLink` fixture matrix A–E, plus G, executed on iPadOS 16.7.16
+  (`tools/research/binding-gate/README.md`, commit 410246c): A fails with
+  `missing symbol called`; B passes; E fails the lookup comparison; C, D and G
+  fail, so no runtime override redirects an import naming
+  `/usr/lib/swift/libswiftCore.dylib`.
+- [x] Decision record: **blocked for already-linked third-party binaries.** The
+  only demonstrated route is a client linked against the OmniKit provider (B);
+  automatic redirection of system-bound imports is recorded as a platform
+  limitation, not as a pending implementation. Claude tests (sections 23-25)
+  therefore remain blocked.
 
 ## 4-21. Adapters, tests, tooling
 
