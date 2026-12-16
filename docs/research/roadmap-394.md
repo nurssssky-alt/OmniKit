@@ -24,8 +24,10 @@ only tracks progress. Update it in the same commit as the work it records.
   built by `tools/research/claude-requirements/build-registry.py`, tested by
   `test_registry.py`): image, required/weak, iOS 16 availability, OmniKit
   owner, evidence stage.
-- [x] Registry distinguishes `missing image`, `missing strong symbol`,
-  `binding target` and `behavior` failures.
+- [x] Registry distinguishes `missing_image`, `binding_target`, `unclassified`
+  and `research_candidate`: 11 Array/ContiguousArray strong symbols already
+  have a probe implementation in `tools/research/array-specialization-probe/`,
+  recorded as candidates, not as packaged compatibility.
 
 ## 2. iOS 16/17/18 comparison
 
