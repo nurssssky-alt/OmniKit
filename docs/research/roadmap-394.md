@@ -56,6 +56,11 @@ only tracks progress. Update it in the same commit as the work it records.
   automatic redirection of system-bound imports is recorded as a platform
   limitation, not as a pending implementation. Claude tests (sections 23-25)
   therefore remain blocked.
+- [x] Last variant closed: an insert image named `/usr/lib/swift/libswiftCore.dylib`
+  exporting only our six symbols makes dyld require the whole SwiftCore surface
+  from it and fails on `_$sBOWV` (`tools/research/core-insert-probe/`,
+  commit d2c3163). A complete replacement would need the full ABI surface,
+  which the earlier ~2.3 GiB shared-cache test showed is not loadable here.
 
 ## 4-21. Adapters, tests, tooling
 
