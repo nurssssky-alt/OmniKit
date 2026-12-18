@@ -35,7 +35,11 @@ only tracks progress. Update it in the same commit as the work it records.
   18 stopped on `swift_getTypeByMangledNameInContext2`.
 - [x] `swift_getTypeByMangledNameInContext` → `...InContext2` at 16→17 and
   `__StaticArrayStorage` / `__swiftImmortalRefCount` at 17→18 recorded.
-- [x] Optimized vs `-Onone` comparison for the same client under Swift 5.8: identical imports (`tools/research/deployment-matrix/`). Xcode Swift matrix job still never ran (macOS runners cancelled without steps).
+- [x] Optimized vs `-Onone` comparison for the same client under Swift 5.8: identical imports (`tools/research/deployment-matrix/`).
+- [x] Xcode Swift 18.5 matrix (manual CI run 49873075379, `deployment_matrix=true`, success) for the same source at iOS 16/17/18 × `-Onone`/`-O`:
+  - `-Onone`: iOS 16 uses `...InContextInMetadataState`; iOS 17 and 18 use `...InContextInMetadataState2`;
+  - `-O`: iOS 16 uses `...InContext` and `swift_initStaticObject`; iOS 17 uses `...InContext2` and `swift_initStaticObject`; iOS 18 adds `_$ss20__StaticArrayStorageCN` and `__swiftImmortalRefCount` and drops `swift_initStaticObject`; all optimized builds reference `_$ss23_ContiguousArrayStorageCMn`.
+  - Artifact `deployment-matrix` of that run was downloaded and inspected with `llvm-nm -u`; `summary.json` written by the script is empty (`configs: []`) because the summary was built incorrectly — the table and objects are authoritative.
 
 ## 3. Binding architecture (P0 gate)
 
