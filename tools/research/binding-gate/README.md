@@ -60,3 +60,30 @@ by any runtime mechanism tested here. Any plan that assumes automatic
 redirection of third-party system imports must rely on a different, untested
 mechanism or be recorded as blocked; building the client against the
 provider (variant B) is the only demonstrated path.
+
+
+## Selective import rebinding (2026-12-18)
+
+`redirect-client-fixture.py <client.o> <output>` links the plain client object
+with `ld64.lld` so that both of its SwiftCore names start out bound to
+`/usr/lib/swift/libswiftCore.dylib`, then appends an
+`LC_LOAD_DYLIB @rpath/libOmniKitCore.dylib` and re-points only
+`_swift_getTypeByMangledNameInContext2` at it. The older
+`_swift_getTypeByMangledNameInContext` stays on the system Core. The script
+requires every present target symbol to be libswiftCore-bound first and errors
+when neither is present; it only accepts the fixed input path
+`/tmp/omnikit-redirect-read/client.o`.
+
+Built output (50 KiB) run on iPadOS 16.7.16 as `mobile` with the provider
+directory on `DYLD_LIBRARY_PATH` because the executable has no `LC_RPATH`:
+
+```
+dyld[68895]: <client-redirected/bind#3> -> ... (libOmniKitCore.dylib/_swift_getTypeByMangledNameInContext2)
+dyld[68895]: <client-redirected/bind#5> -> ... (libswiftCore.dylib/_swift_getTypeByMangledNameInContext)
+PASS: newer and older context lookups agree
+RC=0
+```
+
+So a single SwiftCore import can be served by the OmniKit provider while the
+rest of the system Core keeps serving. This is a post-link rewrite of our own
+client only; it is not a mechanism that a normal App Store binary accepts.
