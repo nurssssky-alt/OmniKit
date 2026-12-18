@@ -53,6 +53,24 @@ No third-party binding change, binary replacement for SwiftUI's opaque return de
 ## Device gate
 
 The fallback output includes an unsigned `ChangeProbe.app` targeting arm64 iPadOS 16.0. Preserve executable permissions when preparing the downloaded app for signing. Do not install the simulator executable. Before any device trial, check deployment target and imports, arrange valid development signing and provisioning, then use a clean app data container. Export the newly generated completed `Documents/trace.json` and use it as the second argument to `compare.py`. Record OS, build, binary hash and cold launch results separately.
+## Manual CI run 50323674927 (onchange_only=true)
+
+On 2026-12-18 the manual `Symbols ABI` workflow ran `onchange_only=true` and
+completed successfully on `macos-15` with the iPad simulator `iOS-18-5`. The
+artifact `onchange-reference` holds three traces from one job:
+
+| Implementation | Reference string | Callbacks compared |
+| --- | --- | --- |
+| Native | `onChange(of:initial:)` | apple baseline |
+| Inline fallback | `OmniKit.TwoValueOnChange` | apple baseline |
+| Separate provider | `ProbeProvider.probeChange` | apple baseline |
+
+`compare.py native fallback provider` printed `PASS: 23 steps matched Apple
+callback pairs and weak lifetime`. The provider trace came from
+`libProbeProvider.dylib` embedded under `Frameworks`, and its imports.txt shows
+no `onChange` or `onReceive` import in the client. This reproduces the earlier
+three-device result, now in one clean CI job.
+
 ## Separate provider control
 
 `OD_INITIAL=1` with `LD64_LLD` and `OPAQUE_OUT` in [the Linux recipe](../../../docs/research/device/onchange-opaque-2026-12-13.md) also links the full `Reference.swift` UI as an unsigned arm64 executable. `app-bindings` must attribute both `probeChange` and its opaque descriptor to `libProbeProvider`. The output `ChangeProbe.app` bundles the provider under `Frameworks/` and reuses the inline test app ID. The build alone checks linkage. See the [separate provider device results](../../../docs/research/device/onchange-opaque-2026-12-13.md#full-app-with-embedded-provider) for the signed installation and callback checks.
