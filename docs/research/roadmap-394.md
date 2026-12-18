@@ -67,6 +67,11 @@ only tracks progress. Update it in the same commit as the work it records.
 Tracked per module in each `Tweaks/Compatibility/<Module>/README.md` and
 `tools/research/<probe>/README.md`; the roadmap does not duplicate them.
 
+- UIKit traits family (`UIMutableTraits` / `UITraitDefinition` /
+  `UITraitOverrides` / `UITrait*`): iOS 17+ API, absent from the iPhoneOS
+  16.5 SDK; tracked as research only in
+  `tools/research/uikit-traits-probe/README.md`.
+
 ## 22. Agents
 
 - [x] All roles pinned to `апиндекс/DeepSeek V4.1 Flash`; V4 Pro removed from
