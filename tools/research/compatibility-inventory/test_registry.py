@@ -4,6 +4,13 @@ from pathlib import Path
 
 REGISTRY = Path(__file__).resolve().parents[3] / "docs" / "research" / "claude-requirements.json"
 
+LIBRARY_PREFIXES = {
+    "SwiftUI": "SwiftUI",
+    "UIKit": "UIKit",
+    "Foundation": "Foundation",
+    "libswiftCore": "SwiftCore",
+}
+
 
 class RegistryTests(unittest.TestCase):
     def setUp(self):
@@ -21,6 +28,44 @@ class RegistryTests(unittest.TestCase):
             self.assertEqual(entry["stage"] == "implemented", bool(entry["adapters"]), entry)
             if entry["stage"] == "research_candidate":
                 self.assertTrue(entry.get("candidate"), entry)
+
+    def test_every_requirement_has_family(self):
+        for entry in self.document["requirements"]:
+            self.assertIsInstance(entry.get("family"), str, entry)
+            self.assertTrue(entry["family"], entry)
+
+    def test_families_are_scoped_by_library(self):
+        for entry in self.document["requirements"]:
+            prefix = LIBRARY_PREFIXES[entry["library"]]
+            family = entry["family"]
+            self.assertTrue(
+                family in (entry["library"], prefix) or family.startswith(prefix + "."),
+                entry,
+            )
+
+    def test_family_counts_match_requirements(self):
+        family_counts = self.document["family_counts"]
+        recomputed = {}
+        for entry in self.document["requirements"]:
+            recomputed[entry["family"]] = recomputed.get(entry["family"], 0) + 1
+        self.assertEqual(family_counts, recomputed)
+        self.assertEqual(sum(family_counts.values()), len(self.document["requirements"]))
+
+    def test_family_covers_the_roadmap_groups(self):
+        families = self.document["family_counts"]
+        expected = {
+            "SwiftUI.Scroll", "SwiftUI.Transition", "SwiftUI.Animation",
+            "SwiftUI.Environment", "SwiftUI.Visual", "SwiftUI.TextOrSubviews",
+            "SwiftUI.View", "SwiftUI.Presentation", "SwiftUI.Other",
+            "UIKit.Traits", "UIKit.ContentConfiguration", "UIKit.Pointer",
+            "UIKit.Diffable", "UIKit.ListContent", "UIKit.IndexPath", "UIKit.Menu",
+            "UIKit.Other", "Foundation.Format", "Foundation.URL", "Foundation.JSON",
+            "Foundation.Text", "SwiftCore.RangeSet", "SwiftCore.Never",
+            "SwiftCore.RuntimeFunctions", "SwiftCore.Array", "SwiftCore.String",
+            "SwiftCore.Other",
+        }
+        for name in sorted(expected):
+            self.assertIn(name, families)
 
     def test_missing_images_are_recorded_once(self):
         paths = [image["path"] for image in self.document["missing_images"]]

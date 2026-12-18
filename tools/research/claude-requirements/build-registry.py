@@ -37,6 +37,116 @@ RESEARCH_CANDIDATES = {
     ),
 }
 
+# Ordered rule table grouping requirement symbols into roadmap families. Each
+# rule is (prefix, markers, family): a symbol matches when it starts with the
+# mangled prefix and every demangled marker appears in it. The prefix is the
+# mangled form of the Swift declaration the symbol belongs to, so an extension
+# of an Objective-C class starts with the class's own mangled name
+# (`$sSo6UIMenu`). The markers are the demangled type and protocol names the
+# symbol exposes. The first matching rule wins; an unmatched symbol reports its
+# library name.
+FAMILY_RULES = {
+    "SwiftUI": (
+        ("$s7SwiftUI", ("ScrollPhase",), "SwiftUI.Scroll"),
+        ("$s7SwiftUI", ("ScrollPosition",), "SwiftUI.Scroll"),
+        ("$s7SwiftUI", ("ScrollGeometry",), "SwiftUI.Scroll"),
+        ("$s7SwiftUI", ("Transition",), "SwiftUI.Transition"),
+        ("$s7SwiftUI", ("AnyTransition",), "SwiftUI.Transition"),
+        ("$s7SwiftUI", ("Animation",), "SwiftUI.Animation"),
+        ("$s7SwiftUI", ("Spring",), "SwiftUI.Animation"),
+        ("$s7SwiftUI", ("UnitCurve",), "SwiftUI.Animation"),
+        ("$s7SwiftUI", ("Keyframe",), "SwiftUI.Animation"),
+        ("$s7SwiftUI", ("Environment",), "SwiftUI.Environment"),
+        ("$s7SwiftUI", ("EnvironmentValues",), "SwiftUI.Environment"),
+        ("$s7SwiftUI", ("MeshGradient",), "SwiftUI.Visual"),
+        ("$s7SwiftUI", ("Shader",), "SwiftUI.Visual"),
+        ("$s7SwiftUI", ("VisualEffect",), "SwiftUI.Visual"),
+        ("$s7SwiftUI", ("ColorEffect",), "SwiftUI.Visual"),
+        ("$s7SwiftUI", ("TextRenderer",), "SwiftUI.TextOrSubviews"),
+        ("$s7SwiftUI", ("TextSelection",), "SwiftUI.TextOrSubviews"),
+        ("$s7SwiftUI", ("Subview",), "SwiftUI.TextOrSubviews"),
+        ("$s7SwiftUI", ("SubviewsCollection",), "SwiftUI.TextOrSubviews"),
+        ("$s7SwiftUI", ("View",), "SwiftUI.View"),
+        ("$s7SwiftUI", ("Presentation",), "SwiftUI.Presentation"),
+        ("$s7SwiftUI", ("Sheet",), "SwiftUI.Presentation"),
+        ("$s7SwiftUI", ("Popover",), "SwiftUI.Presentation"),
+    ),
+    "UIKit": (
+        ("$s5UIKit", ("UITrait",), "UIKit.Traits"),
+        ("$s5UIKit", ("UIMutableTraits",), "UIKit.Traits"),
+        ("$s5UIKit", ("UITraitOverrides",), "UIKit.Traits"),
+        ("$s5UIKit", ("UIContentView",), "UIKit.ContentConfiguration"),
+        ("$s5UIKit", ("UIContentConfiguration",), "UIKit.ContentConfiguration"),
+        ("$s5UIKit", ("UICellConfigurationState",), "UIKit.ContentConfiguration"),
+        ("$s5UIKit", ("UIConfigurationColorTransformer",), "UIKit.ContentConfiguration"),
+        ("$s5UIKit", ("UIPointer",), "UIKit.Pointer"),
+        ("$s5UIKit", ("DiffableDataSource",), "UIKit.Diffable"),
+        ("$s5UIKit", ("NSDiffableDataSourceSnapshot",), "UIKit.Diffable"),
+        ("$s5UIKit", ("UIBackgroundConfiguration",), "UIKit.ListContent"),
+        ("$s5UIKit", ("UIListContentConfiguration",), "UIKit.ListContent"),
+        ("$s5UIKit", ("IndexPath",), "UIKit.IndexPath"),
+        ("$s10Foundation", ("IndexPath",), "UIKit.IndexPath"),
+        ("$sSo15UIBarButtonItem", ("UIBarButtonItem",), "UIKit.Menu"),
+        ("$sSo6UIMenu", ("UIMenu",), "UIKit.Menu"),
+        ("$sSo8UIAction", ("UIAction",), "UIKit.Menu"),
+    ),
+    "Foundation": (
+        ("$s10Foundation", ("FormatStyle",), "Foundation.Format"),
+        ("$s10Foundation", ("DiscreteFormatStyle",), "Foundation.Format"),
+        ("$s10Foundation", ("AnchoredRelativeFormatStyle",), "Foundation.Format"),
+        ("$s10Foundation", ("URL",), "Foundation.URL"),
+        ("$s10Foundation", ("URLComponents",), "Foundation.URL"),
+        ("$s10Foundation", ("JSONDecoder",), "Foundation.JSON"),
+        ("$s10Foundation", ("AttributedString",), "Foundation.Text"),
+        ("$s10Foundation", ("String",), "Foundation.Text"),
+    ),
+    "libswiftCore": (
+        ("$s", ("RangeSet",), "SwiftCore.RangeSet"),
+        ("$s", ("Never",), "SwiftCore.Never"),
+        ("swift_", ("swift_getExtendedFunctionTypeMetadata",), "SwiftCore.RuntimeFunctions"),
+        ("swift_", ("swift_willThrowTypedImpl",), "SwiftCore.RuntimeFunctions"),
+        ("$s", ("StaticArrayStorage",), "SwiftCore.Array"),
+        ("$s", ("ContiguousArray",), "SwiftCore.Array"),
+        ("$s", ("ArrayBuffer",), "SwiftCore.Array"),
+        ("$s", ("makeUnique",), "SwiftCore.Array"),
+        ("$s", ("createNewBuffer",), "SwiftCore.Array"),
+        ("$s", ("appendElement",), "SwiftCore.Array"),
+        ("$s", ("getElementSlowPath",), "SwiftCore.Array"),
+        ("$s", ("String",), "SwiftCore.String"),
+        ("$s", ("Unicode",), "SwiftCore.String"),
+        ("$s", ("_validate",), "SwiftCore.String"),
+    ),
+}
+
+# Family reported when a symbol carries the library's own mangled prefix but no
+# rule in FAMILY_RULES matches it.
+FAMILY_DEFAULTS = {
+    "SwiftUI": "SwiftUI.Other",
+    "UIKit": "UIKit.Other",
+    "Foundation": "Foundation.Other",
+    "libswiftCore": "SwiftCore.Other",
+}
+
+# Mangled prefix each library's own Swift symbols start with.
+LIBRARY_PREFIXES = {
+    "SwiftUI": "$s7SwiftUI",
+    "UIKit": "$s5UIKit",
+    "Foundation": "$s10Foundation",
+    "libswiftCore": "$ss",
+}
+
+
+def family(library, symbol):
+    for prefix, markers, name in FAMILY_RULES.get(library, ()):
+        if symbol.startswith(prefix) and all(marker in symbol for marker in markers):
+            return name
+    if symbol.startswith(LIBRARY_PREFIXES.get(library, "")):
+        return FAMILY_DEFAULTS[library]
+    if library == "libswiftCore" and symbol.startswith("swift_"):
+        return library
+    return library
+
+
 # Packaged install names for absent images.
 IMAGE_ADAPTERS = {
     "/System/Library/Frameworks/Symbols.framework/Symbols": "libOmniKitSymbols.dylib",
@@ -99,6 +209,7 @@ def main():
                         "requirement": kind,
                         "stage": "research_candidate",
                         "candidate": candidate,
+                        "family": family(library, symbol),
                         "adapters": [],
                     })
                     continue
@@ -111,6 +222,7 @@ def main():
                     "symbol": symbol,
                     "requirement": kind,
                     "stage": stage,
+                    "family": family(library, symbol),
                     "adapters": owners,
                 })
 
@@ -143,15 +255,19 @@ def main():
         "adapters": sorted(exports),
         "requirements": requirements,
         "counts": {},
+        "family_counts": {},
     }
     counts = document["counts"]
+    family_counts = document["family_counts"]
     for entry in requirements:
         key = f'{entry["library"]}:{entry["requirement"]}:{entry["stage"]}'
         counts[key] = counts.get(key, 0) + 1
+        family_counts[entry["family"]] = family_counts.get(entry["family"], 0) + 1
     counts["missing_images"] = len(missing_images)
 
     Path(args.output).write_text(json.dumps(document, indent=2) + "\n")
     print(json.dumps(counts, indent=2, sort_keys=True))
+    print(json.dumps(family_counts, indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":
