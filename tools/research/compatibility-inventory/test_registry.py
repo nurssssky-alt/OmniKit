@@ -78,6 +78,25 @@ class RegistryTests(unittest.TestCase):
         for name in sorted(expected):
             self.assertIn(name, families)
 
+    def test_swiftui_other_is_minor(self):
+        # The rule table breaks the large Other bucket into named families; only
+        # a handful of symbols with no owning type left over may stay there.
+        families = self.document["family_counts"]
+        for name in ("SwiftUI.Toolbar", "SwiftUI.State", "SwiftUI.Gesture",
+                     "SwiftUI.Geometry", "SwiftUI.Controls", "SwiftUI.Sensory",
+                     "SwiftUI.Keyboard", "SwiftUI.Layout"):
+            self.assertIn(name, families)
+            self.assertGreater(families[name], 0, name)
+        self.assertLessEqual(families["SwiftUI.Other"], 20)
+
+    def test_swiftui_rules_keep_existing_families(self):
+        entries = [entry for entry in self.document["requirements"]
+                   if entry["library"] == "SwiftUI"]
+        for name in ("SwiftUI.Scroll", "SwiftUI.Transition", "SwiftUI.Animation",
+                     "SwiftUI.Environment", "SwiftUI.Visual", "SwiftUI.TextOrSubviews",
+                     "SwiftUI.View", "SwiftUI.Presentation"):
+            self.assertTrue(any(entry["family"] == name for entry in entries), name)
+
     def test_missing_images_are_recorded_once(self):
         paths = [image["path"] for image in self.document["missing_images"]]
         self.assertEqual(len(paths), len(set(paths)))
