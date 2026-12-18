@@ -8840,5 +8840,258 @@
     "libswiftCore": 7,
     "SwiftCore.RuntimeFunctions": 2,
     "SwiftCore.Other": 1
+  },
+  "family_summary": {
+    "Foundation.JSON": {
+      "total": 1,
+      "strong": 1,
+      "weak": 0,
+      "stages": {
+        "unclassified": 1
+      }
+    },
+    "Foundation.URL": {
+      "total": 2,
+      "strong": 2,
+      "weak": 0,
+      "stages": {
+        "unclassified": 2
+      }
+    },
+    "Foundation.Text": {
+      "total": 3,
+      "strong": 3,
+      "weak": 0,
+      "stages": {
+        "unclassified": 3
+      }
+    },
+    "Foundation.Format": {
+      "total": 24,
+      "strong": 24,
+      "weak": 0,
+      "stages": {
+        "unclassified": 24
+      }
+    },
+    "Foundation": {
+      "total": 2,
+      "strong": 2,
+      "weak": 0,
+      "stages": {
+        "unclassified": 2
+      }
+    },
+    "SwiftUI": {
+      "total": 11,
+      "strong": 8,
+      "weak": 3,
+      "stages": {
+        "unclassified": 11
+      }
+    },
+    "SwiftUI.Transition": {
+      "total": 67,
+      "strong": 63,
+      "weak": 4,
+      "stages": {
+        "unclassified": 67
+      }
+    },
+    "SwiftUI.View": {
+      "total": 182,
+      "strong": 141,
+      "weak": 41,
+      "stages": {
+        "unclassified": 182
+      }
+    },
+    "SwiftUI.Other": {
+      "total": 330,
+      "strong": 209,
+      "weak": 121,
+      "stages": {
+        "unclassified": 330
+      }
+    },
+    "SwiftUI.Environment": {
+      "total": 23,
+      "strong": 22,
+      "weak": 1,
+      "stages": {
+        "unclassified": 23
+      }
+    },
+    "SwiftUI.Scroll": {
+      "total": 27,
+      "strong": 27,
+      "weak": 0,
+      "stages": {
+        "unclassified": 27
+      }
+    },
+    "SwiftUI.Animation": {
+      "total": 64,
+      "strong": 63,
+      "weak": 1,
+      "stages": {
+        "unclassified": 64
+      }
+    },
+    "SwiftUI.Visual": {
+      "total": 43,
+      "strong": 43,
+      "weak": 0,
+      "stages": {
+        "unclassified": 43
+      }
+    },
+    "SwiftUI.TextOrSubviews": {
+      "total": 38,
+      "strong": 35,
+      "weak": 3,
+      "stages": {
+        "unclassified": 38
+      }
+    },
+    "SwiftUI.Presentation": {
+      "total": 16,
+      "strong": 16,
+      "weak": 0,
+      "stages": {
+        "unclassified": 16
+      }
+    },
+    "UIKit.IndexPath": {
+      "total": 4,
+      "strong": 4,
+      "weak": 0,
+      "stages": {
+        "unclassified": 4
+      }
+    },
+    "UIKit.Other": {
+      "total": 10,
+      "strong": 2,
+      "weak": 8,
+      "stages": {
+        "unclassified": 10
+      }
+    },
+    "UIKit.ContentConfiguration": {
+      "total": 19,
+      "strong": 19,
+      "weak": 0,
+      "stages": {
+        "unclassified": 19
+      }
+    },
+    "UIKit.Pointer": {
+      "total": 9,
+      "strong": 9,
+      "weak": 0,
+      "stages": {
+        "unclassified": 9
+      }
+    },
+    "UIKit.Traits": {
+      "total": 51,
+      "strong": 50,
+      "weak": 1,
+      "stages": {
+        "unclassified": 51
+      }
+    },
+    "UIKit.ListContent": {
+      "total": 12,
+      "strong": 12,
+      "weak": 0,
+      "stages": {
+        "unclassified": 12
+      }
+    },
+    "UIKit.Diffable": {
+      "total": 13,
+      "strong": 13,
+      "weak": 0,
+      "stages": {
+        "unclassified": 13
+      }
+    },
+    "UIKit": {
+      "total": 90,
+      "strong": 71,
+      "weak": 19,
+      "stages": {
+        "unclassified": 90
+      }
+    },
+    "UIKit.Menu": {
+      "total": 6,
+      "strong": 6,
+      "weak": 0,
+      "stages": {
+        "unclassified": 6
+      }
+    },
+    "SwiftCore.String": {
+      "total": 2,
+      "strong": 1,
+      "weak": 1,
+      "stages": {
+        "unclassified": 2
+      }
+    },
+    "SwiftCore.Array": {
+      "total": 13,
+      "strong": 13,
+      "weak": 0,
+      "stages": {
+        "unclassified": 1,
+        "research_candidate": 11,
+        "implemented": 1
+      }
+    },
+    "SwiftCore.Never": {
+      "total": 2,
+      "strong": 2,
+      "weak": 0,
+      "stages": {
+        "unclassified": 2
+      }
+    },
+    "SwiftCore.RangeSet": {
+      "total": 13,
+      "strong": 13,
+      "weak": 0,
+      "stages": {
+        "unclassified": 13
+      }
+    },
+    "libswiftCore": {
+      "total": 7,
+      "strong": 5,
+      "weak": 2,
+      "stages": {
+        "implemented": 5,
+        "unclassified": 2
+      }
+    },
+    "SwiftCore.RuntimeFunctions": {
+      "total": 2,
+      "strong": 2,
+      "weak": 0,
+      "stages": {
+        "unclassified": 2
+      }
+    },
+    "SwiftCore.Other": {
+      "total": 1,
+      "strong": 0,
+      "weak": 1,
+      "stages": {
+        "unclassified": 1
+      }
+    }
   }
 }

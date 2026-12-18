@@ -256,18 +256,31 @@ def main():
         "requirements": requirements,
         "counts": {},
         "family_counts": {},
+        "family_summary": {},
     }
     counts = document["counts"]
     family_counts = document["family_counts"]
+    family_summary = document["family_summary"]
     for entry in requirements:
         key = f'{entry["library"]}:{entry["requirement"]}:{entry["stage"]}'
         counts[key] = counts.get(key, 0) + 1
         family_counts[entry["family"]] = family_counts.get(entry["family"], 0) + 1
+        summary = family_summary.setdefault(entry["family"], {
+            "total": 0,
+            "strong": 0,
+            "weak": 0,
+            "stages": {},
+        })
+        summary["total"] += 1
+        summary[entry["requirement"]] += 1
+        stages = summary["stages"]
+        stages[entry["stage"]] = stages.get(entry["stage"], 0) + 1
     counts["missing_images"] = len(missing_images)
 
     Path(args.output).write_text(json.dumps(document, indent=2) + "\n")
     print(json.dumps(counts, indent=2, sort_keys=True))
     print(json.dumps(family_counts, indent=2, sort_keys=True))
+    print(json.dumps(family_summary, indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":

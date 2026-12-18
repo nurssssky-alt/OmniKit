@@ -51,6 +51,17 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(family_counts, recomputed)
         self.assertEqual(sum(family_counts.values()), len(self.document["requirements"]))
 
+    def test_family_summary_matches_family_counts(self):
+        family_counts = self.document["family_counts"]
+        family_summary = self.document["family_summary"]
+        self.assertEqual(sorted(family_summary), sorted(family_counts))
+        for name, summary in family_summary.items():
+            self.assertEqual(summary["total"], family_counts[name], name)
+            self.assertEqual(
+                sum(summary["stages"].values()), summary["total"], name)
+            self.assertEqual(
+                summary["strong"] + summary["weak"], summary["total"], name)
+
     def test_family_covers_the_roadmap_groups(self):
         families = self.document["family_counts"]
         expected = {
