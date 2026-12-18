@@ -35,10 +35,17 @@ int main(void) {
         return 1;
     }
     const void *descriptor = dlsym(lib, "$s11OpaqueProbe04makeB0QryFQOMQ");
+    const void *conditionalDescriptor = dlsym(lib, "$s11OpaqueProbe25makeConditionalConformingQryFQOMQ");
+    const void *secondDescriptor = dlsym(lib, "$s11OpaqueProbe10makeSecondQryFQOMQ");
     const void *expected = dlsym(lib, "$s11OpaqueProbe0B5ValueVN");
+    const void *secondValueMetadata = dlsym(lib, "$s11OpaqueProbe11SecondValueVN");
     const void *protocol = dlsym(lib, "$s11OpaqueProbe0B8ProtocolMp");
+    const void *secondProtocol = dlsym(lib, "$s11OpaqueProbe14SecondProtocolMp");
+    const void *notEquatableMetadata = dlsym(lib, "$s11OpaqueProbe12NotEquatableVN");
     const void *intMetadata = dlsym(RTLD_DEFAULT, "$sSiN");
-    if (!descriptor || !expected || !protocol || !intMetadata) {
+    if (!descriptor || !conditionalDescriptor || !secondDescriptor || !expected ||
+        !secondValueMetadata || !notEquatableMetadata || !protocol ||
+        !secondProtocol || !intMetadata) {
         puts("Missing fixture symbols");
         return 1;
     }
@@ -56,6 +63,35 @@ int main(void) {
     const void *opaque = swift_getOpaqueTypeConformance(NULL, descriptor, 0);
     if (!opaque || swift_getOpaqueTypeConformance2(NULL, descriptor, 0) != opaque) {
         fputs("Missing or different opaque conformance\n", stderr);
+        return 1;
+    }
+
+    // Conditional conformance: ConditionalBox<Int> conforms to ProbeProtocol
+    // only through the Equatable constrained extension. The nonconforming
+    // NotEquatable witness is still usable for its unconditional protocol.
+    if (swift_conformsToProtocol(secondValueMetadata, secondProtocol) !=
+        swift_conformsToProtocol2(secondValueMetadata, secondProtocol)) {
+        fputs("Missing or different witness for SecondValue\n", stderr);
+        return 1;
+    }
+    // NotEquatable is not Equatable, so ConditionalBox is not expected to have
+    // an unconditional witness path here; only check the second protocol.
+    if (swift_conformsToProtocol(notEquatableMetadata, protocol) ||
+        swift_conformsToProtocol2(notEquatableMetadata, protocol)) {
+        fputs("Unexpected ProbeProtocol conformance for NotEquatable\n", stderr);
+        return 1;
+    }
+    const void *conditionalOpaque =
+        swift_getOpaqueTypeConformance(NULL, conditionalDescriptor, 0);
+    if (!conditionalOpaque ||
+        swift_getOpaqueTypeConformance2(NULL, conditionalDescriptor, 0) != conditionalOpaque) {
+        fputs("Missing or different conditional opaque conformance\n", stderr);
+        return 1;
+    }
+    const void *secondOpaque = swift_getOpaqueTypeConformance(NULL, secondDescriptor, 0);
+    if (!secondOpaque ||
+        swift_getOpaqueTypeConformance2(NULL, secondDescriptor, 0) != secondOpaque) {
+        fputs("Missing or different second opaque conformance\n", stderr);
         return 1;
     }
 

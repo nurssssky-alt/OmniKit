@@ -9,3 +9,16 @@ public struct GenericProbe<T: Collection>: ProbeProtocol {
 @inline(never) public func makeGenericProbe<T: Collection>(_ value: T) -> some ProbeProtocol {
     GenericProbe(value)
 }
+public protocol SecondProtocol { func tag() -> Int }
+extension SecondProtocol { public func tag() -> Int { 9 } }
+public struct SecondValue: SecondProtocol { public init() {} }
+@inline(never) public func makeSecond() -> some SecondProtocol { SecondValue() }
+public struct ConditionalBox<T> {
+    let value: T
+    public init(_ value: T) { self.value = value }
+}
+extension ConditionalBox: ProbeProtocol where T: Equatable {
+    public func number() -> Int { 7 }
+}
+@inline(never) public func makeConditionalConforming() -> some ProbeProtocol { ConditionalBox(5) }
+public struct NotEquatable: SecondProtocol { public init() {} }
