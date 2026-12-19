@@ -20,3 +20,21 @@ overlay at runtime. The requirement set is therefore not missing API on
 iOS 16; it is an import bound to `UIKit` whose implementation lives in
 `libswiftUIKit`. Whether a two-level UIKit import can be resolved to that
 image is the remaining loader question (the same class as the binding gate).
+
+## Two-handle check (`lookup_all.c`)
+
+`lookup_all.c` opens both `/System/Library/Frameworks/UIKit.framework/UIKit`
+and `/usr/lib/swift/libswiftUIKit.dylib` and looks the same names up through
+both handles plus the global namespace. Measured on iPadOS 16.7.16:
+
+| Name | via UIKit | via overlay | global |
+| --- | --- | --- | --- |
+| `$s10Foundation9IndexPathV5UIKitE3rowSivg` | 0 | 1 | 1 |
+| `$s5UIKit13UIContentViewMp` | 0 | 1 | 1 |
+| `$s5UIKit14UIPointerShapeO12verticalBeamyAC12CoreGraphics7CGFloatV_tcACmFWC` | 0 | 1 | 1 |
+
+So the names are resolved only through the Swift UIKit overlay (or the global
+namespace once it is loaded); the UIKit framework handle alone does not
+provide them. That is the same two-level-provider shape as the SwiftCore
+binding gate: the platform has the implementation, but the recorded UIKit
+dependency does not point at it.
