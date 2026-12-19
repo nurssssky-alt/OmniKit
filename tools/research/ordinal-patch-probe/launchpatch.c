@@ -201,30 +201,37 @@ int main(int argc, char **argv) {
     if (!ok) fprintf(stderr, "launchpatch: no Mach-O header\n");
     const char *pairs = getenv("OMNIKIT_PATHPAIRS");
     if (ok && pairs) {
-        char copy[2048];
-        strncpy(copy, pairs, sizeof(copy) - 1);
-        copy[sizeof(copy) - 1] = '\0';
-        char *save = NULL;
-        for (char *item = strtok_r(copy, ";", &save); item; item = strtok_r(NULL, ";", &save)) {
-            char *arrow = strstr(item, "=>");
-            if (!arrow) { ok = 0; break; }
-            *arrow = '\0';
-            if (patch_path(task, base, item, arrow + 2) != 0) { ok = 0; break; }
+        /* A carrier per framework grows past 2 KB; stack buffers that are
+           too small truncate a path mid-name (silently, so the wrong carrier
+           is loaded). Use a heap copy. */
+        char *copy = strdup(pairs);
+        if (!copy) { ok = 0; }
+        if (ok) {
+            char *save = NULL;
+            for (char *item = strtok_r(copy, ";", &save); item; item = strtok_r(NULL, ";", &save)) {
+                char *arrow = strstr(item, "=>");
+                if (!arrow) { ok = 0; break; }
+                *arrow = '\0';
+                if (patch_path(task, base, item, arrow + 2) != 0) { ok = 0; break; }
+            }
         }
+        free(copy);
     }
     const char *ords = getenv("OMNIKIT_ORDINALPATCHES");
     if (ok && ords) {
-        char copy[1024];
-        strncpy(copy, ords, sizeof(copy) - 1);
-        copy[sizeof(copy) - 1] = '\0';
-        char *save = NULL;
-        for (char *item = strtok_r(copy, ";", &save); item; item = strtok_r(NULL, ";", &save)) {
-            char *eq = strchr(item, '=');
-            if (!eq) { ok = 0; break; }
-            *eq = '\0';
-            unsigned long ord = strtoul(eq + 1, NULL, 0);
-            if (patch_ordinal(task, base, item, ord) != 0) { ok = 0; break; }
+        char *copy = strdup(ords);
+        if (!copy) { ok = 0; }
+        if (ok) {
+            char *save = NULL;
+            for (char *item = strtok_r(copy, ";", &save); item; item = strtok_r(NULL, ";", &save)) {
+                char *eq = strchr(item, '=');
+                if (!eq) { ok = 0; break; }
+                *eq = '\0';
+                unsigned long ord = strtoul(eq + 1, NULL, 0);
+                if (patch_ordinal(task, base, item, ord) != 0) { ok = 0; break; }
+            }
         }
+        free(copy);
     }
     if (!ok) { kill(pid, SIGKILL); close(pipefd[0]); return 1; }
     kr = task_resume(task);

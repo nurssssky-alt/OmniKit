@@ -35,3 +35,24 @@ are loader-level placeholders and will crash when actually used.
 
 Logs: crash reports `Claude-2026-12-19-2*.ips.forced-by-frida`; the
 launchpatch transcription above was taken from its stdout.
+
+## Automated continuation (2026-12-19)
+
+`tools/research/ordinal-patch-probe/auto-carriers.py` automates the remaining
+work. It derives, per dependency, the symbols Claude imports that the SDK 16.5
+TBD lacks, builds one path-rewrite carrier per library and extends the
+`launchpatch` PATHPAIRS, repeating after each dyld failure. 25 more carriers
+(WidgetKit, CoreGraphics, Vision, Charts, HealthKit, AuthenticationServices,
+UIKit, DeveloperToolsSupport, _AVKit_SwiftUI, CryptoKit, Accessibility,
+PhotosUI, Network, libswiftDispatch, _StoreKit_SwiftUI, libswiftXPC,
+StoreKit, AVFAudio, AVFoundation, ActivityKit, PencilKit, _AppIntents_SwiftUI,
+_AuthenticationServices_SwiftUI, libswift_StringProcessing, libswiftWebKit)
+were added on top of the 5 prebuilt ones (SwiftUI, Concurrency, Foundation,
+Core, AppIntents). Only libswiftXPC had no SDK 16.5 TBD and was built
+standalone; the rest re-export their SDK TBD.
+
+After all binds resolve, dyld passes and Claude starts its initializers, then
+crashes with SIGSEGV at address 0 in `libobjc` `readClass` while mapping ObjC
+images, because the zero data stubs for `_OBJC_CLASS_$_...` symbols are not
+valid ObjC class structures. See `ordinal-patch-probe/README.md` for the
+automation and the crash report name.

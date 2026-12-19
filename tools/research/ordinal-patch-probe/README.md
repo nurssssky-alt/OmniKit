@@ -121,3 +121,70 @@ dyld failure (`SwiftUI.CoordinateSpaceProtocolMp`) is outside this experiment.
   (`.forced-by-frida` suffix), and older files were rotated during the runs.
 - `/var/jb/tmp/ordtest` on the device was removed after collecting these
   results.
+
+## Automated carrier generation (`auto-carriers.py`)
+
+`launchpatch` rewrites `LC_LOAD_DYLIB` paths of a suspended Claude to
+carriers under `/var/jb/tmp/np` (`OMNIKIT_PATHPAIRS="old=>new;...";`). Each
+carrier re-exports the SDK iPhoneOS16.5 TBD of the real framework and adds a
+zero data stub per missing symbol. `auto-carriers.py` derives the missing set
+per library from `llvm-objdump --macho --dyld-info $MAIN` against the SDK
+TBD symbols, then builds, signs and pushes one carrier per library.
+
+```
+# one-shot analysis of which per-library symbols the SDK 16.5 TBD lacks
+python3 auto-carriers.py analyze [--binary /tmp/claude-main]
+
+# build + push a single carrier for one library
+python3 auto-carriers.py build WidgetKit --out /tmp/out --push
+
+# build + push every library that has missing symbols (prebuilt 5 excluded)
+python3 auto-carriers.py all --push [--apply]       # --apply also runs launchpatch
+
+# run launchpatch with the prebuilt + currently-present carriers only
+python3 auto-carriers.py run
+
+# iterate: run, read the next dyld Symbol-not-found, build that carrier, repeat
+python3 auto-carriers.py next --push
+```
+
+Libraries with no SDK 16.5 TBD (e.g. `libswiftXPC`, `Symbols.framework`) are
+built as standalone stub carriers (no `-reexport_library`); this satisfies
+dyld because their missing set is exactly Claude's whole import set. The
+libraries replaced by the `/var/jb/tmp/oth` adapters (Observation,
+Synchronization, errno/signal/stdio) never reach the missing set.
+
+### Result on this device (Claude build 47469503860)
+
+From the post-lp3 start (AppIntents already covered), `next` carried these
+libraries in dyld order: WidgetKit, CoreGraphics, Vision, Charts, HealthKit,
+AuthenticationServices, UIKit, DeveloperToolsSupport, _AVKit_SwiftUI,
+CryptoKit, Accessibility, PhotosUI, Network, libswiftDispatch,
+_StoreKit_SwiftUI, libswiftXPC (standalone no-tbd), StoreKit, AVFAudio,
+AVFoundation, ActivityKit, PencilKit, _AppIntents_SwiftUI,
+_AuthenticationServices_SwiftUI, libswift_StringProcessing, libswiftWebKit.
+That is 25 new carriers on top of the 5 prebuilt (`libSwiftUIc`, `libConc`,
+`libFdn`, `libCore`, `libAI`). Only libswiftXPC lacked an SDK 16.5 TBD and was
+built standalone; the other 24 re-export their SDK TBD.
+
+dyld then **passed every bind** (43 loaded images) and Claude ran its
+initializer chain, then died with `signal 11` (SIGSEGV, `KERN_INVALID_ADDRESS
+at 0x0`) inside `libobjc` `readClass(objc_class*, bool, bool)` (via
+`map_images_nolock` -> `_objc_init` during `libSystem_initializer`), report
+`Claude-2026-12-19-221656.ips.forced-by-frida`. The zero data stubs for ObjC
+class symbols (`_OBJC_CLASS_$_...`, e.g. `_OBJC_CLASS_$_AVAudioApplication`,
+`_OBJC_CLASS_$_AVCaptureDeviceRotationCoordinator`, plus the many
+`_OBJC_CLASS_$_NS*` class stubs in the Foundation/UIKit/CoreFoundation
+carriers) are not valid ObjC class structures, so the runtime reads a null
+class pointer. This is the expected "dyld passes, code later crashes on a
+zero stub" outcome; making those symbols real classes needs real class
+metadata, not loader stubs.
+
+### `launchpatch.c` change
+
+`launchpatch.c` originally copied `OMNIKIT_PATHPAIRS` into a 2048-byte stack
+buffer; with one pair per framework the list exceeds that and a trailing
+path was silently truncated (`/var/jb/tmp/np/liblibDispatchc.dylib` became
+`...liblibDispatchc.d`, so dyld could not load the carrier). The PATHPAIRS and
+ORDINALPATCHES copies now use `strdup` (the ordinal list stays well within
+any cap, and neither token parser needs the fixed cap).
