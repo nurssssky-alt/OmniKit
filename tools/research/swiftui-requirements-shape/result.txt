@@ -1,0 +1,17 @@
+SwiftUI strong unclassified: 627
+  279 Function
+  107 Accessor
+   76 MetadataAccessor
+   57 NominalTypeDescriptor
+   47 ConformanceDescriptor
+   20 MethodDescriptor
+   12 WitnessTable
+    9 ProtocolDescriptor
+    6 AssociatedTypeDescriptor
+    5 PropertyDescriptor
+    3 BaseConformanceDescriptor
+    2 Metadata
+    2 Thunk
+    1 AssociatedConformanceDescriptor
+    1 Other
+View protocol-extension members: 122
