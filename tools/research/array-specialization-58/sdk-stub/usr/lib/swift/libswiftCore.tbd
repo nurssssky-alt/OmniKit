@@ -1,0 +1,33 @@
+--- !tapi-tbd
+tbd-version:     4
+targets:         [ arm64-ios, arm64e-ios ]
+install-name:    '/usr/lib/swift/libswiftCore.dylib'
+current-version: 5.8
+swift-abi-version: 7
+exports:
+  - targets:         [ arm64-ios, arm64e-ios ]
+    symbols:         [ '_$sSa034_makeUniqueAndReserveCapacityIfNotB0yyFyXl_Ts5',
+                       '_$sSa16_createNewBuffer14bufferIsUnique15minimumCapacity13growForAppendySb_SiSbtFyXl_Ts5',
+                       '_$sSa37_appendElementAssumeUniqueAndCapacity_03newB0ySi_xntFyXl_Ts5',
+                       '_$ss12_ArrayBufferV13_copyContents12initializings16IndexingIteratorVyAByxGG_SitSryxG_tFyXl_Ts5',
+                       '_$ss12_ArrayBufferV19_getElementSlowPathyyXlSiFyXl_Ts5',
+                       '_$ss12_ArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtFyXl_Ts5',
+                       '_$ss15ContiguousArrayV034_makeUniqueAndReserveCapacityIfNotD0yyFyXl_Ts5',
+                       '_$ss15ContiguousArrayV12_endMutationyyFyXl_Ts5',
+                       '_$ss15ContiguousArrayV15reserveCapacityyySiFyXl_Ts5',
+                       '_$ss15ContiguousArrayV36_reserveCapacityAssumingUniqueBuffer8oldCountySi_tFyXl_Ts5',
+                       '_$ss15ContiguousArrayV37_appendElementAssumeUniqueAndCapacity_03newD0ySi_xntFyXl_Ts5',
+                       '_$ss22_ContiguousArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtFyXl_Ts5',
+                       '_swift_getTypeByMangledNameInContext',
+                       '_swift_getTypeByMangledNameInContext2',
+                       '_swift_getTypeByMangledNameInContextInMetadataState',
+                       '_swift_getTypeByMangledNameInContextInMetadataState2',
+                       '_swift_getOpaqueTypeConformance',
+                       '_swift_getOpaqueTypeConformance2',
+                       '_swift_getOpaqueTypeMetadata',
+                       '_swift_getOpaqueTypeMetadata2',
+                       '_swift_conformsToProtocol',
+                       '_swift_conformsToProtocol2',
+                       '_swift_allocObject',
+                       '_$ss20__StaticArrayStorageCN' ]
+...
