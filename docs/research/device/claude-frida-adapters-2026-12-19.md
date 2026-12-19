@@ -50,3 +50,23 @@ before `main`, e.g. `dyld` `__attribute__((constructor))` in an inserted lib
 running before the main executable's binds would be too late; or the
 `__interpose`-style redirect for an absent symbol via ld's `-interposable` /
 `-bind_at_load` — not proven).
+
+## Additional routes tested (2026-12-19, all negative)
+
+- **`DYLD_FORCE_FLAT_NAMESPACE=1`** with the full adapter list: still
+  `Symbol not found: _$ss20__StaticArrayStorageCN ... Expected in system
+  libswiftCore` — flat lookup does not apply to the cached Core import.
+- **`__DATA,__interpose` tuple** whose replacement is our exported metadata
+  pointer and replacee is the (absent) symbol from libswiftCore: dyld accepts
+  the tuple but the client still fails `Symbol not found` — an absent symbol
+  cannot be interposed because there is no bound address to match.
+- **Flat namespace** and interpose both verified on owned arm64 clients first
+  (interpose does work for a *present* data symbol, `$ss19__EmptyArrayStorageCN`).
+
+## Remaining routes (untested)
+
+- A pre-bind in-memory redirect of the one import (debugger-style
+  `Loader::resolveSymbol` edit) — no iOS debugger path available here; Frida
+  attaches after dyld bind.
+- A complete, compact `libswiftCore.dylib` replacement image (full 13,964
+  symbol ABI) — the extracted cache image couldn't be mapped (2.45 GiB).
