@@ -98,6 +98,12 @@ only tracks progress. Update it in the same commit as the work it records.
   no full Foundation interface. `DiscreteFormatStyle`/`AnchoredRelativeFormatStyle`
   are Swift Foundation 5.9 (iOS 17+) types; recorded in
   `tools/research/foundation-format-probe/README.md` as research only.
+- [x] UIKit strong requirements re-classified against the 16.5 SDK stubs:
+  107 of 186 are exported by `libswiftUIKit.dylib` (an overlay), not by
+  `UIKit` itself — recorded as `binding_target` with `provider_hint`, not
+  as missing API (builder now reads `--sdk`/`OMNIKIT_SDK`). 79 remain
+  unclassified, mostly iOS 17 trait API. Whether Claude resolves them to
+  the overlay is a loader question; a device-side check of the 107 is next.
   module `Swift`. Research candidate, not packaged.
 
 ## 4-21. Adapters, tests, tooling
