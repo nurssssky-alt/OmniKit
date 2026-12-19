@@ -48,3 +48,25 @@ The loader chain is now complete in principle: an identity carrier for a
 system framework can re-export the real framework and supply the missing
 names. The remaining work is implementation content for the missing SwiftUI
 symbols (627 strong + weak) and the other frameworks, not loader mechanics.
+
+## Next layer: SwiftUI carrier populated with all 627 stubs
+
+After generating zero stubs for the 627 unclassified SwiftUI strong symbols
+(`/tmp/swiftui_all_stubs.c`), the carrier exports 627 stubs + the real
+system SwiftUI re-export. Claude's SwiftUI binds now all resolve through the
+carrier; dyld advanced to the next library:
+
+```
+Symbol not found: _$sScI7FailureScI_s5ErrorTn
+  Referenced from: Claude
+  Expected in: /usr/lib/swift/libswift_Concurrency.dylib
+```
+
+`libswift_Concurrency` (present on iOS 16) has **80 of Claude's 277 distinct
+Concurrency imports missing** from the iPhoneOS 16.5 SDK stub (Swift 5.9+
+concurrency API: isolation-parameter `next`, `TaskGroup.cancelAll`,
+`withTaskGroup(...isolation...)`, `ExecutorJob`, `Task.startOnMainActor`,
+etc.). These are behavioural functions, not metadata, so a zero stub would
+not be a working implementation. The loader chain (identity carriers + path
+patch + ordinal patch) is proven; the remaining work is API implementation
+content for SwiftUI (627), Concurrency (80), UIKit (79 unclassified), etc.
