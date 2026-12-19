@@ -12,6 +12,8 @@ Evidence stages:
 """
 import argparse
 import json
+import os
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -233,9 +235,40 @@ def owner(symbol, exports):
     return sorted(name for name, names in exports.items() if bare in names)
 
 
+def sdk_stub_names(sdk: Path, relative: str):
+    """Quoted symbol names exported by a TAPI stub of the given SDK."""
+    path = sdk / relative
+    if not path.exists():
+        return set()
+    text = path.read_text(errors="replace")
+    return set(re.findall(r"'(_[^'\s]+)'", text))
+
+
+def sdk_overlay_stages(requirements, sdk: Path):
+    """For requirements whose library is UIKit, mark whether the symbol is
+    exported by the Swift UIKit overlay of this SDK (libswiftUIKit.tbd).
+    Symbols present there are not missing from the platform; the import is
+    bound to UIKit while the implementation lives in another image, which is
+    a `binding_target` rather than a missing API."""
+    overlay = sdk_stub_names(sdk, "usr/lib/swift/libswiftUIKit.tbd")
+    core = sdk_stub_names(sdk, "usr/lib/swift/libswiftCore.tbd")
+    for entry in requirements:
+        if entry["library"] != "UIKit" or entry["stage"] != "unclassified":
+            continue
+        name = "_" + entry["symbol"].lstrip("_")
+        if name in overlay:
+            entry["stage"] = "binding_target"
+            entry["provider_hint"] = "libswiftUIKit.dylib"
+        elif name in core:
+            entry["stage"] = "binding_target"
+            entry["provider_hint"] = "libswiftCore.dylib"
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", default=str(RESEARCH / "claude-requirements.json"))
+    parser.add_argument("--sdk", default=os.environ.get(
+        "OMNIKIT_SDK", str(Path.home() / ".cache/omnikit-theos/sdks/iPhoneOS16.5.sdk")))
     args = parser.parse_args()
 
     imports = load("claude-ios16-imports-2026-12-06.json")
@@ -276,6 +309,8 @@ def main():
                     "family": family(library, symbol),
                     "adapters": owners,
                 })
+
+    sdk_overlay_stages(requirements, Path(args.sdk))
 
     missing_images = []
     for dependency in paths["dependencies"]:

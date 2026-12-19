@@ -6744,129 +6744,145 @@
       "library": "UIKit",
       "symbol": "$s10Foundation9IndexPathV5UIKitE3rowSivg",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.IndexPath",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s10Foundation9IndexPathV5UIKitE4item7sectionACSi_SitcfC",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.IndexPath",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s10Foundation9IndexPathV5UIKitE4itemSivg",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.IndexPath",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s10Foundation9IndexPathV5UIKitE7sectionSivg",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.IndexPath",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit01_A23NumericRawRepresentablePAAE1poiyxx_0C5ValueQztFZ",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Other",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit01_A23NumericRawRepresentablePAAE1soiyxx_0C5ValueQztFZ",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Other",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit13UIContentViewMp",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ContentConfiguration",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit13UIContentViewP13configurationAA0B13Configuration_pvMTq",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ContentConfiguration",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit13UIContentViewP13configurationAA0B13Configuration_pvgTq",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ContentConfiguration",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit13UIContentViewP13configurationAA0B13Configuration_pvsTj",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ContentConfiguration",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit13UIContentViewP13configurationAA0B13Configuration_pvsTq",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ContentConfiguration",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit13UIContentViewP8supportsySbAA0B13Configuration_pFTq",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ContentConfiguration",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit13UIContentViewPAAE8supportsySbAA0B13Configuration_pF",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ContentConfiguration",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit14UIPointerShapeO12verticalBeamyAC12CoreGraphics7CGFloatV_tcACmFWC",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Pointer",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit14UIPointerShapeOMa",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Pointer",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit14UIPointerShapeOMn",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Pointer",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
@@ -6968,49 +6984,55 @@
       "library": "UIKit",
       "symbol": "$s5UIKit15UIPointerEffectO5hoveryACSo17UITargetedPreviewC_AC8TintModeOS2btcACmFWC",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Pointer",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit15UIPointerEffectO7previewSo17UITargetedPreviewCvg",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Pointer",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit15UIPointerEffectO8TintModeO8underlayyA2EmFWC",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Pointer",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit15UIPointerEffectO8TintModeOMa",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Pointer",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit15UIPointerEffectO8TintModeOMn",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Pointer",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit15UIPointerEffectOMa",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Pointer",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
@@ -7176,33 +7198,37 @@
       "library": "UIKit",
       "symbol": "$s5UIKit22UIContentConfigurationMp",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ContentConfiguration",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit22UIContentConfigurationP15makeContentViewAA0bF0_So6UIViewCXcyFTj",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ContentConfiguration",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit22UIContentConfigurationP15makeContentViewAA0bF0_So6UIViewCXcyFTq",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ContentConfiguration",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit22UIContentConfigurationP7updated3forxAA20UIConfigurationState_p_tFTq",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ContentConfiguration",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
@@ -7256,41 +7282,46 @@
       "library": "UIKit",
       "symbol": "$s5UIKit24UICellConfigurationStateV10isSelectedSbvg",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ContentConfiguration",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit24UICellConfigurationStateV13isHighlightedSbvg",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ContentConfiguration",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit24UICellConfigurationStateV36_unconditionallyBridgeFromObjectiveCyACSoABCSgFZ",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ContentConfiguration",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit24UICellConfigurationStateVMa",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ContentConfiguration",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit24UICellConfigurationStateVMn",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ContentConfiguration",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
@@ -7328,41 +7359,46 @@
       "library": "UIKit",
       "symbol": "$s5UIKit25UIBackgroundConfigurationV10customViewSo6UIViewCSgvg",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ListContent",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit25UIBackgroundConfigurationV10customViewSo6UIViewCSgvs",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ListContent",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit25UIBackgroundConfigurationV26backgroundColorTransformerAA015UIConfigurationeF0VSgvs",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ListContent",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit25UIBackgroundConfigurationVMa",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ListContent",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit25UIBackgroundConfigurationVMn",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ListContent",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
@@ -7384,57 +7420,64 @@
       "library": "UIKit",
       "symbol": "$s5UIKit26UIListContentConfigurationV13secondaryTextSSSgvs",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ListContent",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit26UIListContentConfigurationV14TextPropertiesV5colorSo7UIColorCvs",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ListContent",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit26UIListContentConfigurationV14textPropertiesAC04TextF0VvM",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ListContent",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit26UIListContentConfigurationV23secondaryTextPropertiesAC0fG0VvM",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ListContent",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit26UIListContentConfigurationV4textSSSgvs",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ListContent",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit26UIListContentConfigurationVAA09UIContentD0AAWP",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ListContent",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit26UIListContentConfigurationVMa",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ListContent",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
@@ -7456,49 +7499,55 @@
       "library": "UIKit",
       "symbol": "$s5UIKit28NSDiffableDataSourceSnapshotV11appendItems_9toSectionySayq_G_xSgtF",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Diffable",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit28NSDiffableDataSourceSnapshotV14appendSectionsyySayxGF",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Diffable",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit28NSDiffableDataSourceSnapshotV16numberOfSectionsSivg",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Diffable",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit28NSDiffableDataSourceSnapshotVACyxq_GycfC",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Diffable",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit28NSDiffableDataSourceSnapshotVMa",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Diffable",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit28NSDiffableDataSourceSnapshotVMn",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Diffable",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
@@ -7520,81 +7569,91 @@
       "library": "UIKit",
       "symbol": "$s5UIKit31UIConfigurationColorTransformerVMa",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ContentConfiguration",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit31UIConfigurationColorTransformerVMn",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ContentConfiguration",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit31UIConfigurationColorTransformerVyACSo7UIColorCAEccfC",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.ContentConfiguration",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit34UICollectionViewDiffableDataSourceC010collectionC012cellProviderACyxq_GSo0bC0C_So0bC4CellCSgAH_10Foundation9IndexPathVq_tctcfc",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Diffable",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit34UICollectionViewDiffableDataSourceC013supplementaryC8ProviderSo0b8ReusableC0CSgSo0bC0C_SS10Foundation9IndexPathVtcSgvsTj",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Diffable",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit34UICollectionViewDiffableDataSourceC024applySnapshotUsingReloadE0_10completionyAA010NSDiffableefH0Vyxq_G_yycSgtFTj",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Diffable",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit34UICollectionViewDiffableDataSourceC14itemIdentifier3forq_Sg10Foundation9IndexPathV_tFTj",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Diffable",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit34UICollectionViewDiffableDataSourceC5apply_20animatingDifferences10completionyAA010NSDiffableeF8SnapshotVyxq_G_SbyycSgtFTj",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Diffable",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit34UICollectionViewDiffableDataSourceC9indexPath3for10Foundation05IndexH0VSgq__tFTj",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Diffable",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$s5UIKit34UICollectionViewDiffableDataSourceCMn",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Diffable",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
@@ -7624,33 +7683,37 @@
       "library": "UIKit",
       "symbol": "$sSo13UIApplicationC5UIKitE33openNotificationSettingsURLStringSSvgZ",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo13UIFocusSystemC5UIKitE05focusB03forABSgSo0A11Environment_p_tFZ",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo13UIWindowLevela5UIKit01_C23NumericRawRepresentableACMc",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo13UIWindowLevelaSL5UIKitMc",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
@@ -7680,113 +7743,127 @@
       "library": "UIKit",
       "symbol": "$sSo14UIPointerStyleC5UIKitE5shape15constrainedAxesAbC0A5ShapeO_So6UIAxisVtcfC",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo14UIPointerStyleC5UIKitE6effect5shapeAbC0A6EffectO_AC0A5ShapeOSgtcfC",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo15UIBarButtonItemC5UIKitE06systemC013primaryAction4menuABSo0ab6SystemC0V_So8UIActionCSgSo6UIMenuCSgtcfC",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Menu",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo15UIPointerRegionC5UIKitE4rect10identifierABSo6CGRectV_s11AnyHashableVSgtcfC",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo15UITableViewCellC5UIKitE20contentConfigurationAC09UIContentF0_pSgvs",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo15UITableViewCellC5UIKitE27defaultContentConfigurationAC06UIListfG0VyF",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo15UITextDirectiona5UIKitE7storageyABSo0a7StorageB0VFZ",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo16UICollectionViewC5UIKitE16CellRegistrationV7handlerAEy_xq_Gyx_10Foundation9IndexPathVq_tc_tcfC",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo16UICollectionViewC5UIKitE16CellRegistrationVMn",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo16UICollectionViewC5UIKitE25SupplementaryRegistrationV11elementKind7handlerAEy_xGSS_yx_SS10Foundation9IndexPathVtctcfC",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo16UICollectionViewC5UIKitE25SupplementaryRegistrationVMn",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo16UICollectionViewC5UIKitE29dequeueConfiguredReusableCell5using3for4itemxAbCE0G12RegistrationVy_xq_G_10Foundation9IndexPathVq_SgtSo0abG0CRbzr0_lF",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo16UICollectionViewC5UIKitE38dequeueConfiguredReusableSupplementary5using3forxAbCE0G12RegistrationVy_xG_10Foundation9IndexPathVtSo0afB0CRbzlF",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo16UILayoutPrioritya5UIKit01_C23NumericRawRepresentableACMc",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
@@ -7872,65 +7949,73 @@
       "library": "UIKit",
       "symbol": "$sSo18UIFocusEnvironmentP5UIKitE8containsySbSoAA_pF",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo20UICollectionViewCellC5UIKitE20contentConfigurationAC09UIContentF0_pSgvg",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo20UICollectionViewCellC5UIKitE20contentConfigurationAC09UIContentF0_pSgvs",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo20UICollectionViewCellC5UIKitE23backgroundConfigurationAC012UIBackgroundF0VSgvg",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo20UICollectionViewCellC5UIKitE23backgroundConfigurationAC012UIBackgroundF0VSgvs",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo20UICollectionViewCellC5UIKitE30defaultBackgroundConfigurationAC012UIBackgroundG0VyF",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo21UIContentSizeCategorya5UIKitE015isAccessibilityC0Sbvg",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo23UIEditMenuConfigurationC5UIKitE10identifier11sourcePointABs11AnyHashableVSg_So7CGPointVtcfC",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
@@ -7944,25 +8029,28 @@
       "library": "UIKit",
       "symbol": "$sSo6UIMenuC5UIKitE5title5image10identifier7options8childrenABSS_So7UIImageCSgSo0A10IdentifieraSgSo0A7OptionsVSaySo0A7ElementCGtcfC",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Menu",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo6UIMenuC5UIKitE5title8subtitle5image10identifier7options20preferredElementSize8childrenABSS_SSSgSo7UIImageCSgSo0A10IdentifieraSgSo0A7OptionsVSo0aiJ0VSaySo0aI0CGtcfC",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Menu",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo6UIMenuC5UIKitE5title8subtitle5image10identifier7options8childrenABSS_SSSgSo7UIImageCSgSo0A10IdentifieraSgSo0A7OptionsVSaySo0A7ElementCGtcfC",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Menu",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
@@ -8008,17 +8096,19 @@
       "library": "UIKit",
       "symbol": "$sSo7UIColorC5UIKitE16_colorLiteralRed5green4blue5alphaABSf_S3ftcfC",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo7UIImageC5UIKitE24baselineOffsetFromBottom12CoreGraphics7CGFloatVSgvg",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
@@ -8032,137 +8122,154 @@
       "library": "UIKit",
       "symbol": "$sSo8UIActionC5UIKitE5title5image10identifier20discoverabilityTitle10attributes5state7handlerABSS_So7UIImageCSgSo0A10IdentifieraSgSSSgSo23UIMenuElementAttributesVSo0mN5StateVyABctcfC",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Menu",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo8UIActionC5UIKitE5title8subtitle5image10identifier20discoverabilityTitle10attributes5state7handlerABSS_SSSgSo7UIImageCSgSo0A10IdentifieraSgALSo23UIMenuElementAttributesVSo0nO5StateVyABctcfC",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit.Menu",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo8UIButtonC5UIKitE13ConfigurationV11CornerStyleO7capsuleyA2GmFWC",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo8UIButtonC5UIKitE13ConfigurationV11CornerStyleOMa",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo8UIButtonC5UIKitE13ConfigurationV11cornerStyleAE06CornerE0Ovs",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo8UIButtonC5UIKitE13ConfigurationV13contentInsetsSo017NSDirectionalEdgeE0VvM",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo8UIButtonC5UIKitE13ConfigurationV13contentInsetsSo017NSDirectionalEdgeE0Vvs",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo8UIButtonC5UIKitE13ConfigurationV19baseBackgroundColorSo7UIColorCSgvs",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo8UIButtonC5UIKitE13ConfigurationV19baseForegroundColorSo7UIColorCSgvs",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo8UIButtonC5UIKitE13ConfigurationV5imageSo7UIImageCSgvs",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo8UIButtonC5UIKitE13ConfigurationV5plainAEyFZ",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo8UIButtonC5UIKitE13ConfigurationV6filledAEyFZ",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo8UIButtonC5UIKitE13ConfigurationVMa",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo8UIButtonC5UIKitE13ConfigurationVMn",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo8UIButtonC5UIKitE13configurationAbCE13ConfigurationVSgvg",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo8UIButtonC5UIKitE13configurationAbCE13ConfigurationVSgvs",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
       "symbol": "$sSo8UIButtonC5UIKitE20pointerStyleProviderSo09UIPointerD0CSgAB_AC0F6EffectOAC0F5ShapeOtcSgvs",
       "requirement": "strong",
-      "stage": "unclassified",
+      "stage": "binding_target",
       "family": "UIKit",
-      "adapters": []
+      "adapters": [],
+      "provider_hint": "libswiftUIKit.dylib"
     },
     {
       "library": "UIKit",
@@ -8800,7 +8907,8 @@
     "Foundation:strong:unclassified": 32,
     "SwiftUI:strong:unclassified": 627,
     "SwiftUI:weak:unclassified": 174,
-    "UIKit:strong:unclassified": 186,
+    "UIKit:strong:binding_target": 107,
+    "UIKit:strong:unclassified": 79,
     "UIKit:weak:unclassified": 28,
     "libswiftCore:strong:unclassified": 19,
     "libswiftCore:strong:research_candidate": 11,
@@ -9039,7 +9147,7 @@
       "strong": 4,
       "weak": 0,
       "stages": {
-        "unclassified": 4
+        "binding_target": 4
       }
     },
     "UIKit.Other": {
@@ -9047,7 +9155,8 @@
       "strong": 2,
       "weak": 8,
       "stages": {
-        "unclassified": 10
+        "binding_target": 2,
+        "unclassified": 8
       }
     },
     "UIKit.ContentConfiguration": {
@@ -9055,7 +9164,7 @@
       "strong": 19,
       "weak": 0,
       "stages": {
-        "unclassified": 19
+        "binding_target": 19
       }
     },
     "UIKit.Pointer": {
@@ -9063,7 +9172,7 @@
       "strong": 9,
       "weak": 0,
       "stages": {
-        "unclassified": 9
+        "binding_target": 9
       }
     },
     "UIKit.Traits": {
@@ -9079,7 +9188,7 @@
       "strong": 12,
       "weak": 0,
       "stages": {
-        "unclassified": 12
+        "binding_target": 12
       }
     },
     "UIKit.Diffable": {
@@ -9087,7 +9196,7 @@
       "strong": 13,
       "weak": 0,
       "stages": {
-        "unclassified": 13
+        "binding_target": 13
       }
     },
     "UIKit": {
@@ -9095,7 +9204,8 @@
       "strong": 71,
       "weak": 19,
       "stages": {
-        "unclassified": 90
+        "unclassified": 48,
+        "binding_target": 42
       }
     },
     "UIKit.Menu": {
@@ -9103,7 +9213,7 @@
       "strong": 6,
       "weak": 0,
       "stages": {
-        "unclassified": 6
+        "binding_target": 6
       }
     },
     "SwiftCore.String": {
