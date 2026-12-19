@@ -78,6 +78,15 @@ only tracks progress. Update it in the same commit as the work it records.
   `Never` generic instantiation emits both witness imports and they bind to
   the library on iPadOS 16.7.16 (`PASS: Never Codable witnesses behave`).
   The compiler emits these imports only when the conformance is declared in
+- [x] `SwiftCore.RuntimeFunctions` family (`swift_getExtendedFunctionTypeMetadata`,
+  `swift_willThrowTypedImpl`, Swift 6 typed throws): `tools/research/runtime-functions-probe/`
+  provides both on iOS 16.7.16 — extended metadata forwards to the iOS 16
+  metadata builders; the typed-throw hook mirrors Swift 6 `ErrorObjectCommon.cpp`
+  (handler pointer, fallback boxes via `swift_allocError` and calls `_swift_willThrow`).
+  Device: 4/4 PASS, both imports bind to `libOmniKitRuntimeFunctions.dylib`.
+  Limits: `extendedFlags`/`thrownError` ignored; iOS 16 global-actor metadata is
+  not idempotent; Swift 5.8 cannot emit typed-throw syntax, so the client declares
+  the symbols explicitly. Research candidate, not packaged.
   module `Swift`. Research candidate, not packaged.
 
 ## 4-21. Adapters, tests, tooling
