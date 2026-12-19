@@ -1,0 +1,2 @@
+_swift_willThrowTypedImpl
+_swift_getExtendedFunctionTypeMetadata
