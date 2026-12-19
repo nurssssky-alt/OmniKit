@@ -87,6 +87,12 @@ only tracks progress. Update it in the same commit as the work it records.
   Limits: `extendedFlags`/`thrownError` ignored; iOS 16 global-actor metadata is
   not idempotent; Swift 5.8 cannot emit typed-throw syntax, so the client declares
   the symbols explicitly. Research candidate, not packaged.
+- [x] `SwiftCore.RangeSet` (13 symbols) measured on iPadOS 16.7.16: system
+  `libswiftCore.dylib` dlopen + dlsym finds 0/13; the iPhoneOS 16.5 SDK
+  `Swift.swiftinterface` does not declare the type. `Swift.RangeSet` is a
+  Swift 6 stdlib type; recorded in `tools/research/rangeset-probe/README.md`
+  as not implemented (would need a reconstructed type, nested collection and
+  conformance descriptors the 5.8 compiler cannot emit; appears only in Claude).
   module `Swift`. Research candidate, not packaged.
 
 ## 4-21. Adapters, tests, tooling
