@@ -93,6 +93,11 @@ only tracks progress. Update it in the same commit as the work it records.
   Swift 6 stdlib type; recorded in `tools/research/rangeset-probe/README.md`
   as not implemented (would need a reconstructed type, nested collection and
   conformance descriptors the 5.8 compiler cannot emit; appears only in Claude).
+- [x] `Foundation.Format` family (24 strong imports) checked against the
+  iPhoneOS 16.5 SDK: 0 declared, 0 in `libswiftFoundation.tbd`; the SDK has
+  no full Foundation interface. `DiscreteFormatStyle`/`AnchoredRelativeFormatStyle`
+  are Swift Foundation 5.9 (iOS 17+) types; recorded in
+  `tools/research/foundation-format-probe/README.md` as research only.
   module `Swift`. Research candidate, not packaged.
 
 ## 4-21. Adapters, tests, tooling
