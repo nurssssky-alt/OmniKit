@@ -129,3 +129,31 @@ Tracked per module in each `Tweaks/Compatibility/<Module>/README.md` and
 
 Blocked until section 3 has a decision. No Claude launch, package install or
 device configuration change is performed as part of roadmap throughput.
+
+## Breakthrough: ordinal patch and identity carriers (2026-12-19)
+
+- [x] **Import-ordinal patch in a suspended process** (`tools/research/ordinal-patch-probe/`):
+  while the target is suspended (`POSIX_SPAWN_START_SUSPENDED`, root helper with
+  `task_for_pid-allow`), the low byte of a chained-fixup import entry can be
+  rewritten. On an owned client, patching `_$ss20__StaticArrayStorageCN` from
+  libswiftCore (ordinal 1) to the provider's own dependency ordinal (4) binds it
+  to the packaged static-arrays library.
+- [x] On Claude, ordinals above its 116-dependency table are rejected
+  (`unknown library ordinal`), but an ordinal naming an inserted image that
+  carries that dependency's install name binds to the inserted image. Patched
+  ordinal 100 (libswiftObservation, replaced by the packaged Observation) plus
+  a research-only Observation identity carrier exporting the static-array alias
+  got Claude **past** `_$ss20__StaticArrayStorageCN` to the next missing symbol
+  `_$s7SwiftUI23CoordinateSpaceProtocolMp` (crash 212552).
+- [x] **Identity carriers**: inserting a dylib with SwiftUI's own install name
+  (re-exporting the SDK SwiftUI stub plus one extra stub export) redirects
+  Claude's SwiftUI imports to the carrier **without any ordinal patch**; the
+  next miss becomes `_$s7SwiftUI4ViewMp` expected in the carrier image
+  (`tools/research/ordinal-patch-probe/swiftui-carrier/`, crashes 213730/213806).
+- Meaning: the remaining gap to a Claude launch is the **content** of the
+  identity carriers (the 627 SwiftUI strong symbols etc.), not the loader
+  mechanism. Next: implement carrier libraries that export the missing
+  names (SwiftUI, UIKit, Foundation) and populate the static-array alias.
+- Limits: `spawnpatch` is a root helper using `task_for_pid`; not a home-screen
+  launch path. All runs are `Claude-*.ips.forced-by-frida` reports. Claude
+  still crashes before its entry point.
