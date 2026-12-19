@@ -105,6 +105,10 @@ only tracks progress. Update it in the same commit as the work it records.
   unclassified, mostly iOS 17 trait API. Whether Claude resolves them to
   the overlay is a loader question; a device-side check of the 107 is next.
   module `Swift`. Research candidate, not packaged.
+- [x] Device lookup of the 107 binding_target names in `libswiftUIKit.dylib`
+  on iPadOS 16.7.16: **107/107 found** (`tools/research/uikit-overlay-lookup/`).
+  They exist at runtime; the remaining question is whether a two-level UIKit
+  import resolves to the overlay (loader problem, not missing API).
 
 ## 4-21. Adapters, tests, tooling
 

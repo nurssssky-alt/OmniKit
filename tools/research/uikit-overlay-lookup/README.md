@@ -11,8 +11,12 @@ loaded?
 from the registry; `test-device.sh [host]` builds, signs, copies and runs it
 as `mobile`.
 
-Status: script and client built locally (`clang`, `ldid`). Device run is
-blocked on 2026-12-19 because `usbmuxd` lost the iPad after a connection
-reset (`idevice_id -l` reports no device although the iPad is on USB;
-`usbmuxd` is a system service and could not be restarted without root).
-Next step: rerun `test-device.sh ipad` when the device is visible again.
+## Result 2026-12-19, iPad6,4 iPadOS 16.7.16
+
+`SUMMARY 107/107 found in libswiftUIKit.dylib`.
+
+Every one of the 107 binding_target symbols is present in the Swift UIKit
+overlay at runtime. The requirement set is therefore not missing API on
+iOS 16; it is an import bound to `UIKit` whose implementation lives in
+`libswiftUIKit`. Whether a two-level UIKit import can be resolved to that
+image is the remaining loader question (the same class as the binding gate).
