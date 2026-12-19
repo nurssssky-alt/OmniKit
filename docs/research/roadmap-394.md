@@ -71,6 +71,14 @@ only tracks progress. Update it in the same commit as the work it records.
   `swift_getOpaqueTypeConformance2` conditional conformance and second protocol
   verified on device (commit e6915a3). 64-bit opaque index forwarding verified
   on device (commit fcc6bdf). Research candidate, not packaged.
+- [x] `SwiftCore.Never` family (2 witness tables `Never: Encodable` /
+  `Never: Decodable`): `tools/research/never-codable-probe/` builds
+  `libOmniKitNeverCodable.dylib` by compiling the conformances inside module
+  `Swift` with Swift 5.8; a client with a `Never?` Codable payload and direct
+  `Never` generic instantiation emits both witness imports and they bind to
+  the library on iPadOS 16.7.16 (`PASS: Never Codable witnesses behave`).
+  The compiler emits these imports only when the conformance is declared in
+  module `Swift`. Research candidate, not packaged.
 
 ## 4-21. Adapters, tests, tooling
 
