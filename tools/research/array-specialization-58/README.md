@@ -84,9 +84,12 @@ specializations and inlined bodies. A modern Swift 6 compiler does emit three
 of the twelve (`_makeUniqueAndReserveCapacityIfNotUnique`,
 `_createNewBuffer`, `_appendElementAssumeUniqueAndCapacity`) for the same
 source. `test-client.swift` therefore names the twelve symbols with
-`@_silgen_name` declarations inside a runtime-false branch, so the client's
-bind table names them without executing the internal-ABI entry points; the
-ordinary array operations run the runtime checks.
+`@_silgen_name` declarations so the client's bind table names them. Ten
+substitute bodies are called from the checks with values whose layout matches
+the declared signature; the two `_consumeAndCreateNew` symbols return an
+`@owned` buffer and consume their input, so they stay referenced from a
+runtime-false branch without being executed. The ordinary array operations
+run the runtime checks.
 
 The link passes the dylib as a positional input before an augmented
 `sdk-stub/usr/lib/swift/libswiftCore.tbd` (the system stub plus the twelve
@@ -109,8 +112,8 @@ iPad6,4 / iPadOS 16.7.16 the client prints
 - arm64, iOS 16+ only, and only the twelve `SwiftCore.Array` specializations.
 - Swift 5.8 / SDK 16.5 cannot emit the `_Ts5` imports from normal source; the
   client's `@_silgen_name` declarations are the route to binding them. The
-  device test shows the ordinary array paths still pass while the twelve
-  declarations bind to the dylib; it does not show the compiler emitting
-  `_Ts5` calls itself or the substitute bodies being entered.
+  device test shows ten substitute bodies behave and the ordinary array paths
+  pass while the twelve declarations bind to the dylib; it does not show the
+  compiler emitting `_Ts5` calls itself.
 - `Array`/`ContiguousArray` element-typed operations for non-`AnyObject`
   elements are out of scope.

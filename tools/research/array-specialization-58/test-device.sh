@@ -39,8 +39,8 @@ mkdir -p "$out"
 
 # 1. Compile the client. Swift 5.8 with the iOS 16.5 SDK does not emit the
 #    `..._Ts5` AnyObject specializations for ordinary source, so the client
-#    names them with @_silgen_name; the normal array operations still run the
-#    runtime checks below.
+#    names them with @_silgen_name. The normal array operations and most of
+#    the substitute bodies then run the runtime checks below.
 "$tc/bin/swift-frontend" -frontend -c \
     -primary-file "$here/test-client.swift" \
     -target arm64-apple-ios16.0 -enable-objc-interop -sdk "$sdk" \
@@ -49,15 +49,18 @@ mkdir -p "$out"
     -o "$out/client.o"
 
 # 2. The client must reference at least six of the twelve specializations.
-nm_undef=$( (command -v llvm-nm >/dev/null 2>&1 && llvm-nm -um "$out/client.o") || \
-    "$tc/bin/nm" -um "$out/client.o" )
-referenced=$(printf '%s\n' "$nm_undef" | grep -c '_Ts5' || true)
-[ "$referenced" -ge 6 ] || {
-    echo "FAIL: client references $referenced _Ts5 symbols, expected at least 6" >&2
-    printf '%s\n' "$nm_undef" >&2
-    exit 1
+nm=${NM:-llvm-nm}
+check_references() {
+    nm_undef=$($nm -um "$1")
+    referenced=$(printf '%s\n' "$nm_undef" | grep -c '_Ts5' || true)
+    [ "$referenced" -ge 6 ] || {
+        echo "FAIL: $1 references $referenced _Ts5 symbols, expected at least 6" >&2
+        printf '%s\n' "$nm_undef" >&2
+        exit 1
+    }
+    echo "$1 references $referenced of 12 _Ts5 symbols"
 }
-echo "Client references $referenced of 12 _Ts5 symbols"
+check_references "$out/client.o"
 
 # 3. Link. The dylib is a positional input before the augmented libswiftCore
 #    stub, so the twelve names resolve to libOmniKitArraySpec58 and the
@@ -68,6 +71,7 @@ echo "Client references $referenced of 12 _Ts5 symbols"
     "$out/client.o" "$dylib" "$newstub" \
     -lswiftCore -lSystem -lobjc -rpath @executable_path \
     -o "$out/client"
+check_references "$out/client"
 
 # 4. The client's bind table must name the dylib for every _Ts5 it imports.
 objdump=${OBJDUMP:-llvm-objdump}

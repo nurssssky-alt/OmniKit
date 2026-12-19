@@ -9,15 +9,18 @@
 // exported prespecializations (they first appear at iOS 17.0). The
 // declarations below name the same symbols with `@_silgen_name`, so the
 // client's import table names them and the link binds them to
-// `libOmniKitArraySpec58.dylib`. The checks also call each substitute body
-// with values whose layout matches the declared signature.
+// `libOmniKitArraySpec58.dylib`. Most of the substitute bodies are also
+// called, with values whose layout matches the declared signature.
 
 import Foundation
 
 // A one-word wrapper for the internal `_ArrayBuffer<_>`/`_ContiguousArrayBuffer<_>`
-// storage word; only used to carry the value to the declared symbol.
+// storage word. It holds an `UnsafeRawPointer`, so the value is trivial and
+// not ARC-managed; the two `_consumeAndCreateNew` symbols return an `@owned`
+// buffer and consume their input, so they stay referenced but are not called
+// from a trivial signature. See `referenceConsumeSymbols`.
 struct BufferWord {
-    var raw: AnyObject
+    var raw: UnsafeRawPointer
 }
 
 @_silgen_name("$sSa034_makeUniqueAndReserveCapacityIfNotB0yyFyXl_Ts5")
@@ -44,6 +47,19 @@ func omnikit_contiguous_reserve_capacity_unique(_ a: inout ContiguousArray<AnyOb
 func omnikit_contiguous_append_element(_ a: inout ContiguousArray<AnyObject>, _ oldCount: Int, _ newElement: AnyObject)
 @_silgen_name("$ss22_ContiguousArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtFyXl_Ts5")
 func omnikit_contiguous_buffer_consume(_ b: BufferWord, _ bufferIsUnique: Bool, _ minimumCapacity: Int, _ growForAppend: Bool) -> BufferWord
+
+// The two `_consumeAndCreateNew` symbols return a buffer the caller owns and
+// consume their input, so calling them with a trivial `BufferWord` signature
+// would double-release the storage. They stay referenced in the import table
+// without being executed: `force` is false at run time but opaque to the
+// optimizer.
+@inline(never)
+func referenceConsumeSymbols(_ force: Bool) {
+    guard force else { return }
+    let word = BufferWord(raw: UnsafeRawPointer(bitPattern: 0x10)!)
+    _ = omnikit_array_buffer_consume(word, false, 0, false)
+    _ = omnikit_contiguous_buffer_consume(word, false, 0, false)
+}
 
 // MARK: - Ordinary Swift code paths
 
@@ -88,11 +104,6 @@ func checkArraySpec58Bodies() {
     omnikit_create_buffer(&b, false, 8, true)
     precondition(b.count == 2 && (b[1] as? String) == "y", "createNewBuffer keeps contents")
 
-    // consumeAndCreateNew
-    let bWord = unsafeBitCast(b, to: BufferWord.self)
-    let consumed = unsafeBitCast(omnikit_array_buffer_consume(bWord, false, 8, true), to: [AnyObject].self)
-    precondition(consumed.count == 2 && (consumed[1] as? String) == "y", "consumeAndCreateNew")
-
     // getElementSlowPath
     let c: [AnyObject] = ["x" as AnyObject, "y" as AnyObject, "z" as AnyObject]
     let cWord = unsafeBitCast(c, to: BufferWord.self)
@@ -121,12 +132,6 @@ func checkContiguousSpec58Bodies() {
     omnikit_contiguous_end_mutation(&c)
     precondition(c.count == 2 && (c[1] as? String) == "y", "contiguous append chain")
     precondition(shared.count == 1, "contiguous copy-on-write")
-
-    let word = unsafeBitCast(c, to: BufferWord.self)
-    let consumed = unsafeBitCast(omnikit_contiguous_buffer_consume(word, false, 16, true),
-                                 to: ContiguousArray<AnyObject>.self)
-    precondition(consumed.count == 2 && (consumed[1] as? String) == "y",
-                 "contiguous consumeAndCreateNew")
 }
 
 // MARK: - Ordinary array checks
@@ -169,6 +174,8 @@ func checkContiguous() {
     precondition((c[499] as? String) == "c-499", "contiguous trimmed contents")
 }
 
+// `ProcessInfo` makes the reference condition opaque to the optimizer.
+referenceConsumeSymbols(ProcessInfo.processInfo.environment["OMNIKIT_ARRAY_SPEC58_CONSUME"] == "1")
 checkArray()
 checkContiguous()
 checkArraySpec58Bodies()
