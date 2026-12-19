@@ -53,3 +53,4 @@ The purpose is to measure the runtime behaviour of the traits family on
   been performed yet, so the iOS 17+ classification is static evidence.
 - The 51 symbols are Claude's own list; other apps may import the family
   differently.
+- `UIKit` unclassified strong (107 after binding_target split): 70 traits API (iOS 17+), 14 layout/reserved region, 9 corner configuration, 6 other, 3 accessibility, 2 UIUpdateLink, 2 glass effect, 1 UITab. Grouped in `tools/research/uikit-traits-probe/result.txt`.

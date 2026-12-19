@@ -1,0 +1,15 @@
+unclassified UIKit strong: 107
+  70 traits
+  14 layout/reserved region
+   9 corner configuration
+   6 other
+   3 accessibility
+   2 UIUpdateLink
+   2 glass effect
+   1 UITab
+  other: (extension in UIKit):__C.UIPopoverPresentationControllerSourceItem.frame(in: __C.UIView) -> __C.CGRect?
+  other: static (extension in UIKit):__C.UIView.animate(springDuration: Swift.Double, bounce: CoreGraphics.CGFloat, initialSpring
+  other: (extension in UIKit):__C.UIImage.init(resource: DeveloperToolsSupport.ImageResource) -> __C.UIImage
+  other: OBJC_CLASS_$_UITextSelectionDisplayInteraction
+  other: OBJC_CLASS_$_UIScrollEdgeEffectStyle
+  other: OBJC_CLASS_$_UIScrollEdgeElementContainerInteraction
