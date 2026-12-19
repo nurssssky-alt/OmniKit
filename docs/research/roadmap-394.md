@@ -62,6 +62,16 @@ only tracks progress. Update it in the same commit as the work it records.
   commit d2c3163). A complete replacement would need the full ABI surface,
   which the earlier ~2.3 GiB shared-cache test showed is not loadable here.
 
+- [x] `SwiftCore.Array` AnyObject family (12 `_Ts5` symbols): Swift 5.8
+  library `tools/research/array-specialization-58/libOmniKitArraySpec58.dylib`
+  (bodies from the SDK interface, 12 exports) passes a device binding test on
+  iPadOS 16.7.16 (`PASS: Array AnyObject specializations behave`, 12 `_Ts5`
+  bindings all to the library). Limitation: Swift 5.8/SDK 16.5 does not emit
+  `_Ts5` imports from normal source; the client names them explicitly.
+  `swift_getOpaqueTypeConformance2` conditional conformance and second protocol
+  verified on device (commit e6915a3). 64-bit opaque index forwarding verified
+  on device (commit fcc6bdf). Research candidate, not packaged.
+
 ## 4-21. Adapters, tests, tooling
 
 Tracked per module in each `Tweaks/Compatibility/<Module>/README.md` and
