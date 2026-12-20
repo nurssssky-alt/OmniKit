@@ -121,6 +121,15 @@ def tbd_exports(path):
             for grp in doc.get("exports", []) or []:
                 for sym in grp.get("symbols", []) or []:
                     ex.add(sym)
+                for sym in grp.get("weak-symbols", []) or []:
+                    ex.add(sym)
+                # TAPI v4 lists Objective-C classes separately; an entry
+                # "NSFoo" exports both _OBJC_CLASS_$_NSFoo and
+                # _OBJC_METACLASS_$_NSFoo. Ignoring this made every ObjC
+                # class look missing and produced bogus zero-stub classes.
+                for cls in grp.get("objc-classes", []) or []:
+                    ex.add("_OBJC_CLASS_$_" + cls)
+                    ex.add("_OBJC_METACLASS_$_" + cls)
         _tbd_cache[path] = ex
     return _tbd_cache[path]
 
@@ -187,18 +196,49 @@ def stub_symbol(short, symbol):
     return re.sub(r"[^A-Za-z0-9_]", "_", symbol.lstrip("_"))
 
 
+def _objc_class_names(missing):
+    """Split remaining Objective-C class symbols out of the zero-stub list.
+
+    The runtime dereferences these as class_t structures, so a zero data
+    alias makes map_images_nolock crash. They get real (empty) root classes
+    compiled as Objective-C instead."""
+    classes = []
+    rest = []
+    for sym in missing:
+        for prefix in ("_OBJC_CLASS_$_", "_OBJC_METACLASS_$_"):
+            if sym.startswith(prefix):
+                name = sym[len(prefix):]
+                if name and name.isidentifier() and name not in classes:
+                    classes.append(name)
+                break
+        else:
+            rest.append(sym)
+    return classes, rest
+
+
 def generate_stub_file(path, missing, out_c):
     base = stub_symbol(carrier_name(path).rsplit(".", 1)[0], "")
+    classes, rest = _objc_class_names(missing)
+    mfile = out_c[:-2] + ".m" if out_c.endswith(".c") else out_c + ".m"
     with open(out_c, "w") as f:
         f.write("/* auto-generated: %s */\n" % path)
-        if not missing:
-            f.write("const unsigned long omnikit_%s_stub_zero = 0;\n" % base)
-            return
         f.write("const unsigned long omnikit_%s_stub_zero = 0;\n" % base)
-        for sym in missing:
+        for sym in rest:
             asm = ('.globl %s\n.no_dead_strip %s\n%s = _omnikit_%s_stub_zero\n'
                    % (sym, sym, sym, base))
             f.write('__asm__("%s");\n' % asm.replace("\n", "\\n"))
+    if classes:
+        with open(mfile, "w") as f:
+            f.write("/* auto-generated Objective-C root classes: %s */\n" % path)
+            for name in classes:
+                f.write("__attribute__((objc_root_class))\n")
+                f.write("@interface %s\n@end\n@implementation %s\n@end\n" % (name, name))
+    else:
+        try:
+            os.unlink(mfile)
+        except OSError:
+            pass
+    return mfile if classes else None
 
 
 def build_carrier(path, missing, name, outdir, push, tbd=None):
@@ -209,10 +249,16 @@ def build_carrier(path, missing, name, outdir, push, tbd=None):
     cfile = os.path.join(outdir, stem + ".c")
     ofile = os.path.join(outdir, stem + ".o")
     dylib = os.path.join(outdir, name)
-    generate_stub_file(path, missing, cfile)
+    mfile = generate_stub_file(path, missing, cfile)
     run([CLANG, "-target", "arm64-apple-ios16.0", "-isysroot", SDK, "-O2", "-c", cfile, "-o", ofile])
+    objects = [ofile]
+    if mfile:
+        mobj = os.path.join(outdir, stem + ".m.o")
+        run([CLANG, "-target", "arm64-apple-ios16.0", "-isysroot", SDK,
+             "-fobjc-runtime=ios-16.0", "-O2", "-c", mfile, "-o", mobj])
+        objects.append(mobj)
     ld = [LD64_LLD, "-arch", "arm64", "-platform_version", "ios", "16.0", "16.5",
-          "-syslibroot", SDK, ofile, "-dylib", "-install_name", NP + "/" + name]
+          "-syslibroot", SDK] + objects + ["-dylib", "-install_name", NP + "/" + name]
     if tbd:
         ld += ["-reexport_library", tbd]
     ld += ["-L" + os.path.join(SDK, "usr/lib"), "-lSystem", "-lobjc", "-o", dylib]

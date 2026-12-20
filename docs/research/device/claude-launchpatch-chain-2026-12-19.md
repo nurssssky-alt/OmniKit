@@ -56,3 +56,35 @@ crashes with SIGSEGV at address 0 in `libobjc` `readClass` while mapping ObjC
 images, because the zero data stubs for `_OBJC_CLASS_$_...` symbols are not
 valid ObjC class structures. See `ordinal-patch-probe/README.md` for the
 automation and the crash report name.
+
+## 2026-12-20: TBD objc-classes parsing fix and ObjC root-class stubs
+
+`auto-carriers.py` read only the `symbols:` lists of the TAPI stubs, so the
+`objc-classes:` lists were missed: 522 ObjC class symbols were treated as
+missing and stubbed as zero data. The ObjC runtime then crashed in
+`map_images_nolock` (SIGSEGV at 0). Fix: read `objc-classes:` (each entry
+exports `_OBJC_CLASS_$_X` and `_OBJC_METACLASS_$_X`) and `weak-symbols:` too.
+After the fix UIKit has 186 missing (was 567), UIKit Overlay classes are no
+longer stubbed and many frameworks (QuartzCore, Security, WebKit, Photos,
+EventKit, ...) need no carrier at all (0 missing).
+
+Remaining truly missing Objective-C classes (UITab, UIUpdateLink,
+UITextSelectionDisplayInteraction, UIUpdateActionPhase, etc.) now get real
+empty root classes (`__attribute__((objc_root_class)) @interface X @end
+@implementation X @end`) compiled with `-fobjc-runtime=ios-16.0` instead of
+zero aliases; the ObjC runtime maps them without crashing at once.
+
+`launchpatch` path-patch capacity: an LC_LOAD_DYLIB only has `cmdsize - 24`
+bytes for the new path; `libSystem.B.dylib` (32 bytes) and `libc++.1.dylib`
+(24 bytes) needed short aliases `/var/jb/tmp/sys.dylib` and
+`/var/jb/tmp/c.dylib`. `patch_path` now silently fails with `ok=0` if the new
+path does not fit; check it.
+
+Outcome after the fixes: dyld resolves every bind (56 images), the ordinal
+patch is no longer needed (the Core carrier exports the StaticArrayStorage
+zero stub), and Claude reaches `map_images_nolock` then dies with SIGBUS
+(KERN_PROTECTION_FAILURE at an address inside a carrier page) while the
+Objective-C runtime maps images. Crash report
+`Claude-2026-12-20-084525.ips.forced-by-frida`. Cause of this SIGBUS is open:
+possibly one of the empty root-class stubs (the runtime walks its class_ro),
+or the SDK-re-export layout of a carrier. Next: bisect carriers / classes.
