@@ -157,3 +157,19 @@ device configuration change is performed as part of roadmap throughput.
 - Limits: `spawnpatch` is a root helper using `task_for_pid`; not a home-screen
   launch path. All runs are `Claude-*.ips.forced-by-frida` reports. Claude
   still crashes before its entry point.
+
+## 2026-12-20: after the objc-classes fix
+
+- [x] `auto-carriers.py` now reads TAPI `objc-classes:` and `weak-symbols:`;
+  ObjC classes were wrongly stubbed as zeros (522 symbols); corrected missing
+  counts (UIKit 186, Network 54, libc++ 43, HealthKit 39, ...; 0 for most
+  frameworks). Remaining truly missing ObjC classes get empty root classes.
+- [x] With 39 path-patched carriers + 9 inserted adapters dyld binds all 56
+  images and Claude reaches Objective-C image mapping; crash is now SIGBUS
+  (KERN_PROTECTION_FAILURE) on a Claude __DATA_CONST write inside
+  `libobjc map_images_nolock` (`Claude-2026-12-20-084525`), not a missing
+  symbol. Open cause; next step is bisecting the carrier set / the ObjC
+  root-class stubs.
+- [x] LC_LOAD_DYLIB capacity: `libSystem.B.dylib` and `libc++.1.dylib` entries
+  are too short for `/var/jb/tmp/np/lib...dylib` carrier names; use
+  `/var/jb/tmp/sys.dylib` and `/var/jb/tmp/c.dylib`.
