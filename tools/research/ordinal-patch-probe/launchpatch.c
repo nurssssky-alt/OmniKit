@@ -99,15 +99,15 @@ static int patch_path(task_t task, uint64_t base, const char *old_name, const ch
 
 static int patch_ordinal(task_t task, uint64_t base, const char *symbol, unsigned long new_ordinal) {
     struct mach_header_64 header;
-    if (task_read(task, base, &header, sizeof(header)) != KERN_SUCCESS) return -1;
+    if (task_read(task, base, &header, sizeof(header)) != KERN_SUCCESS) return (fprintf(stderr, "ordinal fail line %d\n", __LINE__), -1);
     uint64_t commands = base + sizeof(header);
     uint64_t fixups_addr = 0;
     for (uint32_t i = 0; i < header.ncmds; i++) {
         struct load_command command;
-        if (task_read(task, commands, &command, sizeof(command)) != KERN_SUCCESS) return -1;
+        if (task_read(task, commands, &command, sizeof(command)) != KERN_SUCCESS) return (fprintf(stderr, "ordinal fail line %d\n", __LINE__), -1);
         if (command.cmd == LC_DYLD_CHAINED_FIXUPS) {
             struct linkedit_data_command fixups;
-            if (task_read(task, commands, &fixups, sizeof(fixups)) != KERN_SUCCESS) return -1;
+            if (task_read(task, commands, &fixups, sizeof(fixups)) != KERN_SUCCESS) return (fprintf(stderr, "ordinal fail line %d\n", __LINE__), -1);
             uint64_t c2 = base + sizeof(header);
             for (uint32_t k = 0; k < header.ncmds; k++) {
                 struct load_command cm;
@@ -128,10 +128,10 @@ static int patch_ordinal(task_t task, uint64_t base, const char *symbol, unsigne
         }
         commands += command.cmdsize;
     }
-    if (!fixups_addr) return -1;
+    if (!fixups_addr) return (fprintf(stderr, "ordinal fail line %d\n", __LINE__), -1);
     struct { uint32_t version, starts, imports, symbols, count, ifmt, sfmt; } fx;
-    if (task_read(task, fixups_addr, &fx, sizeof(fx)) != KERN_SUCCESS) return -1;
-    if (fx.version != 0 || fx.ifmt != 1 || fx.sfmt != 0) return -1;
+    if (task_read(task, fixups_addr, &fx, sizeof(fx)) != KERN_SUCCESS) return (fprintf(stderr, "ordinal fail line %d\n", __LINE__), -1);
+    if (fx.version != 0 || fx.ifmt != 1 || fx.sfmt != 0) return (fprintf(stderr, "ordinal fail line %d\n", __LINE__), -1);
     for (uint32_t i = 0; i < fx.count; i++) {
         uint64_t entry_addr = fixups_addr + fx.imports + i * 4;
         uint32_t entry = 0;
@@ -154,13 +154,13 @@ static int patch_ordinal(task_t task, uint64_t base, const char *symbol, unsigne
         uint64_t page = entry_addr & ~(uint64_t)0x3fff;
         kern_return_t kr = vm_protect(task, (vm_address_t)page, 0x4000, FALSE,
                                       VM_PROT_READ | VM_PROT_WRITE | VM_PROT_COPY);
-        if (kr != KERN_SUCCESS) return -1;
-        if (task_write(task, entry_addr, &patched, 4) != KERN_SUCCESS) return -1;
+        if (kr != KERN_SUCCESS) return (fprintf(stderr, "ordinal fail line %d\n", __LINE__), -1);
+        if (task_write(task, entry_addr, &patched, 4) != KERN_SUCCESS) return (fprintf(stderr, "ordinal fail line %d\n", __LINE__), -1);
         printf("launchpatch: ordinal %s %u -> %lu\n", name, entry & 0xff, new_ordinal);
         return 0;
     }
     fprintf(stderr, "launchpatch: ordinal symbol %s not found\n", symbol);
-    return -1;
+    return (fprintf(stderr, "ordinal fail line %d\n", __LINE__), -1);
 }
 
 int main(int argc, char **argv) {
@@ -232,6 +232,82 @@ int main(int argc, char **argv) {
             }
         }
         free(copy);
+    }
+    const char *codep = getenv("OMNIKIT_CODEPATCHES");
+    if (ok && codep) {
+        char *copy = strdup(codep);
+        if (!copy) { ok = 0; }
+        if (ok) {
+            char *save = NULL;
+            for (char *item = strtok_r(copy, ";", &save); item; item = strtok_r(NULL, ";", &save)) {
+                char *eq = strchr(item, '=');
+                if (!eq) { ok = 0; break; }
+                *eq = '\0';
+                uint64_t addr = strtoull(item, NULL, 0);
+                unsigned char bytes[64];
+                size_t n = 0;
+                const char *hex = eq + 1;
+                while (hex[0] && hex[1] && n < sizeof(bytes)) {
+                    char pair[3] = { hex[0], hex[1], 0 };
+                    bytes[n++] = (unsigned char)strtoul(pair, NULL, 16);
+                    hex += 2;
+                }
+                if (!n) { ok = 0; break; }
+                uint64_t page = addr & ~(uint64_t)0x3fff;
+                size_t span = ((addr + n - page) + 0x3fff) & ~(size_t)0x3fff;
+                kern_return_t kr2 = vm_protect(task, (vm_address_t)page, (vm_size_t)span, FALSE,
+                                               VM_PROT_READ | VM_PROT_WRITE | VM_PROT_COPY);
+                if (kr2 != KERN_SUCCESS) {
+                    fprintf(stderr, "launchpatch: codepatch vm_protect %d at %llx\n",
+                            kr2, (unsigned long long)page);
+                    ok = 0; break;
+                }
+                kr2 = task_write(task, addr, bytes, (vm_size_t)n);
+                if (kr2 != KERN_SUCCESS) {
+                    fprintf(stderr, "launchpatch: codepatch write %d\n", kr2);
+                    ok = 0; break;
+                }
+                printf("launchpatch: codepatch %llu bytes at 0x%llx\n",
+                       (unsigned long)n, (unsigned long long)addr);
+            }
+        }
+        free(copy);
+    }
+    const char *basep = getenv("OMNIKIT_BASEPATCHES");
+    if (ok && basep) {
+        char *copy = strdup(basep);
+        if (copy) {
+            char *save = NULL;
+            for (char *item = strtok_r(copy, ";", &save); item; item = strtok_r(NULL, ";", &save)) {
+                char *eq = strchr(item, '=');
+                if (!eq) { ok = 0; break; }
+                *eq = '\0';
+                uint64_t off = strtoull(item, NULL, 0);
+                uint64_t addr = base + off;
+                unsigned char bytes[64];
+                size_t n = 0;
+                const char *hex = eq + 1;
+                while (hex[0] && hex[1] && n < sizeof(bytes)) {
+                    char pair[3] = { hex[0], hex[1], 0 };
+                    bytes[n++] = (unsigned char)strtoul(pair, NULL, 16);
+                    hex += 2;
+                }
+                if (!n) { ok = 0; break; }
+                uint64_t page = addr & ~(uint64_t)0x3fff;
+                size_t span = ((addr + n - page) + 0x3fff) & ~(size_t)0x3fff;
+                kern_return_t kr2 = vm_protect(task, (vm_address_t)page, (vm_size_t)span, FALSE,
+                                               VM_PROT_READ | VM_PROT_WRITE);
+                if (kr2 != KERN_SUCCESS) {
+                    fprintf(stderr, "launchpatch: basepatch vm_protect %d at 0x%llx\n", kr2,
+                            (unsigned long long)page);
+                    ok = 0; break;
+                }
+                kr2 = task_write(task, addr, bytes, (vm_size_t)n);
+                if (kr2 != KERN_SUCCESS) { fprintf(stderr, "launchpatch: basepatch write %d\n", kr2); ok = 0; break; }
+                printf("launchpatch: basepatch %zu bytes at base+0x%llx\n", n, (unsigned long long)off);
+            }
+            free(copy);
+        }
     }
     if (!ok) { kill(pid, SIGKILL); close(pipefd[0]); return 1; }
     kr = task_resume(task);
