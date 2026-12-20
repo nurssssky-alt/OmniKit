@@ -118,7 +118,13 @@ def tbd_exports(path):
         for doc in yaml.safe_load_all(re.sub(r"^---\s+!tapi-tbd", "---", txt, flags=re.M)):
             if not isinstance(doc, dict):
                 continue
-            for grp in doc.get("exports", []) or []:
+            # TAPI lists symbols a library re-exports from another dylib
+            # (e.g. libSystem.B's bzero/memcpy/memset from libsystem_platform,
+            # UIKit's and libc++'s reexports) under "reexports". Only reading
+            # "exports" stubbed them as zero data, so any call jumped to
+            # __const and died with SIGILL.
+            groups = (doc.get("exports", []) or []) + (doc.get("reexports", []) or [])
+            for grp in groups:
                 for sym in grp.get("symbols", []) or []:
                     ex.add(sym)
                 for sym in grp.get("weak-symbols", []) or []:
