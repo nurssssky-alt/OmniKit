@@ -173,3 +173,16 @@ device configuration change is performed as part of roadmap throughput.
 - [x] LC_LOAD_DYLIB capacity: `libSystem.B.dylib` and `libc++.1.dylib` entries
   are too short for `/var/jb/tmp/np/lib...dylib` carrier names; use
   `/var/jb/tmp/sys.dylib` and `/var/jb/tmp/c.dylib`.
+
+## 2026-12-20: new experimental package installed on device
+
+- Built the full experimental compatibility package locally with Theos
+  (`THEOS=~/.cache/omnikit-theos`, `OMNIKIT_EXPERIMENTAL_COMPAT_LIBRARIES=1`,
+  `OMNIKIT_EXPERIMENTAL_STATIC_ARRAYS=1`, `_THEOS_TARGET_SWIFT_RESOURCE_DIR`
+  passed as a make argument): `0.0.1-23+debug_iphoneos-arm64.deb`, containing
+  all 9 compatibility libraries under `/var/jb/Library/OmniKit/`.
+- Installed on the iPad (replaces the previous 0.0.1-34+debug); Preferences
+  opened (PID 81711), SpringBoard PID unchanged (36655), no crash reports.
+- The Claude launchpatch chain rerun against the installed libraries again
+  stops at the same SIGBUS in `libobjc map_images_nolock`
+  (`Claude-2026-12-20-101457`); there is no launcher shim in the tweak yet.
