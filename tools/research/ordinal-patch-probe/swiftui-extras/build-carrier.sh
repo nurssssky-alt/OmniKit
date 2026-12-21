@@ -58,10 +58,17 @@ for src in LazyState Bindable; do
     # length prefix of the Swift mangling.
     real_exports+=("_$(printf '\044')s7SwiftUI$(printf '%s' "${#src}")${src}VMa")
 done
+# Protocol declarations: descriptors with the Swift 6 mangled names.
+compile -parse-as-library -enable-library-evolution -swift-version 5 -O \
+    -module-name SwiftUI -primary-file "$here/Protocols.swift" -c -o "$work/Protocols.o"
+objects+=("$work/Protocols.o")
+while IFS= read -r sym; do
+    [[ -n "$sym" ]] && real_exports+=("$sym")
+done < <(llvm-nm --defined-only "$work/Protocols.o" | awk '{print $3}' | grep '^_\$s7SwiftUI' | grep -E 'Mp$|TL$|PTl$')
 printf '%s\n' "${real_exports[@]}" > "$work/real.txt"
 
 # Clear N_PEXT on the listed exports and make every other definition local.
-for obj in LazyState Bindable; do
+for obj in LazyState Bindable Protocols; do
     python3 "$localize" "$work/$obj.o" "$work/real.txt"
 done
 
