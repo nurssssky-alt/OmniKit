@@ -19,11 +19,43 @@ on:
         description: Compile the deployment-target matrix (iOS 16/17/18, -Onone/-O) with Xcode Swift
         type: boolean
         default: false
+      sdk_interfaces:
+        description: Upload the iOS 18.5 SwiftUI/Swift standard-library swiftinterface files
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
+  sdk-interfaces:
+    if: inputs.sdk_interfaces
+    runs-on: macos-15
+    timeout-minutes: 10
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect swiftinterface files
+        run: |
+          out="$RUNNER_TEMP/sdk-interfaces"
+          mkdir -p "$out"
+          sdk="$(xcrun --sdk iphoneos --show-sdk-path)"
+          echo "SDK=$sdk" > "$out/info.txt"
+          xcrun --sdk iphoneos --show-sdk-version >> "$out/info.txt"
+          for f in "$sdk"/System/Library/Frameworks/SwiftUI.framework/Modules/SwiftUI.swiftmodule/arm64-apple-ios.swiftinterface \
+                   "$sdk"/usr/lib/swift/Swift.swiftmodule/arm64-apple-ios.swiftinterface \
+                   "$sdk"/System/Library/Frameworks/Foundation.framework/Modules/Foundation.swiftmodule/arm64-apple-ios.swiftinterface \
+                   "$sdk"/System/Library/Frameworks/UIKit.framework/Modules/UIKit.swiftmodule/arm64-apple-ios.swiftinterface; do
+            [ -f "$f" ] && cp "$f" "$out/" || echo "missing: $f"
+          done
+          ls -la "$out"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdk-interfaces
+          retention-days: 7
+          if-no-files-found: error
+          path: ${{ runner.temp }}/sdk-interfaces
   onchange-reference:
     if: inputs.onchange_only
     runs-on: macos-15
